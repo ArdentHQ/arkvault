@@ -1,5 +1,4 @@
-import { matchPath } from "react-router-dom";
-import { generatePath } from "react-router";
+import { generatePath, matchPath } from "react-router-dom";
 import { Middleware, MiddlewareParameters } from "@/router/router.types";
 import { ProfilePaths } from "@/router/paths";
 

@@ -1,4 +1,4 @@
-import { generatePath } from "react-router";
+import { generatePath } from "react-router-dom";
 
 import { TFunction } from "@/app/i18n/react-i18next.contracts";
 import { DropdownOption } from "@/app/components/Dropdown";
