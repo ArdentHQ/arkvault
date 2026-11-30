@@ -30,10 +30,16 @@ describe("useProfileSyncStatus", () => {
 
 		let configuration: any;
 		let profileErroredNetworks: string[] = [];
+		let hasRetried = false;
 
+		// retry only once, the networks stay errored and every retry would trigger another sync
 		const onProfileSyncError = (erroredNetworks: string[], retrySync) => {
 			profileErroredNetworks = erroredNetworks;
-			retrySync();
+
+			if (!hasRetried) {
+				hasRetried = true;
+				retrySync();
+			}
 		};
 
 		const onProfileSyncStart = vi.fn();
