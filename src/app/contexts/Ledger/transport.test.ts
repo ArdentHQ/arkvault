@@ -138,8 +138,11 @@ describe("Ledger transport", () => {
 
 		expect(isLedgerTransportSupported()).toBe(true);
 
-		window.navigator.usb = undefined;
 		window.navigator.hid = undefined;
+
+		expect(isLedgerTransportSupported()).toBe(false);
+
+		window.navigator.usb = undefined;
 
 		expect(isLedgerTransportSupported()).toBe(false);
 
