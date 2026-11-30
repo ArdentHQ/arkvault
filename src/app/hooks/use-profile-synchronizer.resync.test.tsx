@@ -66,16 +66,25 @@ describe("useProfileSyncStatus", () => {
 		);
 
 		await expect(screen.findByTestId("ProfileSynced")).resolves.toBeVisible();
+		await waitFor(() => expect(configuration.profileHasSyncedOnce).toBe(true));
 
 		const profile = env.profiles().findById(getDefaultProfileId());
 		const resetProfileNetworksMock = mockProfileWithPublicAndTestNetworks(profile);
 
 		const mockWalletSyncStatus = vi.spyOn(profile.wallets().first(), "hasBeenFullyRestored").mockReturnValue(false);
 
+		// the retry runs a wallets sync, resolve it right away instead of going through the mocked network
+		const walletsSyncMock = vi.spyOn(env.wallets(), "syncByProfile").mockResolvedValue(undefined);
+		const profileSyncMock = vi.spyOn(profile, "sync").mockResolvedValue(undefined);
+		const transactionsSyncMock = vi
+			.spyOn(profile.notifications().transactions(), "sync")
+			.mockResolvedValue(undefined);
+
 		await renderAct(async () => {
 			configuration.setConfiguration({ profileIsSyncingWallets: true });
 		});
-		await waitFor(() => expect(configuration.profileIsSyncingWallets).toBe(true), { timeout: 5000 });
+
+		expect(configuration.profileIsSyncingWallets).toBe(true);
 
 		await renderAct(async () => {
 			configuration.setConfiguration({ profileIsSyncingWallets: false });
@@ -83,9 +92,13 @@ describe("useProfileSyncStatus", () => {
 
 		expect(onProfileSyncStart).toHaveBeenCalledTimes(2);
 
+		await waitFor(() => expect(walletsSyncMock).toHaveBeenCalledTimes(1));
 		await waitFor(() => expect(configuration.profileIsSyncingWallets).toBe(false));
 		await waitFor(() => expect(profileErroredNetworks).toHaveLength(1));
 
+		walletsSyncMock.mockRestore();
+		profileSyncMock.mockRestore();
+		transactionsSyncMock.mockRestore();
 		mockWalletSyncStatus.mockRestore();
 		resetProfileNetworksMock();
 
