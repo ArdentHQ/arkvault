@@ -1,0 +1,13 @@
+{
+	"id": "ark",
+	"symbol": "ark",
+	"name": "ARK",
+	"market_data": {
+		"current_price": {
+			"btc": 0.00001979,
+			"eth": 0.0004476,
+			"eur": 0.31,
+			"usd": 0.34
+		}
+	}
+}

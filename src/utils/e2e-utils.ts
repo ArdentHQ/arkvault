@@ -353,6 +353,12 @@ export const requestMocks = {
 			"exchange/cryptocompare-eth",
 		),
 		mockRequest(/https:\/\/min-api\.cryptocompare\.com\/data\/histoday/, "exchange/cryptocompare-historical"),
+		mockRequest("https://api.coingecko.com/api/v3/coins/list", "exchange/coingecko-coins-list"),
+		mockRequest(/^https:\/\/api\.coingecko\.com\/api\/v3\/coins\/ark\/history\?/, "exchange/coingecko-history"),
+		mockRequest(
+			/^https:\/\/api\.coingecko\.com\/api\/v3\/coins\/ark\/market_chart\?/,
+			"exchange/coingecko-market-chart",
+		),
 		mockRequest(/thumbnail.png$/, () => imageFixture),
 		mockRequest(/dark.png$/, () => imageFixture),
 		mockRequest(/light.png$/, () => imageFixture),
