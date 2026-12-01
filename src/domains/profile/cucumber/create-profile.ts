@@ -29,11 +29,10 @@ const formStep = {
 	},
 };
 
-const welcomeScreenStep = {
-	"Then she will see the welcome screen": async (t: TestController) => {
-		await t.expect(getLocation()).notContains("/profiles/create");
-		await t.expect(Selector("span").withText("John Doe").exists).ok();
-		await t.expect(Selector("span").withText("Anne Doe").exists).ok();
+const dashboardStep = {
+	"Then she will see the dashboard of the new profile": async (t: TestController) => {
+		await t.expect(getLocation()).match(/\/profiles\/[\w-]+\/dashboard$/);
+		await t.expect(Selector("[data-testid=WelcomeModal-skip]").exists).ok();
 	},
 };
 
@@ -43,7 +42,7 @@ cucumber("@createProfile-noPassword", {
 	"And she submits the form": async (t: TestController) => {
 		await t.click(Selector("button").withExactText(translations.COMMON.CREATE));
 	},
-	...welcomeScreenStep,
+	...dashboardStep,
 });
 
 cucumber("@createProfile-withPassword", {
@@ -59,7 +58,7 @@ cucumber("@createProfile-withPassword", {
 	"And she submits the form": async (t: TestController) => {
 		await t.click(Selector("button").withExactText(translations.COMMON.CREATE));
 	},
-	...welcomeScreenStep,
+	...dashboardStep,
 });
 
 cucumber("@createProfile-disabledSaveButton", {
