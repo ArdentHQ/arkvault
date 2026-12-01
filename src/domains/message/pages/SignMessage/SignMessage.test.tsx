@@ -113,11 +113,9 @@ describe("SignMessage", () => {
 
 			await userEvent.click(firstAddress);
 
-			await waitFor(() => expect(continueButton()).toBeEnabled());
+			await expect(screen.findByTestId("AuthenticationStep__mnemonic")).resolves.toBeVisible();
 
-			await userEvent.click(continueButton());
-
-			await expectHeading(messageTranslations.PAGE_SIGN_MESSAGE.FORM_STEP.TITLE);
+			await waitFor(() => expect(continueButton()).toBeDisabled());
 		});
 
 		it("should select address from deeplinking", async () => {
