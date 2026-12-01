@@ -109,15 +109,25 @@ describe("SignMessage", () => {
 				expect(screen.getByTestId("Modal__inner")).toBeInTheDocument();
 			});
 
-			const firstAddress = screen.getByTestId("SearchWalletListItem__select-0");
+			const walletIndex = profile
+				.wallets()
+				.values()
+				.filter((item) => item.network().id() === "ark.devnet")
+				.findIndex((item) => item.id() === wallet.id());
 
-			await userEvent.click(firstAddress);
+			await userEvent.click(screen.getByTestId(`SearchWalletListItem__select-${walletIndex}`));
+
+			await expect(screen.findByTestId("AuthenticationStep__mnemonic")).resolves.toBeVisible();
+
+			await waitFor(() => expect(continueButton()).toBeDisabled());
+
+			await userEvent.type(screen.getByTestId("AuthenticationStep__mnemonic"), mnemonic);
 
 			await waitFor(() => expect(continueButton()).toBeEnabled());
 
 			await userEvent.click(continueButton());
 
-			await expectHeading(messageTranslations.PAGE_SIGN_MESSAGE.FORM_STEP.TITLE);
+			await expectHeading(messageTranslations.PAGE_SIGN_MESSAGE.SUCCESS_STEP.TITLE);
 		});
 
 		it("should select address from deeplinking", async () => {
