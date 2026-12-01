@@ -67,6 +67,8 @@ export default defineConfig(() => {
 			PkgConfig(),
 			OptimizationPersist(),
 			VitePWA({
+				// keep oversized chunks out of the precache with a warning, as before 0.21
+				showMaximumFileSizeToCacheInBytesWarning: true,
 				workbox: {
 					// Prevent from precaching html files. Caching index.html causes white-screen after each deployment.
 					// See: https://vite-plugin-pwa.netlify.app/guide/static-assets.html#globpatterns
