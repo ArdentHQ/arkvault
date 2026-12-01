@@ -1,7 +1,13 @@
 import { Selector } from "testcafe";
 
 import { buildTranslations } from "../../../app/i18n/helpers";
-import { cucumber, MNEMONICS, mockRequest, visitWelcomeScreen } from "../../../utils/e2e-utils";
+import {
+	cucumber,
+	MNEMONICS,
+	mockConfirmedTransaction,
+	mockRequest,
+	visitWelcomeScreen,
+} from "../../../utils/e2e-utils";
 import { goToProfile } from "../../profile/e2e/common";
 import { importWallet } from "../../wallet/e2e/common";
 import { goToDelegateResignationPage } from "../e2e/common";
@@ -64,14 +70,9 @@ cucumber(
 				publicKey: "03d3fdad9c5b25bf8880e6b519eb3611a5c0b31adebc8455f0e096175b28321aff",
 			},
 		}),
-		mockRequest(
-			{
-				method: "GET",
-				url: "https://ark-test.arkvault.io/api/transactions/cb5b0aee8240c965984d7fc5c4a4b637f127f6c356ee4b70363679011cd5291a",
-			},
-			{
-				data: {},
-			},
+		mockConfirmedTransaction(
+			"cb5b0aee8240c965984d7fc5c4a4b637f127f6c356ee4b70363679011cd5291a",
+			"coins/ark/devnet/transactions/delegate-resignation",
 		),
 	],
 );
