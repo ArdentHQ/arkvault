@@ -3,7 +3,6 @@ import { Contracts } from "@ardenthq/sdk-profiles";
 import userEvent from "@testing-library/user-event";
 import { resetIdCounter } from "downshift";
 import React from "react";
-import "jest-styled-components";
 import { ContactForm } from "./ContactForm";
 import {
 	env,
