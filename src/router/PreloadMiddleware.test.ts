@@ -9,6 +9,10 @@ import { VoteRoutes } from "@/domains/vote/routing";
 import { WalletRoutes } from "@/domains/wallet/routing";
 import { TransactionRoutes } from "@/domains/transaction/routing";
 
+// several routes share a component, spy on each component only once
+const spyOnPreload = (routes: { component: unknown }[]) =>
+	[...new Set(routes.map((route) => route.component))].map((component) => vi.spyOn(component as any, "preload"));
+
 describe("PreloadMiddleware", () => {
 	let subject: PreloadMiddleware;
 
@@ -29,17 +33,11 @@ describe("PreloadMiddleware", () => {
 	});
 
 	it("preloads dashboard, profile, setting, and contact routes when path is root", () => {
-		const rootSpies = [...DashboardRoutes, ...ProfileRoutes, ...SettingRoutes, ...ContactRoutes].map((route) =>
-			vi.spyOn(route.component as any, "preload"),
-		);
+		const rootSpies = spyOnPreload([...DashboardRoutes, ...ProfileRoutes, ...SettingRoutes, ...ContactRoutes]);
 
-		const profileSpies = [...ExchangeRoutes, ...WalletRoutes, ...VoteRoutes].map((route) =>
-			vi.spyOn(route.component as any, "preload"),
-		);
+		const profileSpies = spyOnPreload([...ExchangeRoutes, ...WalletRoutes, ...VoteRoutes]);
 
-		const commonSpies = [...TransactionRoutes, ...MessageRoutes].map((route) =>
-			vi.spyOn(route.component as any, "preload"),
-		);
+		const commonSpies = spyOnPreload([...TransactionRoutes, ...MessageRoutes]);
 
 		const canActivate = subject.handler({ location: { pathname: "/" } } as any);
 
@@ -59,17 +57,11 @@ describe("PreloadMiddleware", () => {
 	});
 
 	it("preloads exchange, wallet, transaction, and vote routes when path starts with /profile", () => {
-		const rootSpies = [...DashboardRoutes, ...ProfileRoutes, ...SettingRoutes, ...ContactRoutes].map((route) =>
-			vi.spyOn(route.component as any, "preload"),
-		);
+		const rootSpies = spyOnPreload([...DashboardRoutes, ...ProfileRoutes, ...SettingRoutes, ...ContactRoutes]);
 
-		const profileSpies = [...ExchangeRoutes, ...WalletRoutes, ...VoteRoutes].map((route) =>
-			vi.spyOn(route.component as any, "preload"),
-		);
+		const profileSpies = spyOnPreload([...ExchangeRoutes, ...WalletRoutes, ...VoteRoutes]);
 
-		const commonSpies = [...TransactionRoutes, ...MessageRoutes].map((route) =>
-			vi.spyOn(route.component as any, "preload"),
-		);
+		const commonSpies = spyOnPreload([...TransactionRoutes, ...MessageRoutes]);
 
 		const canActivate = subject.handler({ location: { pathname: "/profiles" } } as any);
 

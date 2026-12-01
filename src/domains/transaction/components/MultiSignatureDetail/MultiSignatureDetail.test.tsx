@@ -267,7 +267,9 @@ describe("MultiSignatureDetail", () => {
 			throw new Error("error");
 		});
 
-		vi.spyOn(wallet.transaction(), "isAwaitingSignatureByPublicKey").mockReturnValue(false);
+		const isAwaitingSignatureMock = vi
+			.spyOn(wallet.transaction(), "isAwaitingSignatureByPublicKey")
+			.mockReturnValue(false);
 
 		render(
 			<Route path="/profiles/:profileId">
@@ -282,6 +284,7 @@ describe("MultiSignatureDetail", () => {
 
 		canBeBroadcastedMock.mockRestore();
 		canBeSignedMock.mockRestore();
+		isAwaitingSignatureMock.mockRestore();
 	});
 
 	it("should render summary step for multi payment", async () => {
@@ -521,6 +524,11 @@ describe("MultiSignatureDetail", () => {
 	it("should not broadcast if wallet is not ready to do so", async () => {
 		mockPendingTransfers(wallet);
 
+		// the snapshot shows the participant as signed
+		const isAwaitingSignatureMock = vi
+			.spyOn(wallet.transaction(), "isAwaitingSignatureByPublicKey")
+			.mockReturnValue(false);
+
 		const canBeBroadcastedMock = vi.spyOn(wallet.transaction(), "canBeBroadcasted").mockReturnValue(true);
 		const canBeSignedMock = vi.spyOn(wallet.transaction(), "canBeSigned").mockReturnValue(true);
 		const isMultisignatureReadyMock = vi
@@ -553,6 +561,7 @@ describe("MultiSignatureDetail", () => {
 		canBeBroadcastedMock.mockRestore();
 		canBeSignedMock.mockRestore();
 		isMultisignatureReadyMock.mockRestore();
+		isAwaitingSignatureMock.mockRestore();
 	});
 
 	it("should not show send button when waiting for confirmations", async () => {
@@ -758,6 +767,11 @@ describe("MultiSignatureDetail", () => {
 	it("should sign transaction after authentication page", async () => {
 		mockPendingTransfers(wallet);
 
+		// the snapshot shows the participant as signed
+		const isAwaitingSignatureMock = vi
+			.spyOn(wallet.transaction(), "isAwaitingSignatureByPublicKey")
+			.mockReturnValue(false);
+
 		const actsMock = vi.spyOn(wallet, "actsWithMnemonic").mockReturnValue(true);
 		const canBeBroadcastedMock = vi.spyOn(wallet.transaction(), "canBeBroadcasted").mockReturnValue(false);
 		const canBeSignedMock = vi.spyOn(wallet.transaction(), "canBeSigned").mockReturnValue(true);
@@ -802,6 +816,7 @@ describe("MultiSignatureDetail", () => {
 		canBeBroadcastedMock.mockRestore();
 		canBeSignedMock.mockRestore();
 		syncMock.mockRestore();
+		isAwaitingSignatureMock.mockRestore();
 	});
 
 	it("should fail to sign transaction after authentication page", async () => {
@@ -898,6 +913,11 @@ describe("MultiSignatureDetail", () => {
 	it("should sign transaction with a ledger wallet", async () => {
 		mockPendingTransfers(wallet);
 
+		// the snapshot shows the participant as signed
+		const isAwaitingSignatureMock = vi
+			.spyOn(wallet.transaction(), "isAwaitingSignatureByPublicKey")
+			.mockReturnValue(false);
+
 		const actsMock = vi.spyOn(wallet, "actsWithMnemonic").mockReturnValue(true);
 		const canBeBroadcastedMock = vi.spyOn(wallet.transaction(), "canBeBroadcasted").mockReturnValue(false);
 		const canBeSignedMock = vi.spyOn(wallet.transaction(), "canBeSigned").mockReturnValue(true);
@@ -991,6 +1011,7 @@ describe("MultiSignatureDetail", () => {
 		canBeBroadcastedMock.mockRestore();
 		canBeSignedMock.mockRestore();
 		syncMock.mockRestore();
+		isAwaitingSignatureMock.mockRestore();
 	});
 
 	it("should show error screen for unsupported Nano S", async () => {

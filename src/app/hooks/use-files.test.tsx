@@ -113,6 +113,8 @@ describe("useFiles", () => {
 	});
 
 	it("should check additional functions", async () => {
+		const browserAccessMock = vi.spyOn(browserAccess, "fileSave").mockResolvedValue(undefined as any);
+
 		const {
 			result: { current },
 		} = renderHook(() => useFiles());
@@ -129,6 +131,8 @@ describe("useFiles", () => {
 		await current.showSaveDialog("content", options);
 
 		expect(options.extensions).toBeUndefined();
+
+		browserAccessMock.mockRestore();
 	});
 
 	it("should handle openImage errors", async () => {
