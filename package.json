@@ -97,7 +97,7 @@
 		"yup": "^1.4.0"
 	},
 	"devDependencies": {
-		"@cucumber/cucumber": "^10.8.0",
+		"@cucumber/cucumber": "^10.9.0",
 		"@eslint/compat": "^1.1.0",
 		"@eslint/eslintrc": "^3.1.0",
 		"@eslint/js": "^9.6.0",
@@ -134,7 +134,7 @@
 		"eslint-plugin-testing-library": "^6.2.2",
 		"eslint-plugin-unicorn": "^54.0.0",
 		"eslint-plugin-unused-imports": "^4.0.0",
-		"gherkin-testcafe": "^7.2.0",
+		"gherkin-testcafe": "^7.4.0",
 		"globals": "^15.8.0",
 		"history": "^5.3.0",
 		"identity-obj-proxy": "^3.0.0",
@@ -150,6 +150,7 @@
 		"rollup": "^4.68.8",
 		"rollup-plugin-visualizer": "^5.12.0",
 		"tailwindcss": "3.4.19",
+		"testcafe": "^3.7.8",
 		"twin.macro": "3.4.1",
 		"typescript": "^5.5.3",
 		"typescript-eslint": "^7.16.0",
