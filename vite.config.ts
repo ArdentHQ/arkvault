@@ -34,7 +34,6 @@ export default defineConfig(() => {
 							"react-loading-skeleton",
 							"react-qr-reader",
 							"react-range",
-							"react-router",
 							"react-router-dom",
 							"react-table",
 							"react-toastify",

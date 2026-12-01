@@ -1,5 +1,5 @@
 import { ComponentType, FC, LazyExoticComponent } from "react";
-import { RouteProps } from "react-router";
+import { RouteProps } from "react-router-dom";
 import { Environment } from "@ardenthq/sdk-profiles";
 import { History, Location } from "history";
 import { PreloadableComponent } from "@/utils/preload-lazy";
