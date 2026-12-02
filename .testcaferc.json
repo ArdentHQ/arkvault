@@ -7,10 +7,12 @@
 		"pathPattern": "${DATE}_${TIME}/test-${TEST_INDEX}/${USERAGENT}/${FILE_INDEX}.png"
 	},
 	"skipJsErrors": true,
+	"clientScripts": [{ "content": "localStorage.setItem('hidePwaInstallAlert', 'true');" }],
 	"selectorTimeout": 20000,
 	"assertionTimeout": 15000,
 	"appCommand": "pnpm serve",
 	"appInitDelay": 5000,
+	"browserInitTimeout": 240000,
 	"compilerOptions": {
 		"typescript": {
 			"customCompilerModulePath": "../typescript",

@@ -194,7 +194,8 @@ describe("LedgerTabs", () => {
 			onProgress: expect.any(Function),
 		});
 
-		scanSpy.mockRestore();
+		// keep the scan mock from beforeAll for the next tests, only clear the recorded calls
+		scanSpy.mockClear();
 		getPublicKeySpy.mockRestore();
 		ledgerTransportMock.mockRestore();
 	});

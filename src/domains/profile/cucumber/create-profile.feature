@@ -6,7 +6,7 @@ Feature: Create Profile
 		And she clicks create
 		When she fills out the form
 		And she submits the form
-		Then she will see the welcome screen
+		Then she will see the dashboard of the new profile
 
 	@createProfile-withPassword
 	Scenario: Creating a profile with password
@@ -14,7 +14,7 @@ Feature: Create Profile
 		And she clicks create
 		When she fills out the form with a password
 		And she submits the form
-		Then she will see the welcome screen
+		Then she will see the dashboard of the new profile
 
 	@createProfile-disabledSaveButton
 	Scenario: Save button is disabled if the required fields are not completed

@@ -6,7 +6,8 @@ import { MNEMONICS } from "../../../utils/e2e-utils";
 const translations = buildTranslations();
 
 export const goToWallet = async (t: any, wallet = "D8rr7B1d6TL6pf14LgMz4sKp1VBMs6YUYD") => {
-	await t.click(Selector("[data-testid=Accordion__toggle]"));
+	// wallet groups are expanded by default, clicking the toggle would collapse them
+	await t.expect(Selector("[data-testid=WalletsList]").exists).ok();
 	await t.click(Selector("[data-testid=Address__address]").withText(wallet));
 	await t.expect(Selector("[data-testid=WalletHeader]").exists).ok();
 };

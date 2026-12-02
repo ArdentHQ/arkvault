@@ -1,7 +1,13 @@
 import { Selector } from "testcafe";
 
 import { buildTranslations } from "../../../app/i18n/helpers";
-import { cucumber, MNEMONICS, mockRequest, visitWelcomeScreen } from "../../../utils/e2e-utils";
+import {
+	cucumber,
+	MNEMONICS,
+	mockConfirmedTransaction,
+	mockRequest,
+	visitWelcomeScreen,
+} from "../../../utils/e2e-utils";
 import { goToProfile } from "../../profile/e2e/common";
 import { importWallet } from "../../wallet/e2e/common";
 import { goToTransferPage } from "../e2e/common";
@@ -67,14 +73,9 @@ cucumber(
 				},
 			},
 		),
-		mockRequest(
-			{
-				method: "GET",
-				url: "https://ark-test.arkvault.io/api/transactions/ee4af162f9744d6c1bb2be3b87a489bca98b621b2bd712bd03fce07bd9ae3521",
-			},
-			{
-				data: {},
-			},
+		mockConfirmedTransaction(
+			"ee4af162f9744d6c1bb2be3b87a489bca98b621b2bd712bd03fce07bd9ae3521",
+			"coins/ark/devnet/transactions/transfer-multiple",
 		),
 	],
 );
