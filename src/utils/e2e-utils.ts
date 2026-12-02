@@ -238,6 +238,21 @@ export const mockRequest = (url: string | object | Function, fixture: string | o
 			},
 		);
 
+// The success screen polls the sent transaction until it is confirmed and then shows its details,
+// so it needs a full confirmed transaction of the same type, not an empty object.
+export const mockConfirmedTransaction = (transactionId: string, fixture: string) =>
+	mockRequest(
+		{
+			method: "GET",
+			url: `https://ark-test.arkvault.io/api/transactions/${transactionId}`,
+		},
+		() => {
+			const { data } = require(`../tests/fixtures/${fixture}.json`);
+
+			return { data: { ...data, id: transactionId } };
+		},
+	);
+
 export const mockMuSigRequest = (host: string, method: string, fixture: object, params?: object) =>
 	mockRequest((req: RequestOptions) => {
 		if (req.method !== "post") {
@@ -338,6 +353,12 @@ export const requestMocks = {
 			"exchange/cryptocompare-eth",
 		),
 		mockRequest(/https:\/\/min-api\.cryptocompare\.com\/data\/histoday/, "exchange/cryptocompare-historical"),
+		mockRequest("https://api.coingecko.com/api/v3/coins/list", "exchange/coingecko-coins-list"),
+		mockRequest(/^https:\/\/api\.coingecko\.com\/api\/v3\/coins\/ark\/history\?/, "exchange/coingecko-history"),
+		mockRequest(
+			/^https:\/\/api\.coingecko\.com\/api\/v3\/coins\/ark\/market_chart\?/,
+			"exchange/coingecko-market-chart",
+		),
 		mockRequest(/thumbnail.png$/, () => imageFixture),
 		mockRequest(/dark.png$/, () => imageFixture),
 		mockRequest(/light.png$/, () => imageFixture),
@@ -365,6 +386,19 @@ export const requestMocks = {
 		mockRequest("https://ark-test.arkvault.io/api/transactions/fees", "coins/ark/devnet/transaction-fees"),
 		mockRequest("https://ark-test.arkvault.io/api/transactions?limit=10", transactionsFixture),
 		mockRequest("https://ark-test.arkvault.io/api/transactions?limit=20", transactionsFixture),
+		// block height in the transaction details
+		mockRequest(
+			(request: any) => /^https:\/\/ark-test\.arkvault\.io\/api\/blocks\/\w+$/.test(request.url),
+			"coins/ark/devnet/block",
+		),
+		// sent and received counts on the wallet page
+		mockRequest(
+			(request: any) =>
+				/^https:\/\/ark-test\.arkvault\.io\/api\/transactions\?limit=1&(recipientId|senderId|senderPublicKey)=\w+$/.test(
+					request.url,
+				),
+			transactionsFixture,
+		),
 		mockRequest(
 			"https://ark-test.arkvault.io/api/transactions?page=2&limit=30&address=D8rr7B1d6TL6pf14LgMz4sKp1VBMs6YUYD",
 			transactionsFixture,

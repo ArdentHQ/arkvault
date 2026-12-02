@@ -12,7 +12,8 @@ const preSteps = {
 cucumber("@walletRouting-walletDetails", {
 	...preSteps,
 	"When she selects a network": async (t: TestController) => {
-		await t.click(Selector("[data-testid=Accordion__toggle]"));
+		// wallet groups are expanded by default, clicking the toggle would collapse them
+		await t.expect(Selector("[data-testid=WalletsList]").exists).ok();
 	},
 	"And she selects a wallet": async (t: TestController) => {
 		await t.click(Selector("[data-testid=Address__address]").withText("D8rr7B1d6TL6pf14LgMz4sKp1VBMs6YUYD"));

@@ -96,7 +96,10 @@ cucumber(
 			await saveSettings(t);
 		},
 		"Then the balance in the navbar is updated": async (t: TestController) => {
-			await t.expect(Selector("[data-testid=Balance__value]").withText("0 ETH").exists).notOk();
+			// Exchange rates are no longer synced on save but by the background job, which runs every minute.
+			await t
+				.expect(Selector("[data-testid=Balance__value]").withText("0 ETH").exists)
+				.notOk({ timeout: 90_000 });
 		},
 	},
 	[
@@ -107,6 +110,18 @@ cucumber(
 		mockRequest(
 			"https://ark-live.arkvault.io/api/transactions?limit=30&address=AThxYTVgpzZfW7K6UxyB8vBZVMoPAwQS3D",
 			[],
+		),
+		mockRequest(
+			"https://ark-live.arkvault.io/api/transactions?page=1&limit=10&recipientId=AThxYTVgpzZfW7K6UxyB8vBZVMoPAwQS3D",
+			[],
+		),
+		// sent and received counts on the wallet page
+		mockRequest(
+			(request: any) =>
+				/^https:\/\/ark-live\.arkvault\.io\/api\/transactions\?limit=1&(recipientId|senderId)=AThxYTVgpzZfW7K6UxyB8vBZVMoPAwQS3D$/.test(
+					request.url,
+				),
+			{ data: [], meta: { totalCount: 0 } },
 		),
 	],
 );
