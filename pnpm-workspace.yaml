@@ -1,0 +1,5 @@
+allowBuilds:
+    '@ardenthq/arkvault-url': false
+    esbuild: true
+    msw: false
+    secp256k1: true
