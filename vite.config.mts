@@ -42,8 +42,8 @@ export default defineConfig({
 					const chunks: Record<string, string[]> = {
 						ledger: [
 							"@ledgerhq/hw-app-eth",
-							"@ledgerhq/hw-transport-webhid",
-							"@ledgerhq/hw-transport-webusb",
+							"@ledgerhq/device-management-kit",
+							"@ledgerhq/device-transport-kit-web-hid",
 						],
 						react: [
 							"react",
@@ -210,8 +210,8 @@ export default defineConfig({
 			"string-hash",
 			"react-zendesk",
 			"@ledgerhq/hw-app-eth",
-			"@ledgerhq/hw-transport-webhid",
-			"@ledgerhq/hw-transport-webusb",
+			"@ledgerhq/device-management-kit",
+			"@ledgerhq/device-transport-kit-web-hid",
 		],
 	},
 });
