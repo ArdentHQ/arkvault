@@ -12,26 +12,26 @@ importers:
         specifier: ^1.2.0
         version: 1.2.0
       '@ardenthq/sdk':
-        specifier: ^3.0.0
-        version: 3.0.0
+        specifier: ^3.1.0
+        version: 3.1.0
       '@ardenthq/sdk-ark':
-        specifier: ^3.0.0
-        version: 3.0.0
+        specifier: ^3.1.0
+        version: 3.1.0
       '@ardenthq/sdk-cryptography':
-        specifier: ^3.0.0
-        version: 3.0.0
+        specifier: ^3.1.0
+        version: 3.1.0
       '@ardenthq/sdk-helpers':
-        specifier: ^3.0.0
-        version: 3.0.0
+        specifier: ^3.1.0
+        version: 3.1.0
       '@ardenthq/sdk-intl':
-        specifier: ^3.0.0
-        version: 3.0.0
+        specifier: ^3.1.0
+        version: 3.1.0
       '@ardenthq/sdk-ledger':
-        specifier: ^3.0.0
-        version: 3.0.0
+        specifier: ^3.1.0
+        version: 3.1.0
       '@ardenthq/sdk-profiles':
-        specifier: ^3.0.0
-        version: 3.0.0
+        specifier: ^3.1.0
+        version: 3.1.0
       '@emotion/cache':
         specifier: ^11.11.0
         version: 11.13.0
@@ -387,36 +387,36 @@ packages:
     resolution: {integrity: sha512-0Ld6SSNEzb/TeOZ0YUDAa+vFyk65LprU+wiLjWDwhqpaDtUkJZ9MBM4alagfJ5665SN+DM7Dti2QxqKX+Y8S2w==}
     engines: {node: '>=14.16'}
 
-  '@ardenthq/sdk-ark@3.0.0':
-    resolution: {integrity: sha512-wNfgej3Q6YCQabqUX3F8ZbyC/znwvv+d0A9+HhBdwnia8oh3uWC15Xi5MuejC5x+o0lzAJ5O+PCt7bK88uV2wA==}
+  '@ardenthq/sdk-ark@3.1.0':
+    resolution: {integrity: sha512-q0m6KrKr74RgtrcvO87x7SMvlSlvsCy1GhRLkvnj7qZDPoI2UJFPBc+fn7/q0/2BLSLQGwiiDZUo6V247wOx0g==}
     engines: {node: '>=16.0.0'}
 
-  '@ardenthq/sdk-cryptography@3.0.0':
-    resolution: {integrity: sha512-So2BTg2skJNQmeOdJaYWnOqKS2RHhQjPabgSUatRuIGTtL2Uo3cO/1NRYuJShosO4ndk9ZlbyeGziX04dltLvg==}
+  '@ardenthq/sdk-cryptography@3.1.0':
+    resolution: {integrity: sha512-asX2zVhmp9q1/YxzesnK81zyGf2Ye5WM1Npll9i+zoxP7pgAQFD1DBzWhDvE8gGyhw6IiucPbACKKsomrbh45A==}
     engines: {node: '>=16.0.0'}
 
-  '@ardenthq/sdk-helpers@3.0.0':
-    resolution: {integrity: sha512-5jVm9ZXwO4pIgi26Clq8nmW0gPOir+tBmXtkUy5pJQZ4LIa1m8XdwYRluHU55GxP6lf1sCGfhE8UOlbUOWVtnw==}
+  '@ardenthq/sdk-helpers@3.1.0':
+    resolution: {integrity: sha512-n9wnVUmt/aYuJKaOZZ/elghrk8deiA1L+2bFKhjdHmnuQ24vpvBbXb07klEcaKGUFl6uPHOpT5d88iQOUZKE9A==}
     engines: {node: '>=16.0.0'}
 
-  '@ardenthq/sdk-intl@3.0.0':
-    resolution: {integrity: sha512-7koRGdG0hdhsLpi9XY2HeIEhUJWCwAw1ZMhKiBnowZJ3cgWWC1rieOp0a3yQ+v1AQzXWw85orUWE3k/cz11pnA==}
+  '@ardenthq/sdk-intl@3.1.0':
+    resolution: {integrity: sha512-hly6x7PktImFQNggy/BIwkYq2Bde07YR2zn7mgxKMx7i+fHWmxAw1qrNLOuasJ4UMCXu72D1TQh73mzXQ9aqjw==}
     engines: {node: '>=16.0.0'}
 
-  '@ardenthq/sdk-ledger@3.0.0':
-    resolution: {integrity: sha512-8sxRuRiJp9vpgMPznKJo7PipRBphP9WrT78uU66QjDZFiOE4kcGa2B+hhOzyq/uHvl4THjyriohHTQNNMptngw==}
+  '@ardenthq/sdk-ledger@3.1.0':
+    resolution: {integrity: sha512-ac6oHhYyeA5EH0NinRpmlSivyZ6o9p6ve54IvVlT/h7tkX5yHNJkC1AkZTD6iaMTy6Q1SF1wgGh3xE1gBHXsPQ==}
     engines: {node: '>=16.0.0'}
 
-  '@ardenthq/sdk-markets@3.0.0':
-    resolution: {integrity: sha512-pDyFdBMsNse6JOajaZhAmHru90WEkfv85XFsyYiXkqDfD2lH/eI74hqFrv/+Hx1jsj8MNcvYfiyy04vhXaWi/w==}
+  '@ardenthq/sdk-markets@3.1.0':
+    resolution: {integrity: sha512-vItn3QkvGUkxyGN5sMkczmq0t+cFQsxCVwKWqQ5GDASgsiDd9ybeYNGPzGsaLRJmR65CtOIbaFsqGdZ6+QqipA==}
     engines: {node: '>=16.0.0'}
 
-  '@ardenthq/sdk-profiles@3.0.0':
-    resolution: {integrity: sha512-vMfE2Nm0wMqdkT1N0M8oGHd/CXM2hP8e3Jlzq+yDiuXUIJ38vEt/Oxscaa86eu8tvBHHIdZCP5nrf7WZju+0/A==}
+  '@ardenthq/sdk-profiles@3.1.0':
+    resolution: {integrity: sha512-f+1nZls9O57dxO+ihOOKPbOm/QJEuFrBAdBG5ikbnqmiDAWyVO/PsOYJJ12rAc/8/i42v7T3dXkvdzY5r0nDWA==}
     engines: {node: '>=16.0.0'}
 
-  '@ardenthq/sdk@3.0.0':
-    resolution: {integrity: sha512-ubds2gch1GQM5ZWi25nBpJrkgrXsLNPerHUrdX3KQr0huOlFiPx4c9HxYJt0gQ0Cv1rhSbvJS6cqKv00e4m2zw==}
+  '@ardenthq/sdk@3.1.0':
+    resolution: {integrity: sha512-7H12CbhcmzNsH20IX2Xm/A5yMTtLdwgCAYSPgYKtNJ/wVd93YojJcMvxKXz+JX7uCP0evnly7tQc7GeDlso8SQ==}
     engines: {node: '>=16.0.0'}
 
   '@arkecosystem/ledger-transport@2.0.0':
@@ -1946,6 +1946,25 @@ packages:
       '@types/node':
         optional: true
 
+  '@inversifyjs/common@1.5.0':
+    resolution: {integrity: sha512-Qj5BELk11AfI2rgZEAaLPmOftmQRLLmoCXgAjmaF0IngQN5vHomVT5ML7DZ3+CA5fgGcEVMcGbUDAun+Rz+oNg==}
+
+  '@inversifyjs/container@1.9.1':
+    resolution: {integrity: sha512-8EhjFoAx1LoD7TpCuP9ptitwc+7kVXEpZB0IeoEsCQb9sWaNYYaBi+7Lommu3/1nYxdMbX2t7AJhQnryT1EEsg==}
+    peerDependencies:
+      reflect-metadata: ~0.2.2
+
+  '@inversifyjs/core@5.2.0':
+    resolution: {integrity: sha512-MMaHGGRjQWT9uAof63sbZyEhRl4XptEAE17DJwrgUcN9LsdIEvecKP3r53pE9VF88PFR41knUKKzagUBvWLHmw==}
+
+  '@inversifyjs/prototype-utils@0.1.0':
+    resolution: {integrity: sha512-lNz1yyajMRDXBHLvJsYYX81FcmeD15e5Qz1zAZ/3zeYTl+u7ZF/GxNRKJzNOloeMPMtuR8BnvzHA1SZxjR+J9w==}
+
+  '@inversifyjs/reflect-metadata-utils@1.1.0':
+    resolution: {integrity: sha512-jmuAuC3eL1GnFAYfJGJOMKRDL9q1mgzOyrban6zxfM8Yg1FUHsj25h27bW2G7p8X1Amvhg3MLkaOuogszkrofA==}
+    peerDependencies:
+      reflect-metadata: 0.2.2
+
   '@isaacs/cliui@8.0.2':
     resolution: {integrity: sha512-O8jcjabXaleOG9DQ0+ARXWZBTfnP4WNAqzuiJK7ll44AmxGKv/J2M4TPjxjY3znBCfvBXFzucm1twdyFybFqEA==}
     engines: {node: '>=12'}
@@ -2067,14 +2086,25 @@ packages:
   '@konforti/truncate@1.0.1':
     resolution: {integrity: sha512-m49CamTfkeb/yp6Edm5cCStV2C5JnGkCxPysnHQcXLpZk+bV5+4N3PIiZAQ1VCWMM4fjQ0p0pzvzIa3EhC7NHg==}
 
+  '@ledgerhq/device-management-kit@1.14.0':
+    resolution: {integrity: sha512-SGVRkVDEzQ9qOm+VW1RvkQMuaFk/AjzJ4muMjlLX3vrmWs7gBccfv5vEBvEpuN5INO9o9D9pJe+pHxEzDDR++A==}
+    peerDependencies:
+      rxjs: 7.8.2
+
+  '@ledgerhq/device-transport-kit-web-hid@1.2.5':
+    resolution: {integrity: sha512-X4Zke/hV7jptSttrYcVNmS4f7KYH7zYpLooD+zRh3MnbQEWbyoKKPrtpH0++m6Y3eh54nbeRvQ7de3OL0gmCmQ==}
+    peerDependencies:
+      '@ledgerhq/device-management-kit': ^1.14.0
+      rxjs: 7.8.2
+
   '@ledgerhq/devices@5.51.1':
     resolution: {integrity: sha512-4w+P0VkbjzEXC7kv8T1GJ/9AVaP9I6uasMZ/JcdwZBS3qwvKo5A5z9uGhP5c7TvItzcmPb44b5Mw2kT+WjUuAA==}
 
+  '@ledgerhq/devices@8.19.1':
+    resolution: {integrity: sha512-GFkYlErTND7GKp+R07NB/oZoHxNX+Ug3Yfa+Fs3LEazgEETFcUbvhb4WrinvS0tV9totU+46fs2mkYt6bJ7Lxw==}
+
   '@ledgerhq/devices@8.4.1':
     resolution: {integrity: sha512-Mbjzqlcj4Q2StxEmaYEb5wv6sK5Sk26L4xs0BC9io/AyvpXNTDAp67tryB/klNcvd+WwZPcPdYYvlNzfQ0WTUA==}
-
-  '@ledgerhq/devices@8.4.4':
-    resolution: {integrity: sha512-sz/ryhe/R687RHtevIE9RlKaV8kkKykUV4k29e7GAVwzHX1gqG+O75cu1NCJUHLbp3eABV5FdvZejqRUlLis9A==}
 
   '@ledgerhq/errors@5.50.0':
     resolution: {integrity: sha512-gu6aJ/BHuRlpU7kgVpy2vcYk6atjB4iauP2ymF7Gk0ez0Y/6VSMVSJvubeEQN+IV60+OBK0JgeIZG7OiHaw8ow==}
@@ -2084,20 +2114,8 @@ packages:
     resolution: {integrity: sha512-L3jQWAGyooxRDk/MRlW2v4Ji9+kloBtdmz9wBkHaj2j0n+05rweJSV3GHw9oye1BYMbVFqFffmT4H3hlXlCasw==}
     deprecated: This package is no longer maintained and will not receive updates. Published versions remain available.
 
-  '@ledgerhq/errors@6.19.1':
-    resolution: {integrity: sha512-75yK7Nnit/Gp7gdrJAz0ipp31CCgncRp+evWt6QawQEtQKYEDfGo10QywgrrBBixeRxwnMy1DP6g2oCWRf1bjw==}
-    deprecated: This package is no longer maintained and will not receive updates. Published versions remain available.
-
   '@ledgerhq/hw-transport-mocker@6.29.1':
     resolution: {integrity: sha512-NmQ1Z4Swq6YjIi99kAxtnsi3nDLjlRSn3Kb4G9nJZkM49RPoG0XsYNxpYhUoRj+5RPrXO4h8wFUkNQ6yHcmYvw==}
-
-  '@ledgerhq/hw-transport-webhid@6.29.4':
-    resolution: {integrity: sha512-XkF37lcuyg9zVExMyfDQathWly8rRcGac13wgZATBa3nZ+hUzzWr5QVKg1pKCw10izVHGErW/9a4tbb72rUEmQ==}
-    deprecated: This package is no longer maintained. Use @ledgerhq/device-transport-kit-web-hid instead.
-
-  '@ledgerhq/hw-transport-webusb@6.29.4':
-    resolution: {integrity: sha512-HoGF1LlBT9HEGBQy2XeCHrFdv/FEOZU0+J+yfKcgAQIAiASr2MLvdzwoJbUS8h6Gn+vc+/BjzBSO3JNn7Loqbg==}
-    deprecated: This package is no longer maintained. Use @ledgerhq/device-transport-kit-web-hid instead.
 
   '@ledgerhq/hw-transport@5.51.1':
     resolution: {integrity: sha512-6wDYdbWrw9VwHIcoDnqWBaDFyviyjZWv6H9vz9Vyhe4Qd7TIFmbTl/eWs6hZvtZBza9K8y7zD8ChHwRI4s9tSw==}
@@ -2105,14 +2123,17 @@ packages:
   '@ledgerhq/hw-transport@6.31.1':
     resolution: {integrity: sha512-0hVcrqUOM7AYV/JEq8yoeBiXLjpWrentgYt8MC3n+iNFfpORU/SUprcbu0s884IHzj+a8mx0JCZp9y7uPSLlzg==}
 
-  '@ledgerhq/hw-transport@6.31.4':
-    resolution: {integrity: sha512-6c1ir/cXWJm5dCWdq55NPgCJ3UuKuuxRvf//Xs36Bq9BwkV2YaRQhZITAkads83l07NAdR16hkTWqqpwFMaI6A==}
+  '@ledgerhq/hw-transport@6.37.1':
+    resolution: {integrity: sha512-f54NqeYLhRxcaGXmxu0uRpdZ5tcRywuVl85AU5v2Z0fhllio4n0K1zID4AMk68PSiYBKd1o9zEDuj8XzWFYpxg==}
 
   '@ledgerhq/logs@5.50.0':
     resolution: {integrity: sha512-swKHYCOZUGyVt4ge0u8a7AwNcA//h4nx5wIi0sruGye1IJ5Cva0GyK9L2/WdX+kWVTKp92ZiEo1df31lrWGPgA==}
 
   '@ledgerhq/logs@6.12.0':
     resolution: {integrity: sha512-ExDoj1QV5eC6TEbMdLUMMk9cfvNKhhv5gXol4SmULRVCx/3iyCPhJ74nsb3S0Vb+/f+XujBEj3vQn5+cwS0fNA==}
+
+  '@ledgerhq/logs@6.20.0':
+    resolution: {integrity: sha512-Pp+s24tGEGR3ANA+qQM50vlAUH/SmAaxkpCw0pmYYUa/fcGggko+7c1+RvgpjA6PhB3XPKTmu9vQdVrROJXjuw==}
 
   '@mswjs/interceptors@0.41.9':
     resolution: {integrity: sha512-VVPPgHyQ6ShqnrmDWuxjmUIsO9gWyOZFmuOfLd9LfBGQJwZfy0gvv9pbHSJuoFNIYC7ZDX9aoFwowjcdSC4E8w==}
@@ -2124,6 +2145,10 @@ packages:
 
   '@noble/hashes@1.5.0':
     resolution: {integrity: sha512-1j6kQFb7QRru7eKN3ZDvRcP13rugwdxZqCjbiAVZfIJwgj2A65UmT4TgARXGlXgnRkORLTDTrO19ZErt7+QXgA==}
+    engines: {node: ^14.21.3 || >=16}
+
+  '@noble/hashes@1.8.0':
+    resolution: {integrity: sha512-jCs9ldd7NwzpgXDIf6P3+NrHh9/sD6CQdxHyjQI+h/6rDNo88ypBxxz45UDuZHz9r3tNz7N/VInSVoVdtXEI4A==}
     engines: {node: ^14.21.3 || >=16}
 
   '@noble/secp256k1@1.7.1':
@@ -2177,7 +2202,7 @@ packages:
     peerDependencies:
       '@babel/core': ^7.0.0
       '@types/babel__core': ^7.1.9
-      rollup: 2.80.0
+      rollup: ^1.20.0||^2.0.0||^3.0.0||^4.0.0
     peerDependenciesMeta:
       '@types/babel__core':
         optional: true
@@ -2188,7 +2213,7 @@ packages:
     resolution: {integrity: sha512-lUYM3UBGuM93CnMPG1YocWu7X802BrNF3jW2zny5gQyLQgRFJhV1Sq0Zi74+dh/6NBx1DxFC4b4GXg9wUCG5Qg==}
     engines: {node: '>=14.0.0'}
     peerDependencies:
-      rollup: 2.80.0
+      rollup: ^2.78.0||^3.0.0||^4.0.0
     peerDependenciesMeta:
       rollup:
         optional: true
@@ -2197,7 +2222,7 @@ packages:
     resolution: {integrity: sha512-J4RZarRvQAm5IF0/LwUUg+obsm+xZhYnbMXmXROyoSE1ATJe3oXSb9L5MMppdxP2ylNSjv6zFBwKYjcKMucVfA==}
     engines: {node: '>=14.0.0'}
     peerDependencies:
-      rollup: 2.80.0
+      rollup: ^1.20.0||^2.0.0||^3.0.0||^4.0.0
     peerDependenciesMeta:
       rollup:
         optional: true
@@ -2206,7 +2231,7 @@ packages:
     resolution: {integrity: sha512-+UihHnuLnQDQ/9wog7ym+7oawCXkjTIo0WwkK7s//0mkktTN0VhYk6fGVxH+NtGzW064w5RCGgreMDxRVhHCzw==}
     engines: {node: '>=20.0.0'}
     peerDependencies:
-      rollup: 2.80.0
+      rollup: ^2.0.0||^3.0.0||^4.0.0
     peerDependenciesMeta:
       rollup:
         optional: true
@@ -2215,7 +2240,7 @@ packages:
     resolution: {integrity: sha512-XTIWOPPcpvyKI6L1NHo0lFlCyznUEyPmPY1mc3KpPVDYulHSTvyeLNVW00QTLIAFNhR3kYnJTQHeGqU4M3n09g==}
     engines: {node: '>=14.0.0'}
     peerDependencies:
-      rollup: 2.80.0
+      rollup: ^1.20.0||^2.0.0||^3.0.0||^4.0.0
     peerDependenciesMeta:
       rollup:
         optional: true
@@ -2349,6 +2374,22 @@ packages:
     resolution: {integrity: sha512-/W1LBsMeQAdiCuH3Z2gkRspl3mlxL+butknhq4vXjmxO45vuT08BqhehxDoE4YS+m6s9lhpq6M9/PjTEAg8PYw==}
     cpu: [x64]
     os: [win32]
+
+  '@sentry/hub@6.19.7':
+    resolution: {integrity: sha512-y3OtbYFAqKHCWezF0EGGr5lcyI2KbaXW2Ik7Xp8Mu9TxbSTuwTe4rTntwg8ngPjUQU3SUHzgjqVB8qjiGqFXCA==}
+    engines: {node: '>=6'}
+
+  '@sentry/minimal@6.19.7':
+    resolution: {integrity: sha512-wcYmSJOdvk6VAPx8IcmZgN08XTXRwRtB1aOLZm+MVHjIZIhHoBGZJYTVQS/BWjldsamj2cX3YGbGXNunaCfYJQ==}
+    engines: {node: '>=6'}
+
+  '@sentry/types@6.19.7':
+    resolution: {integrity: sha512-jH84pDYE+hHIbVnab3Hr+ZXr1v8QABfhx39KknxqKWr2l0oEItzepV0URvbEhB446lk/S/59230dlUUIBGsXbg==}
+    engines: {node: '>=6'}
+
+  '@sentry/utils@6.19.7':
+    resolution: {integrity: sha512-z95ECmE3i9pbWoXQrD/7PgkBAzJYR+iXtPuTkpBjDKs86O3mT+PXOT3BAn79w2wkn7/i3vOGD2xVr1uiMl26dA==}
+    engines: {node: '>=6'}
 
   '@sideway/address@4.1.5':
     resolution: {integrity: sha512-IqO/DUQHUkPeixNQ8n0JA6102hT9CmaljNTPmQ1u8MEhBo/R4Q8eKLN/vGZxuebwOroDB4cbpjheD4+/sKFK4Q==}
@@ -2557,6 +2598,9 @@ packages:
 
   '@types/json-schema@7.0.12':
     resolution: {integrity: sha512-Hr5Jfhc9eYOQNPYO5WLDq/n4jqijdHNlDXjuAQkkt+mWdQR+XJToOHrsD4cPaMXpn6KO7y2+wM8AZEs8VpBLVA==}
+
+  '@types/json-schema@7.0.15':
+    resolution: {integrity: sha512-5+fP8P8MFNC+AyZCDxrB2pkZFPGzqQWUzpSeuuVLvm8VMcorNYavBqoFcxK8bQz4Qsbn4oUEEem4wDLfcysGHA==}
 
   '@types/linkify-it@5.0.0':
     resolution: {integrity: sha512-sVDA58zAw4eWAffKOaQH5/5j3XeayukzDk+ewSsnv3p4yJEZHCCzMDiZM8e0OUrRvmpGZ85jf4yDHkHsgBNr9Q==}
@@ -4549,6 +4593,11 @@ packages:
     resolution: {integrity: sha512-4gd7VpWNQNB4UKKCFFVcp1AVv+FMOgs9NKzjHKusc8jTMhd5eL1NqQqOpE0KzMds804/yHlglp3uxgluOqAPLw==}
     engines: {node: '>= 0.4'}
 
+  inversify@7.5.1:
+    resolution: {integrity: sha512-oWWFDU2BXiuqZynGcLDDD4tqiWAeaEUCALlCj0vk/QwHGgZY/tzDFPuTmWMY3jwRmDIHxVDkcj9SL3MFTlCEDw==}
+    peerDependencies:
+      reflect-metadata: ~0.2.2
+
   is-arguments@1.1.1:
     resolution: {integrity: sha512-8Q7EARjzEnKpt/PCD7e1cgUS0a6X8u5tdSiMqXhojOdoV9TsMsiO+9VLC5vAmO8N7/GmXn7yjR8qnA6bVAEzfA==}
     engines: {node: '>= 0.4'}
@@ -4851,6 +4900,11 @@ packages:
 
   isexe@2.0.0:
     resolution: {integrity: sha512-RHxMLp9lnKHGHRng9QFhRCMbYAcVpn69smSGcq3f36xjgVVWThj4qqLbTLlq7Ssj8B+fIQ1EuCEGI2lKsyQeIw==}
+
+  isomorphic-ws@5.0.0:
+    resolution: {integrity: sha512-muId7Zzn9ywDsyXgTIafTry2sV3nySZeUDe6YedVd1Hvuuep5AsIlqK+XefWpYTyJG5e503F2xIuT2lcU6rCSw==}
+    peerDependencies:
+      ws: '*'
 
   istanbul-lib-coverage@3.2.2:
     resolution: {integrity: sha512-O8dpsF+r0WV/8MNRKfnmrtCWhuKjxrq2w+jpzBL5UZKTi2LeVWnWOmWRxFlesJONmc+wLAGvKQZEOanko0LFTg==}
@@ -5748,9 +5802,6 @@ packages:
     resolution: {integrity: sha512-nDywThFk1i4BQK4twPQ6TA4RT8bDY96yeuCVBWL3ePARCiEKDRSrNGbFIgUJpLp+XeIR65v8ra7WuJOFUBtkMA==}
     engines: {node: '>=8'}
 
-  platform@1.3.6:
-    resolution: {integrity: sha512-fnWVljUchTro6RiCFvCXBbNhJc2NijN7oIQxbwsyL0buWJPG85v81ehlHI9fXrJsMNgTofEoWIQeClKpgxFLrg==}
-
   pluralize@8.0.0:
     resolution: {integrity: sha512-Nc3IT5yHzflTfbjgqWcCPpo7DaKy4FnpB0l/zCAW0Tc7jxAiuqSxHasntB3D7887LSrA93kDJ9IXovxJYxyLCA==}
     engines: {node: '>=4'}
@@ -5947,6 +5998,9 @@ packages:
 
   pure-rand@6.0.2:
     resolution: {integrity: sha512-6Yg0ekpKICSjPswYOuC5sku/TSWaRYlA0qsXqJgM/d/4pLPHPuTxK7Nbf7jFKzAeedUhR8C7K9Uv63FBsSo8xQ==}
+
+  purify-ts@2.1.0:
+    resolution: {integrity: sha512-+KNUHV9FxB9BbjadFdvxa+LNJIaqZmSF7CQH5Rv6+f0rBzsxm9FEqrvkALQbWYJobAja2ZCbBDUY7O4fH2znMA==}
 
   qr-scanner@1.4.2:
     resolution: {integrity: sha512-kV1yQUe2FENvn59tMZW6mOVfpq9mGxGf8l6+EGaXUOd4RBOLg7tRC83OrirM5AtDvZRpdjdlXURsHreAOSPOUw==}
@@ -6323,7 +6377,7 @@ packages:
     engines: {node: '>=14'}
     hasBin: true
     peerDependencies:
-      rollup: 2.80.0
+      rollup: 2.x || 3.x || 4.x
     peerDependenciesMeta:
       rollup:
         optional: true
@@ -6356,6 +6410,9 @@ packages:
 
   rxjs@7.8.1:
     resolution: {integrity: sha512-AA3TVj+0A2iuIoQkWEK/tqFjBq2j+6PO6Y0zJcvzLAFhEFIO3HL0vls9hWLncZbAAbK0mar7oZ4V079I/qPMxg==}
+
+  rxjs@7.8.2:
+    resolution: {integrity: sha512-dhKf903U/PQZY6boNNtAGdWbG85WAbjT/1xYoZIC7FAY0yWapOBQVsVrDl58W86//e1VpMNBtRV4MaXfdMySFA==}
 
   safe-array-concat@1.0.0:
     resolution: {integrity: sha512-9dVEFruWIsnie89yym+xWTAYASdpw3CJV7Li/6zBewGf9z2i1j31rP6jnY0pHEO4QZh6N0K11bFjWmdR8UGdPQ==}
@@ -6424,6 +6481,11 @@ packages:
 
   semver@7.5.3:
     resolution: {integrity: sha512-QBlUtyVk/5EeHbi7X0fw6liDZc7BBmEaSYn01fMU1OUYbf6GPsbTtd8WmnqbI20SeycoHSeiybkE/q1Q+qlThQ==}
+    engines: {node: '>=10'}
+    hasBin: true
+
+  semver@7.7.2:
+    resolution: {integrity: sha512-RF0Fw+rO5AMf9MAyaRXI4AV0Ulj5lMHqVxxdSgiVbixSCXoEmmX/jk0CuJw4+3SqroYO9VoUh+HcuJivvtJemA==}
     engines: {node: '>=10'}
     hasBin: true
 
@@ -7169,6 +7231,10 @@ packages:
   util@0.12.5:
     resolution: {integrity: sha512-kZf/K6hEIrWHI6XqOFUiiMa+79wE/D8Q+NCNAWclkyg3b4d2k7s0QGepNjiABc+aR3N1PAyHL7p6UcLY6LmrnA==}
 
+  uuid@11.0.3:
+    resolution: {integrity: sha512-d0z310fCWv5dJwnX1Y/MncBAqGMKEzlBb1AOf7z9K8ALnd0utBX/msg/fA0+sbyN1ihbMsLhrBlnl1ak7Wa0rg==}
+    hasBin: true
+
   uuid@11.0.5:
     resolution: {integrity: sha512-508e6IcKLrhxKdBbcA2b4KQZlLVp2+J5UwQ6F7Drckkc5N9ZJwFa4TgWtsww9UG8fGHbm6gbV19TdM5pQ4GaIA==}
     hasBin: true
@@ -7501,6 +7567,9 @@ packages:
   xmlchars@2.2.0:
     resolution: {integrity: sha512-JZnDKK8B0RCDw84FNdDAIpZK+JuJw+s7Lz8nksI7SIuU3UXJJslUthsi+uWBUYOwPFwW7W7PRLRfUKpxjtjFCw==}
 
+  xstate@5.19.2:
+    resolution: {integrity: sha512-B8fL2aP0ogn5aviAXFzI5oZseAMqN00fg/TeDa3ZtatyDcViYLIfuQl4y8qmHCiKZgGEzmnTyNtNQL9oeJE2gw==}
+
   y18n@4.0.3:
     resolution: {integrity: sha512-JKhqTOwSrqNA1NY5lSztJ1GrBiUodLMmIZuLiDaMRJ+itFd+ABVE8XBjOvIWL+rSqNDC74LCSFmlb/U4UZ4hJQ==}
 
@@ -7566,12 +7635,12 @@ snapshots:
 
   '@ardenthq/arkvault-url@1.2.0': {}
 
-  '@ardenthq/sdk-ark@3.0.0':
+  '@ardenthq/sdk-ark@3.1.0':
     dependencies:
-      '@ardenthq/sdk': 3.0.0
-      '@ardenthq/sdk-cryptography': 3.0.0
-      '@ardenthq/sdk-helpers': 3.0.0
-      '@ardenthq/sdk-intl': 3.0.0
+      '@ardenthq/sdk': 3.1.0
+      '@ardenthq/sdk-cryptography': 3.1.0
+      '@ardenthq/sdk-helpers': 3.1.0
+      '@ardenthq/sdk-intl': 3.1.0
       '@arkecosystem/ledger-transport': 2.0.0
       ajv: 8.20.0
       ajv-formats: 2.1.1(ajv@8.20.0)
@@ -7583,7 +7652,7 @@ snapshots:
       is-url-superb: 6.1.0
       node-dotify: 1.1.0
 
-  '@ardenthq/sdk-cryptography@3.0.0':
+  '@ardenthq/sdk-cryptography@3.1.0':
     dependencies:
       '@noble/hashes': 0.5.9
       '@noble/secp256k1': 1.7.1
@@ -7601,7 +7670,7 @@ snapshots:
       typeforce: 1.18.0
       uuid: 11.1.1
 
-  '@ardenthq/sdk-helpers@3.0.0':
+  '@ardenthq/sdk-helpers@3.1.0':
     dependencies:
       '@hapi/bourne': 2.1.0
       bad-words: 3.0.4
@@ -7615,30 +7684,34 @@ snapshots:
       qrcode: 1.5.4
       query-string: 9.5.1
 
-  '@ardenthq/sdk-intl@3.0.0':
+  '@ardenthq/sdk-intl@3.1.0':
     dependencies:
       dayjs: 1.11.13
       dinero.js: 1.9.1
 
-  '@ardenthq/sdk-ledger@3.0.0':
+  '@ardenthq/sdk-ledger@3.1.0':
     dependencies:
-      '@ardenthq/sdk': 3.0.0
-      '@ledgerhq/hw-transport-webhid': 6.29.4
-      '@ledgerhq/hw-transport-webusb': 6.29.4
-      platform: 1.3.6
+      '@ardenthq/sdk': 3.1.0
+      '@ledgerhq/device-management-kit': 1.14.0(rxjs@7.8.2)
+      '@ledgerhq/device-transport-kit-web-hid': 1.2.5(@ledgerhq/device-management-kit@1.14.0(rxjs@7.8.2))(rxjs@7.8.2)
+      '@ledgerhq/hw-transport': 6.37.1
+      rxjs: 7.8.2
+    transitivePeerDependencies:
+      - bufferutil
+      - utf-8-validate
 
-  '@ardenthq/sdk-markets@3.0.0':
+  '@ardenthq/sdk-markets@3.1.0':
     dependencies:
-      '@ardenthq/sdk': 3.0.0
-      '@ardenthq/sdk-intl': 3.0.0
+      '@ardenthq/sdk': 3.1.0
+      '@ardenthq/sdk-intl': 3.1.0
 
-  '@ardenthq/sdk-profiles@3.0.0':
+  '@ardenthq/sdk-profiles@3.1.0':
     dependencies:
-      '@ardenthq/sdk': 3.0.0
-      '@ardenthq/sdk-cryptography': 3.0.0
-      '@ardenthq/sdk-helpers': 3.0.0
-      '@ardenthq/sdk-intl': 3.0.0
-      '@ardenthq/sdk-markets': 3.0.0
+      '@ardenthq/sdk': 3.1.0
+      '@ardenthq/sdk-cryptography': 3.1.0
+      '@ardenthq/sdk-helpers': 3.1.0
+      '@ardenthq/sdk-intl': 3.1.0
+      '@ardenthq/sdk-markets': 3.1.0
       '@vechain/picasso': 2.1.1
       joi: 17.13.9
       localforage: 1.10.0
@@ -7648,10 +7721,10 @@ snapshots:
       semver: 7.8.6
       type-fest: 2.19.0
 
-  '@ardenthq/sdk@3.0.0':
+  '@ardenthq/sdk@3.1.0':
     dependencies:
-      '@ardenthq/sdk-helpers': 3.0.0
-      '@ardenthq/sdk-intl': 3.0.0
+      '@ardenthq/sdk-helpers': 3.1.0
+      '@ardenthq/sdk-intl': 3.1.0
       bad-words: 3.0.4
       bent: 7.3.12
       bip39: 3.1.2
@@ -9499,6 +9572,31 @@ snapshots:
     optionalDependencies:
       '@types/node': 20.14.11
 
+  '@inversifyjs/common@1.5.0': {}
+
+  '@inversifyjs/container@1.9.1(reflect-metadata@0.2.2)':
+    dependencies:
+      '@inversifyjs/common': 1.5.0
+      '@inversifyjs/core': 5.2.0(reflect-metadata@0.2.2)
+      '@inversifyjs/reflect-metadata-utils': 1.1.0(reflect-metadata@0.2.2)
+      reflect-metadata: 0.2.2
+
+  '@inversifyjs/core@5.2.0(reflect-metadata@0.2.2)':
+    dependencies:
+      '@inversifyjs/common': 1.5.0
+      '@inversifyjs/prototype-utils': 0.1.0
+      '@inversifyjs/reflect-metadata-utils': 1.1.0(reflect-metadata@0.2.2)
+    transitivePeerDependencies:
+      - reflect-metadata
+
+  '@inversifyjs/prototype-utils@0.1.0':
+    dependencies:
+      '@inversifyjs/common': 1.5.0
+
+  '@inversifyjs/reflect-metadata-utils@1.1.0(reflect-metadata@0.2.2)':
+    dependencies:
+      reflect-metadata: 0.2.2
+
   '@isaacs/cliui@8.0.2':
     dependencies:
       string-width: 5.1.2
@@ -9726,11 +9824,39 @@ snapshots:
 
   '@konforti/truncate@1.0.1': {}
 
+  '@ledgerhq/device-management-kit@1.14.0(rxjs@7.8.2)':
+    dependencies:
+      '@noble/hashes': 1.8.0
+      inversify: 7.5.1(reflect-metadata@0.2.2)
+      isomorphic-ws: 5.0.0(ws@8.23.0)
+      purify-ts: 2.1.0
+      reflect-metadata: 0.2.2
+      rxjs: 7.8.2
+      semver: 7.7.2
+      uuid: 11.0.3
+      ws: 8.23.0
+      xstate: 5.19.2
+    transitivePeerDependencies:
+      - bufferutil
+      - utf-8-validate
+
+  '@ledgerhq/device-transport-kit-web-hid@1.2.5(@ledgerhq/device-management-kit@1.14.0(rxjs@7.8.2))(rxjs@7.8.2)':
+    dependencies:
+      '@ledgerhq/device-management-kit': 1.14.0(rxjs@7.8.2)
+      '@sentry/minimal': 6.19.7
+      purify-ts: 2.1.0
+      rxjs: 7.8.2
+      uuid: 11.0.3
+
   '@ledgerhq/devices@5.51.1':
     dependencies:
       '@ledgerhq/errors': 5.50.0
       '@ledgerhq/logs': 5.50.0
       rxjs: 6.6.7
+      semver: 7.8.6
+
+  '@ledgerhq/devices@8.19.1':
+    dependencies:
       semver: 7.8.6
 
   '@ledgerhq/devices@8.4.1':
@@ -9740,38 +9866,15 @@ snapshots:
       rxjs: 7.8.1
       semver: 7.8.6
 
-  '@ledgerhq/devices@8.4.4':
-    dependencies:
-      '@ledgerhq/errors': 6.19.1
-      '@ledgerhq/logs': 6.12.0
-      rxjs: 7.8.1
-      semver: 7.8.6
-
   '@ledgerhq/errors@5.50.0': {}
 
   '@ledgerhq/errors@6.18.0': {}
-
-  '@ledgerhq/errors@6.19.1': {}
 
   '@ledgerhq/hw-transport-mocker@6.29.1':
     dependencies:
       '@ledgerhq/hw-transport': 6.31.1
       '@ledgerhq/logs': 6.12.0
       rxjs: 7.8.1
-
-  '@ledgerhq/hw-transport-webhid@6.29.4':
-    dependencies:
-      '@ledgerhq/devices': 8.4.4
-      '@ledgerhq/errors': 6.19.1
-      '@ledgerhq/hw-transport': 6.31.4
-      '@ledgerhq/logs': 6.12.0
-
-  '@ledgerhq/hw-transport-webusb@6.29.4':
-    dependencies:
-      '@ledgerhq/devices': 8.4.4
-      '@ledgerhq/errors': 6.19.1
-      '@ledgerhq/hw-transport': 6.31.4
-      '@ledgerhq/logs': 6.12.0
 
   '@ledgerhq/hw-transport@5.51.1':
     dependencies:
@@ -9786,16 +9889,17 @@ snapshots:
       '@ledgerhq/logs': 6.12.0
       events: 3.3.0
 
-  '@ledgerhq/hw-transport@6.31.4':
+  '@ledgerhq/hw-transport@6.37.1':
     dependencies:
-      '@ledgerhq/devices': 8.4.4
-      '@ledgerhq/errors': 6.19.1
-      '@ledgerhq/logs': 6.12.0
+      '@ledgerhq/devices': 8.19.1
+      '@ledgerhq/logs': 6.20.0
       events: 3.3.0
 
   '@ledgerhq/logs@5.50.0': {}
 
   '@ledgerhq/logs@6.12.0': {}
+
+  '@ledgerhq/logs@6.20.0': {}
 
   '@mswjs/interceptors@0.41.9':
     dependencies:
@@ -9809,6 +9913,8 @@ snapshots:
   '@noble/hashes@0.5.9': {}
 
   '@noble/hashes@1.5.0': {}
+
+  '@noble/hashes@1.8.0': {}
 
   '@noble/secp256k1@1.7.1': {}
 
@@ -9971,6 +10077,25 @@ snapshots:
 
   '@rollup/rollup-win32-x64-msvc@4.68.8':
     optional: true
+
+  '@sentry/hub@6.19.7':
+    dependencies:
+      '@sentry/types': 6.19.7
+      '@sentry/utils': 6.19.7
+      tslib: 1.14.1
+
+  '@sentry/minimal@6.19.7':
+    dependencies:
+      '@sentry/hub': 6.19.7
+      '@sentry/types': 6.19.7
+      tslib: 1.14.1
+
+  '@sentry/types@6.19.7': {}
+
+  '@sentry/utils@6.19.7':
+    dependencies:
+      '@sentry/types': 6.19.7
+      tslib: 1.14.1
 
   '@sideway/address@4.1.5':
     dependencies:
@@ -10192,6 +10317,8 @@ snapshots:
     optional: true
 
   '@types/json-schema@7.0.12': {}
+
+  '@types/json-schema@7.0.15': {}
 
   '@types/linkify-it@5.0.0': {}
 
@@ -12596,6 +12723,13 @@ snapshots:
       hasown: 2.0.4
       side-channel: 1.1.1
 
+  inversify@7.5.1(reflect-metadata@0.2.2):
+    dependencies:
+      '@inversifyjs/common': 1.5.0
+      '@inversifyjs/container': 1.9.1(reflect-metadata@0.2.2)
+      '@inversifyjs/core': 5.2.0(reflect-metadata@0.2.2)
+      reflect-metadata: 0.2.2
+
   is-arguments@1.1.1:
     dependencies:
       call-bind: 1.0.2
@@ -12867,6 +13001,10 @@ snapshots:
   isarray@2.0.5: {}
 
   isexe@2.0.0: {}
+
+  isomorphic-ws@5.0.0(ws@8.23.0):
+    dependencies:
+      ws: 8.23.0
 
   istanbul-lib-coverage@3.2.2: {}
 
@@ -13916,8 +14054,6 @@ snapshots:
     dependencies:
       find-up: 3.0.0
 
-  platform@1.3.6: {}
-
   pluralize@8.0.0: {}
 
   pngjs@3.4.0: {}
@@ -14032,6 +14168,10 @@ snapshots:
   punycode@2.3.1: {}
 
   pure-rand@6.0.2: {}
+
+  purify-ts@2.1.0:
+    dependencies:
+      '@types/json-schema': 7.0.15
 
   qr-scanner@1.4.2:
     dependencies:
@@ -14503,6 +14643,10 @@ snapshots:
     dependencies:
       tslib: 2.6.1
 
+  rxjs@7.8.2:
+    dependencies:
+      tslib: 2.6.3
+
   safe-array-concat@1.0.0:
     dependencies:
       call-bind: 1.0.2
@@ -14587,6 +14731,8 @@ snapshots:
   semver@7.5.3:
     dependencies:
       lru-cache: 6.0.0
+
+  semver@7.7.2: {}
 
   semver@7.8.6: {}
 
@@ -15552,6 +15698,8 @@ snapshots:
       is-typed-array: 1.1.12
       which-typed-array: 1.1.11
 
+  uuid@11.0.3: {}
+
   uuid@11.0.5: {}
 
   uuid@11.1.1: {}
@@ -15996,6 +16144,8 @@ snapshots:
   xmlbuilder@15.1.1: {}
 
   xmlchars@2.2.0: {}
+
+  xstate@5.19.2: {}
 
   y18n@4.0.3: {}
 
