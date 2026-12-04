@@ -23,7 +23,7 @@ export const isLedgerTransportSupported = () => {
 	}
 
 	//@ts-ignore
-	return !!navigator.usb || !!navigator.hid;
+	return !!navigator.hid;
 };
 
 // Assumes user has already granted permission.
