@@ -33,8 +33,6 @@ jobs:
                   ref: ${{ github.head_ref }}
 
             - uses: pnpm/action-setup@v6
-              with:
-                  version: 10
 
             - uses: actions/setup-node@v6
               with:
@@ -80,8 +78,6 @@ jobs:
                   ref: ${{ github.head_ref }}
 
             - uses: pnpm/action-setup@v6
-              with:
-                  version: 10
 
             - uses: actions/setup-node@v6
               with:
@@ -146,8 +142,6 @@ jobs:
                   ref: ${{ github.head_ref }}
 
             - uses: pnpm/action-setup@v6
-              with:
-                  version: 10
 
             - uses: actions/setup-node@v6
               with:
@@ -212,8 +206,6 @@ jobs:
                   ref: ${{ github.head_ref }}
 
             - uses: pnpm/action-setup@v6
-              with:
-                  version: 10
 
             - uses: actions/setup-node@v6
               with:
@@ -278,8 +270,6 @@ jobs:
                   ref: ${{ github.head_ref }}
 
             - uses: pnpm/action-setup@v6
-              with:
-                  version: 10
 
             - uses: actions/setup-node@v6
               with:
@@ -344,8 +334,6 @@ jobs:
                   ref: ${{ github.head_ref }}
 
             - uses: pnpm/action-setup@v6
-              with:
-                  version: 10
 
             - uses: actions/setup-node@v6
               with:
@@ -410,8 +398,6 @@ jobs:
                   ref: ${{ github.head_ref }}
 
             - uses: pnpm/action-setup@v6
-              with:
-                  version: 10
 
             - uses: actions/setup-node@v6
               with:
@@ -476,8 +462,6 @@ jobs:
                   ref: ${{ github.head_ref }}
 
             - uses: pnpm/action-setup@v6
-              with:
-                  version: 10
 
             - uses: actions/setup-node@v6
               with:
@@ -542,8 +526,6 @@ jobs:
                   ref: ${{ github.head_ref }}
 
             - uses: pnpm/action-setup@v6
-              with:
-                  version: 10
 
             - uses: actions/setup-node@v6
               with:
@@ -608,8 +590,6 @@ jobs:
                   ref: ${{ github.head_ref }}
 
             - uses: pnpm/action-setup@v6
-              with:
-                  version: 10
 
             - uses: actions/setup-node@v6
               with:
