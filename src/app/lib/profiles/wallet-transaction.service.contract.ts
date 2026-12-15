@@ -128,6 +128,15 @@ export interface ITransactionService {
 	signContractDeployment(input: Services.ContractDeploymentInput): Promise<string>;
 
 	/**
+	 * Sign a Approve Contract transaction
+	 *
+	 * @param {Services.ApproveContractInput} input
+	 * @return {Promise<string>}
+	 * @memberof ITransactionService
+	 */
+	signApproveContract(input: Services.ApproveContractInput): Promise<string>;
+
+	/**
 	 * Sign a Vote transaction.
 	 *
 	 * @param {Services.VoteInput} input
@@ -144,6 +153,15 @@ export interface ITransactionService {
 	 * @memberof ITransactionService
 	 */
 	signMultiPayment(input: Services.MultiPaymentInput): Promise<string>;
+
+	/**
+	 * Sign a Batch Token Transfer transaction.
+	 *
+	 * @param {Services.BatchTransferInput} input
+	 * @return {Promise<string>}
+	 * @memberof ITransactionService
+	 */
+	signBatchTransfer(input: Services.BatchTransferInput): Promise<string>;
 
 	/**
 	 * Sign a Delegate Resignation transaction.

@@ -6,6 +6,7 @@ import {
 	getMainsailProfileId,
 	getDefaultMainsailWalletId,
 	getDefaultWalletMnemonic,
+	mockLedgerTransportError,
 	mockNanoXTransport,
 	render,
 	screen,
@@ -235,7 +236,7 @@ describe("SendVote", () => {
 
 		expect(screen.getByTestId(reviewStepID)).toBeInTheDocument();
 
-		await waitFor(() => expect(screen.getByTestId(reviewStepID)).toHaveTextContent(validatorData[1].address));
+		await waitFor(() => expect(screen.getByTestId(reviewStepID)).toHaveTextContent(wallet.address()));
 
 		// Back to select a validator page
 		await waitFor(() => expect(backButton()).not.toBeDisabled());
@@ -266,7 +267,7 @@ describe("SendVote", () => {
 		);
 
 		expect(screen.getByTestId(reviewStepID)).toBeInTheDocument();
-		await waitFor(() => expect(screen.getByTestId(reviewStepID)).toHaveTextContent(validatorData[0].address));
+		await waitFor(() => expect(screen.getByTestId(reviewStepID)).toHaveTextContent(wallet.address()));
 
 		// Back to select a validator page
 		await waitFor(() => expect(backButton()).not.toBeDisabled());
@@ -300,7 +301,7 @@ describe("SendVote", () => {
 
 		expect(screen.getByTestId(reviewStepID)).toBeInTheDocument();
 
-		await waitFor(() => expect(screen.getByTestId(reviewStepID)).toHaveTextContent(validatorData[0].address));
+		await waitFor(() => expect(screen.getByTestId(reviewStepID)).toHaveTextContent(wallet.address()));
 
 		expect(screen.getAllByRole("radio")[1]).toBeChecked();
 
@@ -350,7 +351,82 @@ describe("SendVote", () => {
 		votingMock.mockRestore();
 	});
 
-	it("should send a unvote & vote transaction and use split voting method", async () => {
+	it("should pass `legacyNonce` when wallet is a legacy cold wallet", async () => {
+		const isLegacyColdSpy = vi.spyOn(wallet, "isLegacyCold").mockReturnValue(true);
+		const legacyNonceSpy = vi.spyOn(wallet, "legacyNonce").mockReturnValue(BigNumber.make(1));
+
+		await wallet.synchroniser().votes();
+
+		const voteURL = `/profiles/${fixtureProfileId}/wallets/${wallet.id()}/send-vote`;
+
+		const votes: VoteValidatorProperties[] = [
+			{
+				amount: 10,
+				validatorAddress: validatorData[0].address,
+			},
+		];
+
+		render(
+			<Component activeProfile={profile} activeNetwork={wallet.network()} activeWallet={wallet} votes={votes} />,
+			{
+				route: `${voteURL}`,
+			},
+		);
+
+		expect(screen.getByTestId(reviewStepID)).toBeInTheDocument();
+
+		await waitFor(() => expect(screen.getByTestId(reviewStepID)).toHaveTextContent(wallet.address()));
+
+		expect(screen.getAllByRole("radio")[1]).toBeChecked();
+
+		await waitFor(() => expect(continueButton()).not.toBeDisabled());
+		await userEvent.click(continueButton());
+
+		// AuthenticationStep
+		expect(screen.getByTestId(authenticationStepID)).toBeInTheDocument();
+
+		const signVoteMock = vi
+			.spyOn(wallet.transaction(), "signVote")
+			.mockReturnValue(Promise.resolve(transactionFixture.data.id));
+		const broadcastVoteMock = vi
+			.spyOn(wallet.transaction(), "broadcast")
+			.mockResolvedValue({ accepted: [transactionFixture.data.id], errors: {}, rejected: [] });
+		const transactionVoteMock = createVoteTransactionMock(wallet);
+
+		const passwordInput = screen.getByTestId("AuthenticationStep__mnemonic");
+		await userEvent.clear(passwordInput);
+		await userEvent.type(passwordInput, passphrase);
+
+		expect(passwordInput).toHaveValue(passphrase);
+
+		await waitFor(() => expect(sendButton()).not.toBeDisabled());
+
+		await act(async () => {
+			await userEvent.click(sendButton());
+		});
+
+		expect(legacyNonceSpy).toHaveBeenCalled();
+		expect(isLegacyColdSpy).toHaveBeenCalled();
+
+		await waitFor(() => {
+			expect(signVoteMock).toHaveBeenCalledWith(
+				expect.objectContaining({
+					gasLimit: expect.any(BigNumber),
+					gasPrice: expect.any(BigNumber),
+					nonce: expect.any(String),
+					signatory: expect.any(Object),
+				}),
+			);
+		});
+
+		signVoteMock.mockRestore();
+		broadcastVoteMock.mockRestore();
+		transactionVoteMock.mockRestore();
+		isLegacyColdSpy.mockRestore();
+		legacyNonceSpy.mockRestore();
+	});
+
+	it("should send an unvote & vote transaction and use split voting method", async () => {
 		const votesMock = vi.spyOn(wallet.voting(), "current").mockImplementation(votingMockImplementation);
 
 		await wallet.synchroniser().votes();
@@ -382,7 +458,7 @@ describe("SendVote", () => {
 
 		expect(screen.getByTestId(reviewStepID)).toBeInTheDocument();
 
-		await waitFor(() => expect(screen.getByTestId(reviewStepID)).toHaveTextContent(validatorData[0].address));
+		await waitFor(() => expect(screen.getByTestId(reviewStepID)).toHaveTextContent(wallet.address()));
 
 		expect(screen.getAllByRole("radio")[1]).toBeChecked();
 
@@ -629,7 +705,7 @@ describe("SendVote", () => {
 
 		expect(screen.getByTestId(reviewStepID)).toBeInTheDocument();
 
-		await waitFor(() => expect(screen.getByTestId(reviewStepID)).toHaveTextContent(validatorData[0].address));
+		await waitFor(() => expect(screen.getByTestId(reviewStepID)).toHaveTextContent(wallet.address()));
 
 		await userEvent.click(screen.getAllByText(transactionTranslations.INPUT_FEE_VIEW_TYPE.ADVANCED)[0]);
 
@@ -679,7 +755,7 @@ describe("SendVote", () => {
 
 		expect(screen.getByTestId(reviewStepID)).toBeInTheDocument();
 
-		await waitFor(() => expect(screen.getByTestId(reviewStepID)).toHaveTextContent(validatorData[0].address));
+		await waitFor(() => expect(screen.getByTestId(reviewStepID)).toHaveTextContent(wallet.address()));
 
 		await userEvent.click(screen.getAllByText(transactionTranslations.INPUT_FEE_VIEW_TYPE.ADVANCED)[0]);
 
@@ -773,7 +849,7 @@ describe("SendVote", () => {
 
 		expect(screen.getByTestId(reviewStepID)).toBeInTheDocument();
 
-		await waitFor(() => expect(screen.getByTestId(reviewStepID)).toHaveTextContent(validatorData[0].address));
+		await waitFor(() => expect(screen.getByTestId(reviewStepID)).toHaveTextContent(wallet.address()));
 
 		await waitFor(() => expect(continueButton()).not.toBeDisabled());
 		await userEvent.click(continueButton());
@@ -838,7 +914,7 @@ describe("SendVote", () => {
 
 		expect(screen.getByTestId(reviewStepID)).toBeInTheDocument();
 
-		await waitFor(() => expect(screen.getByTestId(reviewStepID)).toHaveTextContent(validatorData[0].address));
+		await waitFor(() => expect(screen.getByTestId(reviewStepID)).toHaveTextContent(wallet.address()));
 
 		await waitFor(() => expect(continueButton()).not.toBeDisabled());
 		await userEvent.click(continueButton());
@@ -883,7 +959,7 @@ describe("SendVote", () => {
 
 		expect(screen.getByTestId(reviewStepID)).toBeInTheDocument();
 
-		await waitFor(() => expect(screen.getByTestId(reviewStepID)).toHaveTextContent(validatorData[0].address));
+		await waitFor(() => expect(screen.getByTestId(reviewStepID)).toHaveTextContent(wallet.address()));
 
 		await waitFor(() => expect(continueButton()).not.toBeDisabled());
 		await userEvent.click(continueButton());
@@ -1012,7 +1088,7 @@ describe("SendVote", () => {
 
 		expect(screen.getByTestId(reviewStepID)).toBeInTheDocument();
 
-		await waitFor(() => expect(screen.getByTestId(reviewStepID)).toHaveTextContent(validatorData[0].address));
+		await waitFor(() => expect(screen.getByTestId(reviewStepID)).toHaveTextContent(wallet.address()));
 
 		const address = wallet.address();
 		const balance = wallet.balance();
@@ -1112,7 +1188,7 @@ describe("SendVote", () => {
 
 		expect(screen.getByTestId(reviewStepID)).toBeInTheDocument();
 
-		await waitFor(() => expect(screen.getByTestId(reviewStepID)).toHaveTextContent(validatorData[0].address));
+		await waitFor(() => expect(screen.getByTestId(reviewStepID)).toHaveTextContent(wallet.address()));
 
 		await waitFor(() => expect(continueButton()).not.toBeDisabled());
 		await userEvent.click(continueButton());
@@ -1126,6 +1202,47 @@ describe("SendVote", () => {
 		voteTransactionMock.mockRestore();
 		nanoXMock.mockRestore();
 		isEthBasedAppSpy.mockRestore();
+
+		process.env.REACT_APP_IS_UNIT = "1";
+	});
+
+	it("should abort and show an error when the ledger device is not available", async () => {
+		const listenSpy = mockLedgerTransportError("Access denied to use Ledger device");
+		const isLedgerSpy = vi.spyOn(wallet, "isLedger").mockImplementation(() => true);
+
+		const voteURL = `/profiles/${fixtureProfileId}/wallets/${wallet.id()}/send-vote`;
+
+		const unvotes: VoteValidatorProperties[] = [
+			{
+				amount: 10,
+				validatorAddress: validatorData[0].address,
+			},
+		];
+
+		render(
+			<Component
+				activeProfile={profile}
+				activeNetwork={wallet.network()}
+				activeWallet={wallet}
+				votes={[]}
+				unvotes={unvotes}
+			/>,
+			{ route: `${voteURL}` },
+		);
+
+		expect(screen.getByTestId(reviewStepID)).toBeInTheDocument();
+
+		await waitFor(() => expect(screen.getByTestId(reviewStepID)).toHaveTextContent(wallet.address()));
+
+		await waitFor(() => expect(continueButton()).not.toBeDisabled());
+		await userEvent.click(continueButton());
+
+		await expect(screen.findByTestId("ErrorStep__errorMessage")).resolves.toHaveValue(
+			"Access denied to use Ledger device.",
+		);
+
+		listenSpy.mockRestore();
+		isLedgerSpy.mockRestore();
 	});
 
 	it("should disable send button if the encryption password is not provided", async () => {
@@ -1150,7 +1267,7 @@ describe("SendVote", () => {
 
 		expect(screen.getByTestId(reviewStepID)).toBeInTheDocument();
 
-		await waitFor(() => expect(screen.getByTestId(reviewStepID)).toHaveTextContent(validatorData[0].address));
+		await waitFor(() => expect(screen.getByTestId(reviewStepID)).toHaveTextContent(wallet.address()));
 
 		expect(screen.getAllByRole("radio")[1]).toBeChecked();
 

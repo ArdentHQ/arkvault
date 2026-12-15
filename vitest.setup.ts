@@ -1,16 +1,30 @@
 import "@testing-library/jest-dom";
 import MockDate from "mockdate";
 import { bootEnvironmentWithProfileFixtures } from "@/utils/test-helpers";
+import { createLedgerTransportFactoryMock, mockCanvas } from "@/utils/vitest-mocks";
+
 import { env, getMainsailProfileId } from "@/utils/testing-library";
 import "cross-fetch/polyfill";
 import crypto from "crypto";
-import "jest-styled-components";
 import { server } from "./src/tests/mocks/server";
 import { pwnedMock } from "./src/tests/mocks/handlers/pwned";
 import { actWarningsAsErrors } from "./src/utils/test-plugins";
 import * as matchers from "jest-extended";
 
+// p-queue v10 extends EventTarget and calls node:events.setMaxListeners(Infinity, this)
+// in its constructor. Node.js 22 setMaxListeners validates the target is a native
+// EventTarget, but jsdom replaces globalThis.EventTarget so the check fails.
+// Suppress the node:events lookup so PQueue works in jsdom environments.
+if (process.getBuiltinModule) {
+	const orig = process.getBuiltinModule.bind(process);
+	process.getBuiltinModule = (name: string) => (name === "node:events" ? undefined : orig(name));
+}
+
 expect.extend(matchers);
+
+vi.mock("@/app/contexts/Ledger/ledger.transport.factory", () => {
+	return { LedgerTransportFactory: createLedgerTransportFactoryMock() };
+});
 
 vi.mock("@faustbrian/node-haveibeenpwned", () => ({
 	pwned: async () => pwnedMock(),
@@ -86,6 +100,14 @@ vi.mock("p-retry", async () => {
 
 vi.mock("browser-fs-access");
 
+vi.mock("react-router", async () => {
+	const actual = await vi.importActual("react-router");
+	return {
+		...actual,
+		useSearchParams: vi.fn(actual.useSearchParams),
+	};
+});
+
 const createLocalStorageMock = () => {
 	const store: Record<string, string> = {};
 	return {
@@ -126,7 +148,7 @@ beforeAll(async () => {
 	MockDate.set(new Date("2026-03-26T00:00:00.000Z"));
 
 	process.env.REACT_APP_IS_UNIT = "1";
-	server.listen({ onUnhandledRequest: "warn" });
+	server.listen({ onUnhandledFrame: "warn" });
 
 	await bootEnvironmentWithProfileFixtures({ env, shouldRestoreDefaultProfile: true });
 
@@ -239,3 +261,5 @@ Object.defineProperty(window, "$zopim", {
 });
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
+
+mockCanvas();

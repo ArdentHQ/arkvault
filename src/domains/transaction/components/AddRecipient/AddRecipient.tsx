@@ -18,9 +18,7 @@ import { Tooltip } from "@/app/components/Tooltip";
 import { useExchangeRate } from "@/app/hooks/use-exchange-rate";
 import { useFormContext } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import { SelectToken } from "@/domains/tokens/components/SelectToken";
 import { Enums } from "@/app/lib/mainsail";
-import { useTransferAssets } from "@/domains/transaction/hooks/use-send-transfer-assets";
 import { DISPLAY_DECIMALS } from "@/domains/transaction/utils";
 
 const TransferType = ({ isSingle, onChange, maxRecipients, disableMultiple }: ToggleButtonProperties) => {
@@ -44,7 +42,7 @@ const TransferType = ({ isSingle, onChange, maxRecipients, disableMultiple }: To
 			/>
 
 			<Tooltip content={t("TRANSACTION.RECIPIENTS_HELPTEXT", { count: maxRecipients })}>
-				<div className="questionmark bg-theme-primary-100 text-theme-primary-600 dark:bg-theme-secondary-800 dark:text-theme-secondary-200 hover:bg-theme-primary-700 dim:bg-theme-dim-700 dim:text-theme-dim-50 flex h-5 w-5 cursor-pointer items-center justify-center rounded-full hover:text-white">
+				<div className="questionmark flex h-5 w-5 cursor-pointer items-center justify-center rounded-full bg-theme-primary-100 text-theme-primary-600 hover:bg-theme-primary-700 hover:text-white dim:bg-theme-dim-700 dim:text-theme-dim-50 dark:bg-theme-secondary-800 dark:text-theme-secondary-200">
 					<Icon name="QuestionMarkSmall" size="sm" />
 				</div>
 			</Tooltip>
@@ -57,13 +55,13 @@ export const AddRecipient = ({
 	profile,
 	recipients = [],
 	wallet,
-	onTokenChange,
 	tokens = [],
 	isTokenTransfer,
+	isSingle,
+	onIsSingleChange,
 }: AddRecipientProperties) => {
 	const { t } = useTranslation();
 	const [addedRecipients, setAddedRecipients] = useState<RecipientItem[]>([]);
-	const [isSingle, setIsSingle] = useState(recipients.length <= 1);
 	const isMountedReference = useRef(false);
 
 	const {
@@ -84,33 +82,24 @@ export const AddRecipient = ({
 		isSendAllSelected,
 		tokenContractAddress,
 	} = watch();
+
 	const { sendTransfer } = useValidation();
 	const selectedAsset = tokenContractAddress;
 	const selectedToken = tokens.find((token) => token.token().address() === selectedAsset);
 
-	const ticker = network?.ticker();
+	const ticker = selectedToken ? selectedToken.token().displaySymbol() : network?.ticker();
 	const exchangeTicker = profile.settings().get(Contracts.ProfileSetting.ExchangeCurrency) as string;
 	const { convert } = useExchangeRate({ exchangeTicker, profile, ticker });
 
 	const maxRecipients = network?.multiPaymentRecipients() ?? 0;
 
 	const remainingBalance = useMemo(() => {
-		if (wallet) {
-			const token = wallet
-				.tokens()
-				.values()
-				.find((token) => token.token().address() === selectedAsset);
+		const token = wallet
+			?.tokens()
+			.values()
+			.find((token) => token.token().address() === selectedAsset);
 
-			if (token) {
-				return token.balance();
-			}
-
-			if (!selectedAsset) {
-				return BigNumber.ZERO;
-			}
-		}
-
-		let senderBalance = BigNumber.make(wallet?.balance() || 0);
+		let senderBalance = token ? token.balance() : BigNumber.make(wallet?.balance() || 0);
 
 		if (isSingle) {
 			return senderBalance;
@@ -124,13 +113,6 @@ export const AddRecipient = ({
 	}, [addedRecipients, wallet, isSingle, selectedAsset]);
 
 	const isSenderFilled = useMemo(() => !!network?.id() && !!senderAddress, [network, senderAddress]);
-
-	// Force single send when a token is selected.
-	useEffect(() => {
-		if (selectedToken && !isSingle) {
-			setIsSingle(true);
-		}
-	}, [selectedToken, isSingle]);
 
 	const clearFields = useCallback(() => {
 		setValue("amount", undefined);
@@ -201,6 +183,16 @@ export const AddRecipient = ({
 	}, [isSingle, clearErrors, clearFields, addedRecipients, setValue]);
 
 	useEffect(() => {
+		if (!isMountedReference.current) {
+			return;
+		}
+
+		if (isSingle) {
+			setAddedRecipients([]);
+		}
+	}, [isSingle]);
+
+	useEffect(() => {
 		if (!isSingle) {
 			setValue("isSendAllSelected", false);
 		}
@@ -239,9 +231,7 @@ export const AddRecipient = ({
 			alias: recipientAlias,
 			amount: balance,
 		});
-	}, [isSendAllSelected, remainingBalance, setValue]);
-
-	const { assets } = useTransferAssets({ isSingle, profile, tokens });
+	}, [isSendAllSelected, remainingBalance.toString(), setValue]);
 
 	const singleRecipientOnChange = ({
 		address,
@@ -302,7 +292,7 @@ export const AddRecipient = ({
 								value={convert(amount || 0)}
 								ticker={exchangeTicker}
 								data-testid="AddRecipient__currency-balance"
-								className="whitespace-no-break text-theme-secondary-500 dark:text-theme-secondary-700 text-sm font-semibold"
+								className="whitespace-no-break text-sm font-semibold text-theme-secondary-500 dark:text-theme-secondary-700"
 							/>
 						),
 					},
@@ -311,8 +301,8 @@ export const AddRecipient = ({
 
 	return (
 		<AddRecipientWrapper>
-			<div className="text-theme-secondary-text hover:text-theme-primary-600 dim:text-theme-dim-200 mb-2 flex items-center justify-between">
-				<div className="text-sm leading-[17px] font-semibold transition-colors duration-100 sm:text-base sm:leading-5">
+			<div className="mb-2 flex items-center justify-between text-theme-secondary-text hover:text-theme-primary-600 dim:text-theme-dim-200">
+				<div className="text-sm font-semibold leading-[17px] transition-colors duration-100 sm:text-base sm:leading-5">
 					{t("TRANSACTION.RECIPIENT")}
 				</div>
 
@@ -320,10 +310,8 @@ export const AddRecipient = ({
 					<TransferType
 						maxRecipients={maxRecipients}
 						isSingle={isSingle}
-						disableMultiple={!!selectedToken || !selectedAsset}
-						onChange={(isSingle) => {
-							setIsSingle(isSingle);
-						}}
+						disableMultiple={!selectedAsset}
+						onChange={onIsSingleChange}
 					/>
 				)}
 			</div>
@@ -357,44 +345,15 @@ export const AddRecipient = ({
 								}}
 							/>
 						</FormField>
-
-						<FormField name="asset">
-							<div className="block space-y-2 sm:hidden">
-								<FormLabel>
-									<div>{t("COMMON.ASSET")}</div>
-								</FormLabel>
-								<SelectToken
-									value={selectedAsset}
-									tokens={assets}
-									onChange={({ value }) => {
-										const tokenAddress = value;
-										const token = tokens.find((token) => token.token().address() === tokenAddress);
-
-										if (amount) {
-											void trigger("amount");
-										}
-
-										setValue("tokenContractAddress", tokenAddress, {
-											shouldDirty: true,
-											shouldValidate: true,
-										});
-
-										onTokenChange?.(token);
-									}}
-								/>
-							</div>
-						</FormField>
 					</div>
 
 					<FormField name="amount">
 						<FormLabel>
 							<span className="items-centers flex w-full justify-between">
 								<div className="flex flex-row items-center gap-1.5">
-									<span className="sm:hidden">{t("COMMON.AMOUNT")}</span>
-									<span className="hidden text-base leading-5 sm:block">
-										{t("COMMON.ASSET_AMOUNT")}
-									</span>
-									<span className="text-theme-secondary-700 dark:text-theme-dark-200 dim:text-theme-dim-200 text-sm sm:hidden">
+									<span>{t("COMMON.AMOUNT")}</span>
+
+									<span className="text-sm text-theme-secondary-700 dim:text-theme-dim-200 dark:text-theme-dark-200 sm:hidden">
 										(
 										<Amount
 											value={remainingBalance}
@@ -406,10 +365,10 @@ export const AddRecipient = ({
 									</span>
 								</div>
 								<div className="flex flex-row items-center gap-2">
-									{isSenderFilled && (
+									{isSenderFilled && isSingle && (
 										<div
 											data-testid="AddRecipient__available"
-											className="text-theme-secondary-700 dark:text-theme-dark-200 dim:text-theme-dim-200 hidden sm:flex"
+											className="hidden text-theme-secondary-700 dim:text-theme-dim-200 dark:text-theme-dark-200 sm:flex"
 										>
 											<span className="hidden pr-1 sm:inline">{t("COMMON.BALANCE")}:</span>
 											<Amount
@@ -420,9 +379,23 @@ export const AddRecipient = ({
 											/>
 										</div>
 									)}
-									{isSenderFilled && !!remainingBalance && isSingle && (
+									{isSenderFilled && !isSingle && (
 										<div
-											className="bg-theme-secondary-300 dark:bg-theme-dark-700 dim:bg-theme-dim-700 hidden h-3 w-px sm:flex"
+											data-testid="AddRecipient__remaining"
+											className="hidden text-theme-secondary-700 dim:text-theme-dim-200 dark:text-theme-dark-200 sm:flex"
+										>
+											<span className="hidden pr-1 sm:inline">{t("COMMON.REMAINING")}:</span>
+											<Amount
+												value={remainingBalance.decimalPlaces(DISPLAY_DECIMALS)}
+												ticker={ticker}
+												showTicker
+												showCompactFormat
+											/>
+										</div>
+									)}
+									{isSenderFilled && !remainingBalance.isZero() && isSingle && (
+										<div
+											className="hidden h-3 w-px bg-theme-secondary-300 dim:bg-theme-dim-700 dark:bg-theme-dark-700 sm:flex"
 											data-testid="AddRecipient__divider"
 										/>
 									)}
@@ -432,7 +405,7 @@ export const AddRecipient = ({
 												type="button"
 												variant="transparent"
 												disabled={!isSenderFilled}
-												className="text-theme-navy-600 dim:text-theme-dim-navy-600 p-0 text-sm"
+												className="p-0 text-sm text-theme-navy-600 underline-offset-4 hover:text-theme-navy-700 hover:underline dim:text-theme-dim-navy-600 dim:hover:text-theme-dim-navy-700 dark:hover:text-theme-dark-navy-500"
 												onClick={() => {
 													setValue("isSendAllSelected", !getValues("isSendAllSelected"));
 												}}
@@ -446,32 +419,9 @@ export const AddRecipient = ({
 							</span>
 						</FormLabel>
 
-						<div className="flex">
-							<div className="hidden w-full sm:block sm:max-w-44">
-								<SelectToken
-									value={selectedAsset}
-									tokens={assets}
-									className="sm:rounded-r-none sm:border-r-transparent"
-									onChange={({ value }) => {
-										const tokenAddress = value;
-										const token = tokens.find((token) => token.token().address() === tokenAddress);
-
-										if (amount) {
-											void trigger("amount");
-										}
-
-										setValue("tokenContractAddress", tokenAddress, {
-											shouldDirty: true,
-											shouldValidate: true,
-										});
-
-										onTokenChange?.(token);
-									}}
-								/>
-							</div>
+						<div className="relative flex">
 							<div className="flex-1">
 								<InputCurrency
-									className="sm:rounded-l-none"
 									network={network}
 									disabled={!isSenderFilled}
 									data-testid="AddRecipient__amount"
@@ -496,6 +446,7 @@ export const AddRecipient = ({
 							</div>
 						</div>
 					</FormField>
+
 					{!isSingle && (
 						<Button
 							disabled={

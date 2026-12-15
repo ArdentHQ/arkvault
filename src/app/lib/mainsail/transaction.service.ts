@@ -1,6 +1,5 @@
 import {
-	AbiEncoder,
-	ContractAddresses,
+	BatchTransferBuilder,
 	EvmCallBuilder,
 	MultipaymentBuilder,
 	Network,
@@ -9,10 +8,13 @@ import {
 	UnvoteBuilder,
 	UsernameRegistrationBuilder,
 	UsernameResignationBuilder,
+	ValidatorUpdateBuilder,
 	ValidatorRegistrationBuilder,
 	ValidatorResignationBuilder,
 	VoteBuilder,
 	TokenTransferBuilder,
+	TokenApproveBuilder,
+	ContractAddresses,
 } from "@arkecosystem/typescript-crypto";
 import { BigNumber, get } from "@/app/lib/helpers";
 
@@ -37,7 +39,8 @@ type TransactionsInputs =
 	| Services.TransferInput
 	| Services.VoteInput
 	| Services.ValidatorRegistrationInput
-	| Services.ValidatorResignationInput;
+	| Services.ValidatorResignationInput
+	| Services.BatchTransferInput;
 
 export class TransactionService {
 	readonly #ledgerService!: LedgerService;
@@ -147,24 +150,74 @@ export class TransactionService {
 		);
 	}
 
+	public async batchTransfer(input: Services.BatchTransferInput): Promise<SignedTransactionData> {
+		this.#assertGasFee(input);
+
+		if (!input.data.payments || input.data.payments.length === 0) {
+			throw new Error(
+				`[TransactionService#batchTransfer] Expected payments to be defined and non-empty but received ${typeof input.data.payments} with length ${input.data.payments?.length ?? 0}`,
+			);
+		}
+
+		const token = input.token;
+		assertToken(token);
+
+		const nonce = await this.#generateNonce(input);
+
+		const builder = BatchTransferBuilder.new({
+			senderPublicKey: input.signatory.publicKey(),
+		})
+			.tokenAddress(token.token().address())
+			.nonce(nonce)
+			.gasPrice(UnitConverter.parseUnits(input.gasPrice.toString(), "gwei"))
+			.gasLimit(input.gasLimit.toString());
+
+		for (const payment of input.data.payments) {
+			const amount = BigNumber.make(payment.amount, token.token().decimals()).toSatoshi();
+			builder.addRecipient(payment.to, BigInt(amount.toFixed(0)));
+		}
+
+		await this.#sign(input, builder);
+
+		return new SignedTransactionData().configure(
+			{
+				...builder.transaction.data,
+				tokens: input.data.payments.map((payment, index) => ({
+					from: input.signatory.address(),
+					index,
+					metadata: {
+						tokenAddress: token.token().address(),
+						tokenDecimals: token.token().decimals(),
+						tokenName: token.token().name(),
+						tokenSymbol: token.token().symbol(),
+					},
+					to: payment.to,
+					value: BigNumber.make(payment.amount, token.token().decimals()).toFixed(0),
+				})),
+			},
+			builder.transaction.serialize().toString("hex"),
+		);
+	}
+
 	public async validatorRegistration(input: Services.ValidatorRegistrationInput): Promise<SignedTransactionData> {
 		this.#assertGasFee(input);
 
-		if (!input.data.validatorPublicKey) {
+		if (!input.data.validatorPassphrase) {
 			throw new Error(
-				`[TransactionService#validatorRegistration] Expected validatorPublicKey to be defined but received ${typeof input
-					.data.validatorPublicKey}`,
+				`[TransactionService#validatorRegistration] Expected validatorPassphrase to be defined but received ${typeof input
+					.data.validatorPassphrase}`,
 			);
 		}
 
 		const nonce = await this.#generateNonce(input);
+		const { address } = await this.#signerData(input);
 
-		const builder = await ValidatorRegistrationBuilder.new()
-			.validatorPublicKey(`0x${input.data.validatorPublicKey}`)
+		const builder = ValidatorRegistrationBuilder.new()
+			.validatorProof(input.data.validatorPassphrase, address!)
 			.nonce(nonce)
 			.gasPrice(UnitConverter.parseUnits(input.gasPrice.toString(), "gwei"))
 			.gasLimit(input.gasLimit.toString())
-			.value(input.data.value);
+			.value(BigNumber.make(input.data.value).toFixed(0));
 
 		await this.#sign(input, builder);
 
@@ -177,22 +230,18 @@ export class TransactionService {
 	public async updateValidator(input: Services.UpdateValidatorInput): Promise<SignedTransactionData> {
 		this.#assertGasFee(input);
 
-		if (!input.data.validatorPublicKey) {
+		if (!input.data.validatorPassphrase) {
 			throw new Error(
-				`[TransactionService#updateValidator] Expected validatorPublicKey to be defined but received ${typeof input
-					.data.validatorPublicKey}`,
+				`[TransactionService#updateValidator] Expected validatorPassphrase to be defined but received ${typeof input
+					.data.validatorPassphrase}`,
 			);
 		}
 
 		const nonce = await this.#generateNonce(input);
+		const { address } = await this.#signerData(input);
 
-		const builder = await EvmCallBuilder.new({
-			senderPublicKey: "",
-			value: "0",
-		})
-
-			.to(ContractAddresses.CONSENSUS)
-			.payload(new AbiEncoder().encodeFunctionCall("updateValidator", [`0x${input.data.validatorPublicKey}`]))
+		const builder = ValidatorUpdateBuilder.new()
+			.validatorProof(input.data.validatorPassphrase, address!)
 			.nonce(nonce)
 			.gasPrice(UnitConverter.parseUnits(input.gasPrice.toString(), "gwei"))
 			.gasLimit(input.gasLimit.toString());
@@ -229,8 +278,12 @@ export class TransactionService {
 			);
 		}
 
+		if (!vote) {
+			throw new Error("[TransactionService#vote] Expected votes or unvotes to be defined");
+		}
+
 		const builder = await VoteBuilder.new()
-			.vote(vote?.id)
+			.vote(vote.id)
 			.nonce(nonce)
 			.gasPrice(UnitConverter.parseUnits(input.gasPrice.toString(), "gwei"))
 			.gasLimit(input.gasLimit.toString());
@@ -247,6 +300,10 @@ export class TransactionService {
 	 * @inheritDoc
 	 */
 	public async multiPayment(input: Services.MultiPaymentInput): Promise<SignedTransactionData> {
+		if (input.token) {
+			return await this.batchTransfer(input as Services.BatchTransferInput);
+		}
+
 		this.#assertGasFee(input);
 
 		if (!input.data.payments) {
@@ -309,8 +366,7 @@ export class TransactionService {
 		const builder = await UsernameResignationBuilder.new()
 			.nonce(nonce)
 			.gasPrice(UnitConverter.parseUnits(input.gasPrice.toString(), "gwei"))
-			.gasLimit(input.gasLimit.toString())
-			.sign(input.signatory.signingKey());
+			.gasLimit(input.gasLimit.toString());
 
 		await this.#sign(input, builder);
 
@@ -328,8 +384,7 @@ export class TransactionService {
 		const builder = await ValidatorResignationBuilder.new()
 			.nonce(nonce)
 			.gasPrice(UnitConverter.parseUnits(input.gasPrice.toString(), "gwei"))
-			.gasLimit(input.gasLimit.toString())
-			.sign(input.signatory.signingKey());
+			.gasLimit(input.gasLimit.toString());
 
 		await this.#sign(input, builder);
 
@@ -348,8 +403,46 @@ export class TransactionService {
 			.nonce(nonce)
 			.payload(input.data.bytecode)
 			.gasPrice(UnitConverter.parseUnits(input.gasPrice.toString(), "gwei"))
+			.gasLimit(input.gasLimit.toString());
+
+		await this.#sign(input, builder);
+
+		return new SignedTransactionData().configure(
+			builder.transaction.data,
+			builder.transaction.serialize().toString("hex"),
+		);
+	}
+
+	public async approveContract(input: Services.ApproveContractInput): Promise<SignedTransactionData> {
+		this.#assertGasFee(input);
+
+		if (!input.data.spender) {
+			throw new Error(
+				`[TransactionService#approveContract] Expected spender to be defined but received ${typeof input.data
+					.spender}`,
+			);
+		}
+
+		if (!input.data.amount) {
+			throw new Error(
+				`[TransactionService#approveContract] Expected amount to be defined but received ${typeof input.data
+					.amount}`,
+			);
+		}
+
+		const token = input.token;
+		assertToken(token);
+
+		const amount = BigNumber.make(input.data.amount, token.token().decimals()).toSatoshi();
+
+		const nonce = await this.#generateNonce(input);
+
+		const builder = await TokenApproveBuilder.new()
+			.nonce(nonce)
+			.gasPrice(UnitConverter.parseUnits(input.gasPrice.toString(), "gwei"))
 			.gasLimit(input.gasLimit.toString())
-			.sign(input.signatory.signingKey());
+			.contractAddress(token.token().address())
+			.spender(ContractAddresses.BATCH_TRANSFER, BigInt(amount.toFixed(0)));
 
 		await this.#sign(input, builder);
 

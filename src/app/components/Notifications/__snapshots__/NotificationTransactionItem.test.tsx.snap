@@ -16,18 +16,18 @@ exports[`Notifications > should render in xs 1`] = `
             class="flex items-center justify-between space-x-4"
           >
             <div
-              class="text-md group border-theme-secondary-300 text-theme-secondary-700 dark:border-theme-secondary-800 dark:text-theme-secondary-500 relative m-0 text-left font-semibold select-none first:pl-0 last:pr-0"
+              class="text-md group relative m-0 select-none border-theme-secondary-300 text-left font-semibold text-theme-secondary-700 first:pl-0 last:pr-0 dark:border-theme-secondary-800 dark:text-theme-secondary-500"
             >
               Address
             </div>
             <div
-              class="xs:w-50 w-40 min-[480px]:w-2/3"
+              class="w-40 xs:w-50 min-[480px]:w-2/3"
             >
               <div
-                class="flex overflow-hidden whitespace-nowrap items-center space-x-2 w-full"
+                class="flex w-full min-w-0 items-center overflow-hidden whitespace-nowrap"
               >
                 <span
-                  class="font-semibold text-base text-theme-text"
+                  class="mr-2 min-w-0 truncate text-base font-semibold text-theme-text"
                   data-testid="Address__alias"
                 >
                   <span>
@@ -41,16 +41,24 @@ exports[`Notifications > should render in xs 1`] = `
                     </span>
                   </span>
                 </span>
-                <span>
-                  <span>
-                    <span
-                      class="no-ligatures min-w-0 overflow-hidden text-theme-secondary-500 dark:text-theme-secondary-700 dim:text-theme-dim-200 font-semibold text-base"
-                      data-testid="Address__address"
-                    >
-                      0x93485b57ff3DeD81430D08579142fAe8234c6A17
+                <div
+                  class="min-w-0 shrink-0 grow basis-0"
+                >
+                  <span
+                    class="block w-full"
+                  >
+                    <span>
+                      <span>
+                        <span
+                          class="no-ligatures block w-full overflow-hidden text-ellipsis whitespace-nowrap font-semibold text-base text-theme-secondary-500 dim:text-theme-dim-200 dark:text-theme-secondary-700"
+                          data-testid="Address__address"
+                        >
+                          0x93485b57ff3DeD81430D08579142fAe8234c6A17
+                        </span>
+                      </span>
                     </span>
                   </span>
-                </span>
+                </div>
               </div>
             </div>
           </div>
@@ -58,7 +66,7 @@ exports[`Notifications > should render in xs 1`] = `
             class="flex items-center justify-between space-x-4"
           >
             <div
-              class="text-md group border-theme-secondary-300 text-theme-secondary-700 dark:border-theme-secondary-800 dark:text-theme-secondary-500 relative m-0 text-left font-semibold select-none first:pl-0 last:pr-0"
+              class="text-md group relative m-0 select-none border-theme-secondary-300 text-left font-semibold text-theme-secondary-700 first:pl-0 last:pr-0 dark:border-theme-secondary-800 dark:text-theme-secondary-500"
             >
               Amount
             </div>
@@ -101,18 +109,18 @@ exports[`Notifications > should render in xs 2`] = `
             class="flex items-center justify-between space-x-4"
           >
             <div
-              class="text-md group border-theme-secondary-300 text-theme-secondary-700 dark:border-theme-secondary-800 dark:text-theme-secondary-500 relative m-0 text-left font-semibold select-none first:pl-0 last:pr-0"
+              class="text-md group relative m-0 select-none border-theme-secondary-300 text-left font-semibold text-theme-secondary-700 first:pl-0 last:pr-0 dark:border-theme-secondary-800 dark:text-theme-secondary-500"
             >
               Address
             </div>
             <div
-              class="xs:w-50 w-40 min-[480px]:w-2/3"
+              class="w-40 xs:w-50 min-[480px]:w-2/3"
             >
               <div
-                class="flex overflow-hidden whitespace-nowrap items-center space-x-2 w-full"
+                class="flex w-full min-w-0 items-center overflow-hidden whitespace-nowrap"
               >
                 <span
-                  class="font-semibold text-base text-theme-text"
+                  class="mr-2 min-w-0 truncate text-base font-semibold text-theme-text"
                   data-testid="Address__alias"
                 >
                   <span>
@@ -126,16 +134,24 @@ exports[`Notifications > should render in xs 2`] = `
                     </span>
                   </span>
                 </span>
-                <span>
-                  <span>
-                    <span
-                      class="no-ligatures min-w-0 overflow-hidden text-theme-secondary-500 dark:text-theme-secondary-700 dim:text-theme-dim-200 font-semibold text-base"
-                      data-testid="Address__address"
-                    >
-                      0x93485b57ff3DeD81430D08579142fAe8234c6A17
+                <div
+                  class="min-w-0 shrink-0 grow basis-0"
+                >
+                  <span
+                    class="block w-full"
+                  >
+                    <span>
+                      <span>
+                        <span
+                          class="no-ligatures block w-full overflow-hidden text-ellipsis whitespace-nowrap font-semibold text-base text-theme-secondary-500 dim:text-theme-dim-200 dark:text-theme-secondary-700"
+                          data-testid="Address__address"
+                        >
+                          0x93485b57ff3DeD81430D08579142fAe8234c6A17
+                        </span>
+                      </span>
                     </span>
                   </span>
-                </span>
+                </div>
               </div>
             </div>
           </div>
@@ -143,7 +159,7 @@ exports[`Notifications > should render in xs 2`] = `
             class="flex items-center justify-between space-x-4"
           >
             <div
-              class="text-md group border-theme-secondary-300 text-theme-secondary-700 dark:border-theme-secondary-800 dark:text-theme-secondary-500 relative m-0 text-left font-semibold select-none first:pl-0 last:pr-0"
+              class="text-md group relative m-0 select-none border-theme-secondary-300 text-left font-semibold text-theme-secondary-700 first:pl-0 last:pr-0 dark:border-theme-secondary-800 dark:text-theme-secondary-500"
             >
               Amount
             </div>
@@ -185,20 +201,20 @@ exports[`Notifications > should render in xs 3`] = `
             class="flex px-3 items-center my-1 transition-colors duration-100 min-h-11 rounded-l dark:group-hover:bg-theme-dark-950 group-hover:bg-theme-primary-100 dim:group-hover:bg-theme-dim-950 pl-6 static mx-0"
           >
             <div
-              class="absolute top-0 bottom-0 left-2 flex items-center"
+              class="absolute bottom-0 left-2 top-0 flex items-center"
             >
               <div
-                class="bg-theme-danger-400 h-2 w-2 rounded-full"
+                class="h-2 w-2 rounded-full bg-theme-danger-400"
               />
             </div>
             <div
               class="w-20 flex-1"
             >
               <div
-                class="flex overflow-hidden whitespace-nowrap items-center space-x-2 w-full"
+                class="flex w-full min-w-0 items-center overflow-hidden whitespace-nowrap"
               >
                 <span
-                  class="font-semibold text-base text-theme-text"
+                  class="mr-2 min-w-0 truncate text-base font-semibold text-theme-text"
                   data-testid="Address__alias"
                 >
                   <span>
@@ -212,16 +228,24 @@ exports[`Notifications > should render in xs 3`] = `
                     </span>
                   </span>
                 </span>
-                <span>
-                  <span>
-                    <span
-                      class="no-ligatures min-w-0 overflow-hidden text-theme-secondary-500 dark:text-theme-secondary-700 dim:text-theme-dim-200 font-semibold text-base"
-                      data-testid="Address__address"
-                    >
-                      0xcd15953dD076e56Dc6a5bc46Da23308Ff3158EE6
+                <div
+                  class="min-w-0 shrink-0 grow basis-0"
+                >
+                  <span
+                    class="block w-full"
+                  >
+                    <span>
+                      <span>
+                        <span
+                          class="no-ligatures block w-full overflow-hidden text-ellipsis whitespace-nowrap font-semibold text-base text-theme-secondary-500 dim:text-theme-dim-200 dark:text-theme-secondary-700"
+                          data-testid="Address__address"
+                        >
+                          0xcd15953dD076e56Dc6a5bc46Da23308Ff3158EE6
+                        </span>
+                      </span>
                     </span>
                   </span>
-                </span>
+                </div>
               </div>
             </div>
           </div>
@@ -260,7 +284,7 @@ exports[`Notifications > should render in xs 3`] = `
                 </div>
               </div>
               <div
-                class="dark:bg-theme-secondary-900 absolute right-0 -bottom-px h-px w-8 bg-white"
+                class="absolute -bottom-px right-0 h-px w-8 bg-white dark:bg-theme-secondary-900"
               />
             </div>
           </div>
@@ -286,20 +310,20 @@ exports[`Notifications > should render in xs 4`] = `
             class="flex px-3 items-center my-1 transition-colors duration-100 min-h-11 rounded-l dark:group-hover:bg-theme-dark-950 group-hover:bg-theme-primary-100 dim:group-hover:bg-theme-dim-950 pl-6 static mx-0"
           >
             <div
-              class="absolute top-0 bottom-0 left-2 flex items-center"
+              class="absolute bottom-0 left-2 top-0 flex items-center"
             >
               <div
-                class="bg-theme-danger-400 h-2 w-2 rounded-full"
+                class="h-2 w-2 rounded-full bg-theme-danger-400"
               />
             </div>
             <div
               class="w-20 flex-1"
             >
               <div
-                class="flex overflow-hidden whitespace-nowrap items-center space-x-2 w-full"
+                class="flex w-full min-w-0 items-center overflow-hidden whitespace-nowrap"
               >
                 <span
-                  class="font-semibold text-base text-theme-text"
+                  class="mr-2 min-w-0 truncate text-base font-semibold text-theme-text"
                   data-testid="Address__alias"
                 >
                   <span>
@@ -313,16 +337,24 @@ exports[`Notifications > should render in xs 4`] = `
                     </span>
                   </span>
                 </span>
-                <span>
-                  <span>
-                    <span
-                      class="no-ligatures min-w-0 overflow-hidden text-theme-secondary-500 dark:text-theme-secondary-700 dim:text-theme-dim-200 font-semibold text-base"
-                      data-testid="Address__address"
-                    >
-                      0xcd15953dD076e56Dc6a5bc46Da23308Ff3158EE6
+                <div
+                  class="min-w-0 shrink-0 grow basis-0"
+                >
+                  <span
+                    class="block w-full"
+                  >
+                    <span>
+                      <span>
+                        <span
+                          class="no-ligatures block w-full overflow-hidden text-ellipsis whitespace-nowrap font-semibold text-base text-theme-secondary-500 dim:text-theme-dim-200 dark:text-theme-secondary-700"
+                          data-testid="Address__address"
+                        >
+                          0xcd15953dD076e56Dc6a5bc46Da23308Ff3158EE6
+                        </span>
+                      </span>
                     </span>
                   </span>
-                </span>
+                </div>
               </div>
             </div>
           </div>
@@ -361,7 +393,7 @@ exports[`Notifications > should render in xs 4`] = `
                 </div>
               </div>
               <div
-                class="dark:bg-theme-secondary-900 absolute right-0 -bottom-px h-px w-8 bg-white"
+                class="absolute -bottom-px right-0 h-px w-8 bg-white dark:bg-theme-secondary-900"
               />
             </div>
           </div>
@@ -387,20 +419,20 @@ exports[`Notifications > should render in xs 5`] = `
             class="flex px-3 items-center my-1 transition-colors duration-100 min-h-11 rounded-l dark:group-hover:bg-theme-dark-950 group-hover:bg-theme-primary-100 dim:group-hover:bg-theme-dim-950 pl-6 static mx-0"
           >
             <div
-              class="absolute top-0 bottom-0 left-2 flex items-center"
+              class="absolute bottom-0 left-2 top-0 flex items-center"
             >
               <div
-                class="bg-theme-danger-400 h-2 w-2 rounded-full"
+                class="h-2 w-2 rounded-full bg-theme-danger-400"
               />
             </div>
             <div
               class="w-20 flex-1"
             >
               <div
-                class="flex overflow-hidden whitespace-nowrap items-center space-x-2 w-full"
+                class="flex w-full min-w-0 items-center overflow-hidden whitespace-nowrap"
               >
                 <span
-                  class="font-semibold text-base text-theme-text"
+                  class="mr-2 min-w-0 truncate text-base font-semibold text-theme-text"
                   data-testid="Address__alias"
                 >
                   <span>
@@ -414,16 +446,24 @@ exports[`Notifications > should render in xs 5`] = `
                     </span>
                   </span>
                 </span>
-                <span>
-                  <span>
-                    <span
-                      class="no-ligatures min-w-0 overflow-hidden text-theme-secondary-500 dark:text-theme-secondary-700 dim:text-theme-dim-200 font-semibold text-base"
-                      data-testid="Address__address"
-                    >
-                      0xcd15953dD076e56Dc6a5bc46Da23308Ff3158EE6
+                <div
+                  class="min-w-0 shrink-0 grow basis-0"
+                >
+                  <span
+                    class="block w-full"
+                  >
+                    <span>
+                      <span>
+                        <span
+                          class="no-ligatures block w-full overflow-hidden text-ellipsis whitespace-nowrap font-semibold text-base text-theme-secondary-500 dim:text-theme-dim-200 dark:text-theme-secondary-700"
+                          data-testid="Address__address"
+                        >
+                          0xcd15953dD076e56Dc6a5bc46Da23308Ff3158EE6
+                        </span>
+                      </span>
                     </span>
                   </span>
-                </span>
+                </div>
               </div>
             </div>
           </div>
@@ -462,7 +502,7 @@ exports[`Notifications > should render in xs 5`] = `
                 </div>
               </div>
               <div
-                class="dark:bg-theme-secondary-900 absolute right-0 -bottom-px h-px w-8 bg-white"
+                class="absolute -bottom-px right-0 h-px w-8 bg-white dark:bg-theme-secondary-900"
               />
             </div>
           </div>
@@ -488,20 +528,20 @@ exports[`Notifications > should render notification item 1`] = `
             class="flex px-3 items-center my-1 transition-colors duration-100 min-h-11 rounded-l dark:group-hover:bg-theme-dark-950 group-hover:bg-theme-primary-100 dim:group-hover:bg-theme-dim-950 pl-6 static mx-0"
           >
             <div
-              class="absolute top-0 bottom-0 left-2 flex items-center"
+              class="absolute bottom-0 left-2 top-0 flex items-center"
             >
               <div
-                class="bg-theme-danger-400 h-2 w-2 rounded-full"
+                class="h-2 w-2 rounded-full bg-theme-danger-400"
               />
             </div>
             <div
               class="w-20 flex-1"
             >
               <div
-                class="flex overflow-hidden whitespace-nowrap items-center space-x-2 w-full"
+                class="flex w-full min-w-0 items-center overflow-hidden whitespace-nowrap"
               >
                 <span
-                  class="font-semibold text-base text-theme-text"
+                  class="mr-2 min-w-0 truncate text-base font-semibold text-theme-text"
                   data-testid="Address__alias"
                 >
                   <span>
@@ -515,16 +555,24 @@ exports[`Notifications > should render notification item 1`] = `
                     </span>
                   </span>
                 </span>
-                <span>
-                  <span>
-                    <span
-                      class="no-ligatures min-w-0 overflow-hidden text-theme-secondary-500 dark:text-theme-secondary-700 dim:text-theme-dim-200 font-semibold text-base"
-                      data-testid="Address__address"
-                    >
-                      0xcd15953dD076e56Dc6a5bc46Da23308Ff3158EE6
+                <div
+                  class="min-w-0 shrink-0 grow basis-0"
+                >
+                  <span
+                    class="block w-full"
+                  >
+                    <span>
+                      <span>
+                        <span
+                          class="no-ligatures block w-full overflow-hidden text-ellipsis whitespace-nowrap font-semibold text-base text-theme-secondary-500 dim:text-theme-dim-200 dark:text-theme-secondary-700"
+                          data-testid="Address__address"
+                        >
+                          0xcd15953dD076e56Dc6a5bc46Da23308Ff3158EE6
+                        </span>
+                      </span>
                     </span>
                   </span>
-                </span>
+                </div>
               </div>
             </div>
           </div>
@@ -563,7 +611,7 @@ exports[`Notifications > should render notification item 1`] = `
                 </div>
               </div>
               <div
-                class="dark:bg-theme-secondary-900 absolute right-0 -bottom-px h-px w-8 bg-white"
+                class="absolute -bottom-px right-0 h-px w-8 bg-white dark:bg-theme-secondary-900"
               />
             </div>
           </div>

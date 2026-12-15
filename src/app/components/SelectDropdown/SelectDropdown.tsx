@@ -30,6 +30,7 @@ const SelectDropdown = ({
 	renderLabel,
 	id,
 	readOnly,
+	dropdownClassName,
 }: SelectDropdownProperties) => {
 	const [data, setData] = useState(options);
 	const [isTyping, setIsTyping] = useState(false);
@@ -45,19 +46,19 @@ const SelectDropdown = ({
 		isOpen,
 		closeMenu,
 		openMenu,
-		getComboboxProps,
 		getLabelProps,
 		getInputProps,
 		getItemProps,
 		getMenuProps,
+		getToggleButtonProps,
 		selectItem,
 		inputValue,
 		highlightedIndex,
 		reset,
-		toggleMenu,
 		selectedItem,
 	} = useCombobox<OptionProperties | null>({
 		id,
+		isItemDisabled: (item) => item?.isDisabled ?? false,
 		itemToString,
 		items: getMainOptions(data),
 		onInputValueChange: ({ inputValue, selectedItem, type }) => {
@@ -95,6 +96,12 @@ const SelectDropdown = ({
 
 			onSelectedItemChange?.({ selected: selectedItem });
 		},
+		stateReducer: (_state, { type, changes }) => {
+			if (type === useCombobox.stateChangeTypes.InputClick) {
+				return { ...changes, isOpen: true };
+			}
+			return changes;
+		},
 	});
 
 	useEffect(() => {
@@ -108,7 +115,7 @@ const SelectDropdown = ({
 	const { value: defaultValue } = { ...defaultSelectedItem };
 	useEffect(() => {
 		selectItem(defaultSelectedItem ?? null);
-	}, [defaultValue, selectItem]); // eslint-disable-line react-hooks/exhaustive-deps
+	}, [defaultValue, selectItem]);
 
 	const suggestion = useMemo(() => {
 		const firstMatch = mainOptions.find((option) => isMatch(inputValue, option));
@@ -128,13 +135,7 @@ const SelectDropdown = ({
 						<div
 							data-testid="SelectDropdown__caret"
 							className="flex items-center justify-center"
-							onClick={() => {
-								if (disabled) {
-									return;
-								}
-
-								toggleMenu();
-							}}
+							{...getToggleButtonProps({ disabled })}
 						>
 							<div className="absolute inset-0 block cursor-pointer md:hidden" />
 
@@ -160,6 +161,11 @@ const SelectDropdown = ({
 		if (allowFreeInput) {
 			const selectedItem = { label: event.target.value, value: event.target.value };
 			handleInputChange({ selectedItem });
+			return;
+		}
+
+		if (selectedItem && selectedItem.label === inputValue) {
+			closeMenu();
 			return;
 		}
 
@@ -209,22 +215,25 @@ const SelectDropdown = ({
 	return (
 		<>
 			<div className="w-full">
-				<div {...getComboboxProps()} className="w-full">
+				<div className="w-full">
 					<Tooltip
 						offset={0}
 						visible={isVisible}
-						placement="bottom"
-						className="dim:bg-transparent w-full bg-transparent dark:bg-transparent"
+						placement="bottom-start"
+						className={cn(
+							"w-full bg-transparent dim:bg-transparent dark:bg-transparent",
+							dropdownClassName,
+						)}
 						showFloatingArrow={false}
 						floatingWrapperClass="min-w-full"
 						content={
 							<div>
-								<ul className="select-options-list">
+								<ul className="select-options-list" {...getMenuProps({}, { suppressRefError: true })}>
 									<RenderOptions
 										data={data}
 										getItemProps={getItemProps}
 										highlightedIndex={highlightedIndex}
-										inputValue={inputValue}
+										selectedValue={selectedItem?.value}
 										onMouseDown={onMouseDown}
 										renderLabel={renderLabel}
 									/>
@@ -252,7 +261,6 @@ const SelectDropdown = ({
 								})}
 							/>
 						</div>
-						<div {...getMenuProps()} />
 					</Tooltip>
 				</div>
 			</div>
@@ -277,6 +285,7 @@ export const Select = ({
 	id,
 	readOnly = false,
 	wrapperClassName = "relative w-full",
+	dropdownClassName,
 	ref,
 }: SelectProperties) => {
 	const mainOptions = useMemo(() => getMainOptions(options), [options]);
@@ -312,6 +321,7 @@ export const Select = ({
 				showOptions={showOptions}
 				className={className}
 				innerClassName={innerClassName}
+				dropdownClassName={dropdownClassName}
 				options={options}
 				mainOptions={mainOptions}
 				defaultSelectedItem={defaultSelectedItem}

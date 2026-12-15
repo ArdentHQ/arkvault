@@ -1,5 +1,5 @@
 import { Contracts } from "@/app/lib/profiles";
-import React, { memo, useState } from "react";
+import React, { memo, useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { Button } from "@/app/components/Button";
@@ -41,6 +41,23 @@ export const TokenTransfers = memo(function TokenTransfers({
 		wallets,
 	});
 
+	// use ref to avoid re-creating the function in each render.
+	const rowClickRef = useRef<(transaction: ExtendedTransactionDTO) => void | undefined>(undefined);
+
+	useEffect(() => {
+		rowClickRef.current = (transaction: ExtendedTransactionDTO) => {
+			if (currentOpenedPanel?.name === Panel.TransactionDetails) {
+				setIsMinimized(false);
+			} else {
+				openPanel(Panel.TransactionDetails);
+			}
+
+			setTransactionModalItem(transaction);
+		};
+	});
+
+	const handleRowClick = useCallback((transaction: ExtendedTransactionDTO) => rowClickRef.current?.(transaction), []);
+
 	if (!isVisible) {
 		return <></>;
 	}
@@ -48,9 +65,9 @@ export const TokenTransfers = memo(function TokenTransfers({
 	return (
 		<>
 			<TableWrapper className={cn({ "rounded-b-none! border-none": hasMore })}>
-				<div className="border-b-theme-secondary-300 dark:border-b-theme-secondary-800 dim:border-b-theme-dim-700 flex w-full flex-col items-start justify-between gap-3 border-b-0 pt-3 pb-4 sm:flex-row md:items-center md:border-b md:px-6 md:py-4">
+				<div className="flex w-full flex-col items-start justify-between gap-3 border-b-0 border-b-theme-secondary-300 pb-4 pt-3 dim:border-b-theme-dim-700 dark:border-b-theme-secondary-800 sm:flex-row md:items-center md:border-b md:px-6 md:py-4">
 					{!isLoadingTransfers && (
-						<span className="text-theme-secondary-700 dark:text-theme-secondary-500 dim:text-theme-dim-200 text-base leading-5 font-semibold">
+						<span className="text-base font-semibold leading-5 text-theme-secondary-700 dim:text-theme-dim-200 dark:text-theme-secondary-500">
 							{t("COMMON.SHOWING_RESULTS", {
 								count: transfers.length,
 							})}
@@ -59,11 +76,11 @@ export const TokenTransfers = memo(function TokenTransfers({
 
 					{isLoadingTransfers && (
 						<div className="flex items-center space-x-1.5">
-							<span className="text-theme-secondary-700 dark:text-theme-secondary-500 dim:text-theme-dim-200 text-base leading-5 font-semibold">
+							<span className="text-base font-semibold leading-5 text-theme-secondary-700 dim:text-theme-dim-200 dark:text-theme-secondary-500">
 								{t("COMMON.SHOWING")}
 							</span>
 							<Skeleton width={40} height={20} />
-							<span className="text-theme-secondary-700 dark:text-theme-secondary-500 dim:text-theme-dim-200 text-base leading-5 font-semibold">
+							<span className="text-base font-semibold leading-5 text-theme-secondary-700 dim:text-theme-dim-200 dark:text-theme-secondary-500">
 								{t("COMMON.RESULTS").toLowerCase()}
 							</span>
 						</div>
@@ -75,15 +92,7 @@ export const TokenTransfers = memo(function TokenTransfers({
 					exchangeCurrency={profile.settings().get<string>(Contracts.ProfileSetting.ExchangeCurrency)}
 					isLoading={isLoadingTransfers}
 					skeletonRowsLimit={8}
-					onRowClick={(transaction) => {
-						if (currentOpenedPanel?.name === Panel.TransactionDetails) {
-							setIsMinimized(false);
-						} else {
-							openPanel(Panel.TransactionDetails);
-						}
-
-						setTransactionModalItem(transaction);
-					}}
+					onRowClick={handleRowClick}
 					profile={profile}
 					hideSender={selectedWallets === 1}
 					sortBy={{
@@ -97,7 +106,7 @@ export const TokenTransfers = memo(function TokenTransfers({
 					<>
 						<div
 							data-testid="Transactions__no-filters-selected"
-							className="text-theme-secondary-text dark:border-theme-secondary-800 dim:text-theme-dim-200 mt-3 mb-1 px-6 text-center leading-5 md:px-6"
+							className="mb-1 mt-3 px-6 text-center leading-5 text-theme-secondary-text dim:text-theme-dim-200 dark:border-theme-secondary-800 md:px-6"
 						>
 							{emptyText || t("TRANSACTION.NO_FILTERS_SELECTED")}
 						</div>
@@ -121,7 +130,7 @@ export const TokenTransfers = memo(function TokenTransfers({
 			</TableWrapper>
 
 			{hasMore && (
-				<div className="border-theme-secondary-300 dark:border-theme-secondary-800 -mx-6 -mt-1 rounded-b-xl border-t px-6 py-4 md:-mx-px md:mt-0 md:border md:border-t-0">
+				<div className="-mx-6 -mt-1 rounded-b-xl border-t border-theme-secondary-300 px-6 py-4 dark:border-theme-secondary-800 md:-mx-px md:mt-0 md:border md:border-t-0">
 					<Button
 						data-testid="transactions__fetch-more-button"
 						variant="secondary"

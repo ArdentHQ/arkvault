@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { Contracts } from "@/app/lib/profiles";
 import { useFormContext } from "react-hook-form";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 
 import { TabPanel, Tabs } from "@/app/components/Tabs";
 import { useActiveProfile } from "@/app/hooks";
@@ -166,7 +166,7 @@ export const HDWalletTabs = ({
 				let mnemonic = mnemonicValue as string | undefined;
 
 				if (encryptedPassword) {
-					register({ name: "password", type: "string", value: encryptionPassword });
+					register("password", { value: encryptionPassword });
 
 					const accountWallet = activeProfile
 						.wallets()
@@ -176,7 +176,7 @@ export const HDWalletTabs = ({
 					mnemonic = await accountWallet.signingKey().get(encryptedPassword as string);
 				}
 
-				register({ name: "mnemonic", type: "string", value: mnemonic });
+				register("mnemonic", { value: mnemonic });
 
 				setActiveTab(HDWalletTabStep.SelectAddressStep);
 			},
@@ -184,7 +184,7 @@ export const HDWalletTabs = ({
 				const { value } = getValues();
 
 				if (value) {
-					register({ name: "mnemonic", type: "string", value });
+					register("mnemonic", { value });
 				}
 
 				setActiveTab(useEncryption ? HDWalletTabStep.EncryptPasswordStep : HDWalletTabStep.SelectAddressStep);
@@ -192,7 +192,7 @@ export const HDWalletTabs = ({
 			[HDWalletTabStep.EncryptPasswordStep]: async () => {
 				const { encryptionPassword } = getValues();
 				if (encryptionPassword) {
-					register({ name: "password", type: "string", value: encryptionPassword });
+					register("password", { value: encryptionPassword });
 				}
 
 				setActiveTab(HDWalletTabStep.SelectAddressStep);
@@ -298,8 +298,8 @@ export const HDWalletTabs = ({
 			</div>
 
 			{/* Normal toolbar footer (no error) */}
-			<div className="bg-theme-background border-theme-secondary-300 dark:border-theme-dark-700 absolute right-0 bottom-0 left-0 flex w-full flex-col border-t px-6 py-4">
-				<div className="bg-theme-background border-theme-secondary-300 dark:border-theme-dark-700 absolute right-0 bottom-0 left-0 flex w-full flex-col border-t px-6 py-4">
+			<div className="absolute bottom-0 left-0 right-0 flex w-full flex-col border-t border-theme-secondary-300 bg-theme-background px-6 py-4 dark:border-theme-dark-700">
+				<div className="absolute bottom-0 left-0 right-0 flex w-full flex-col border-t border-theme-secondary-300 bg-theme-background px-6 py-4 dark:border-theme-dark-700">
 					<ImportActionToolbar
 						showButtons={activeTab < HDWalletTabStep.SummaryStep}
 						onBack={handleBack}

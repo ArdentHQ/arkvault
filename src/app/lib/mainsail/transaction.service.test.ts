@@ -14,6 +14,7 @@ import { LedgerSignatory } from "./ledger.signatory";
 import { Bip44MnemonicSignatory } from "./bip44-mnemonic.signatory";
 import { HDWalletService } from "./hd-wallet.service";
 import { LedgerService } from "./ledger.service";
+import { MNEMONICS } from "@/utils/testing-library";
 
 describe("TransactionService", () => {
 	let config: ConfigRepository;
@@ -21,6 +22,8 @@ describe("TransactionService", () => {
 	let transactionService: TransactionService;
 	let wallet: any;
 	let signatory: any;
+	let walletToken: WalletToken;
+	let tokenDTO: TokenDTO;
 
 	beforeEach(async () => {
 		config = new ConfigRepository({
@@ -62,6 +65,14 @@ describe("TransactionService", () => {
 		signatory = await wallet.signatoryFactory().make({
 			mnemonic: MAINSAIL_MNEMONICS[0],
 		});
+
+		tokenDTO = new TokenDTO(Fixtures.ByContractAddress.data);
+		walletToken = new WalletToken({
+			network: profile.activeNetwork(),
+			profile,
+			token: tokenDTO,
+			walletToken: new WalletTokenDTO(Fixtures.ByWalletAddress.data[0]),
+		});
 	});
 
 	afterEach(() => {
@@ -102,7 +113,7 @@ describe("TransactionService", () => {
 
 		const input = {
 			data: {
-				validatorPublicKey: "659A76be283644AEc2003aa8ba26485047fd1BFB",
+				validatorPassphrase: MNEMONICS[2],
 				value: "1000000000",
 			},
 			gasLimit: BigNumber.make(21000),
@@ -126,7 +137,7 @@ describe("TransactionService", () => {
 
 		const input = {
 			data: {
-				validatorPublicKey: "659A76be283644AEc2003aa8ba26485047fd1BFB",
+				validatorPassphrase: MNEMONICS[2],
 			},
 			gasLimit: BigNumber.make(21000),
 			gasPrice: BigNumber.make(20000000000),
@@ -343,7 +354,7 @@ describe("TransactionService", () => {
 		await expect(transactionService.transfer(input)).rejects.toThrow("Expected amount to be defined");
 	});
 
-	it("should throw error when validatorRegistration input is missing validatorPublicKey", async () => {
+	it("should throw error when validatorRegistration input is missing validatorPassphrase", async () => {
 		const input = {
 			data: { value: "100" },
 			gasLimit: BigNumber.make(21000),
@@ -352,11 +363,11 @@ describe("TransactionService", () => {
 		} as any;
 
 		await expect(transactionService.validatorRegistration(input)).rejects.toThrow(
-			"Expected validatorPublicKey to be defined",
+			"Expected validatorPassphrase to be defined",
 		);
 	});
 
-	it("should throw error when updateValidator input is missing validatorPublicKey", async () => {
+	it("should throw error when updateValidator input is missing validatorPassphrase", async () => {
 		const input = {
 			data: {},
 			gasLimit: BigNumber.make(21000),
@@ -365,7 +376,7 @@ describe("TransactionService", () => {
 		} as any;
 
 		await expect(transactionService.updateValidator(input)).rejects.toThrow(
-			"Expected validatorPublicKey to be defined",
+			"[TransactionService#updateValidator] Expected validatorPassphrase to be defined but received undefined",
 		);
 	});
 
@@ -504,15 +515,6 @@ describe("TransactionService", () => {
 	});
 
 	it("should sign token transfer and return SignedTransactionData for contractDeployment", async () => {
-		const walletTokenDTO = new WalletTokenDTO(Fixtures.ByWalletAddress.data[0]);
-		const tokenDTO = new TokenDTO(Fixtures.ByContractAddress.data);
-		const walletToken = new WalletToken({
-			network: profile.activeNetwork(),
-			profile,
-			token: tokenDTO,
-			walletToken: walletTokenDTO,
-		});
-
 		vi.spyOn(profile.tokens().selected(), "items").mockReturnValue([walletToken]);
 
 		server.use(
@@ -574,15 +576,6 @@ describe("TransactionService", () => {
 	});
 
 	it("should call tokenTransfer when transfer input has token", async () => {
-		const walletTokenDTO = new WalletTokenDTO(Fixtures.ByWalletAddress.data[0]);
-		const tokenDTO = new TokenDTO(Fixtures.ByContractAddress.data);
-		const walletToken = new WalletToken({
-			network: profile.activeNetwork(),
-			profile,
-			token: tokenDTO,
-			walletToken: walletTokenDTO,
-		});
-
 		vi.spyOn(profile.tokens().selected(), "items").mockReturnValue([walletToken]);
 
 		server.use(
@@ -646,5 +639,190 @@ describe("TransactionService", () => {
 		expect(result).toHaveProperty("serialized");
 
 		vi.restoreAllMocks();
+	});
+
+	it("should call builder chain and return SignedTransactionData for batchTransfer", async () => {
+		server.use(
+			requestMock("https://test1.com/wallets/0x659A76be283644AEc2003aa8ba26485047fd1BFB", {
+				data: {},
+			}),
+		);
+
+		const input = {
+			data: {
+				payments: [
+					{ amount: 1, to: "0x0000000000000000000000000000000000000001" },
+					{ amount: 2, to: "0x0000000000000000000000000000000000000002" },
+				],
+			},
+			gasLimit: BigNumber.make(21000),
+			gasPrice: BigNumber.make(20000000000),
+			signatory,
+			token: walletToken,
+		} as any;
+
+		const result = await transactionService.batchTransfer(input);
+		expect(result).toBeDefined();
+		expect(result).toHaveProperty("data");
+		expect(result).toHaveProperty("serialized");
+
+		const data = result.data();
+		expect(data.tokens).toHaveLength(2);
+		expect(data.tokens[0]).toMatchObject({
+			from: signatory.address(),
+			index: 0,
+			metadata: {
+				tokenAddress: tokenDTO.address(),
+				tokenDecimals: tokenDTO.decimals(),
+				tokenName: tokenDTO.name(),
+				tokenSymbol: tokenDTO.symbol(),
+			},
+			to: "0x0000000000000000000000000000000000000001",
+		});
+		expect(data.tokens[1]).toMatchObject({
+			from: signatory.address(),
+			index: 1,
+			to: "0x0000000000000000000000000000000000000002",
+		});
+	});
+
+	it("should throw when batchTransfer input has empty payments", async () => {
+		const input = {
+			data: { payments: [] },
+			gasLimit: BigNumber.make(21000),
+			gasPrice: BigNumber.make(20000000000),
+			signatory,
+			token: walletToken,
+		} as any;
+
+		await expect(transactionService.batchTransfer(input)).rejects.toThrow(
+			"[TransactionService#batchTransfer] Expected payments to be defined and non-empty",
+		);
+	});
+
+	it("should throw when batchTransfer input has undefined payments", async () => {
+		const input = {
+			data: {},
+			gasLimit: BigNumber.make(21000),
+			gasPrice: BigNumber.make(20000000000),
+			signatory,
+			token: walletToken,
+		} as any;
+
+		await expect(transactionService.batchTransfer(input)).rejects.toThrow(
+			"[TransactionService#batchTransfer] Expected payments to be defined and non-empty but received undefined with length 0",
+		);
+	});
+
+	it("should throw when batchTransfer input is missing token", async () => {
+		const input = {
+			data: {
+				payments: [{ amount: 1, to: "0x0000000000000000000000000000000000000001" }],
+			},
+			gasLimit: BigNumber.make(21000),
+			gasPrice: BigNumber.make(20000000000),
+			signatory,
+		} as any;
+
+		await expect(transactionService.batchTransfer(input)).rejects.toThrow(
+			"Expected 'token' to be WalletToken, but received undefined",
+		);
+	});
+
+	it("should delegate to batchTransfer when multiPayment input has token", async () => {
+		server.use(
+			requestMock("https://test1.com/wallets/0x659A76be283644AEc2003aa8ba26485047fd1BFB", {
+				data: {},
+			}),
+		);
+
+		const input = {
+			data: {
+				payments: [
+					{ amount: 1, to: "0x0000000000000000000000000000000000000001" },
+					{ amount: 2, to: "0x0000000000000000000000000000000000000002" },
+				],
+			},
+			gasLimit: BigNumber.make(21000),
+			gasPrice: BigNumber.make(20000000000),
+			signatory,
+			token: walletToken,
+		} as any;
+
+		const result = await transactionService.multiPayment(input);
+		expect(result).toBeDefined();
+		expect(result).toHaveProperty("data");
+		expect(result).toHaveProperty("serialized");
+
+		const data = result.data();
+		expect(data.tokens).toHaveLength(2);
+	});
+
+	it("should call builder chain and return SignedTransactionData for approveContract", async () => {
+		server.use(
+			requestMock("https://test1.com/wallets/0x659A76be283644AEc2003aa8ba26485047fd1BFB", {
+				data: {},
+			}),
+		);
+
+		const input = {
+			data: {
+				amount: BigNumber.make("1000000000000000000"),
+				spender: "0x0000000000000000000000000000000000000001",
+			},
+			gasLimit: BigNumber.make(21000),
+			gasPrice: BigNumber.make(20000000000),
+			signatory,
+			token: walletToken,
+		} as any;
+
+		const result = await transactionService.approveContract(input);
+		expect(result).toBeDefined();
+		expect(result).toHaveProperty("data");
+		expect(result).toHaveProperty("serialized");
+	});
+
+	it("should throw when approveContract input is missing spender", async () => {
+		const input = {
+			data: { amount: BigNumber.make("1000000000000000000") },
+			gasLimit: BigNumber.make(21000),
+			gasPrice: BigNumber.make(20000000000),
+			signatory,
+			token: walletToken,
+		} as any;
+
+		await expect(transactionService.approveContract(input)).rejects.toThrow(
+			"[TransactionService#approveContract] Expected spender to be defined",
+		);
+	});
+
+	it("should throw when approveContract input is missing amount", async () => {
+		const input = {
+			data: { spender: "0x0000000000000000000000000000000000000001" },
+			gasLimit: BigNumber.make(21000),
+			gasPrice: BigNumber.make(20000000000),
+			signatory,
+			token: walletToken,
+		} as any;
+
+		await expect(transactionService.approveContract(input)).rejects.toThrow(
+			"[TransactionService#approveContract] Expected amount to be defined",
+		);
+	});
+
+	it("should throw when approveContract input is missing token", async () => {
+		const input = {
+			data: {
+				amount: BigNumber.make("1000000000000000000"),
+				spender: "0x0000000000000000000000000000000000000001",
+			},
+			gasLimit: BigNumber.make(21000),
+			gasPrice: BigNumber.make(20000000000),
+			signatory,
+		} as any;
+
+		await expect(transactionService.approveContract(input)).rejects.toThrow(
+			"Expected 'token' to be WalletToken, but received undefined",
+		);
 	});
 });

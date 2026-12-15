@@ -223,6 +223,10 @@ describe("Network", () => {
 		expect(networkInstance.tokens()).toEqual([]);
 	});
 
+	it("should return the network constants", () => {
+		expect(networkInstance.constants()).toBeDefined();
+	});
+
 	it("should return an empty array if no tokens are defined", () => {
 		const noTokensNetwork = new Network(manifest, { ...networkManifest, tokens: undefined }, profile);
 		expect(noTokensNetwork.tokens()).toEqual([]);
@@ -260,7 +264,7 @@ describe("Network", () => {
 		await expect(noHostNetwork.sync()).rejects.toThrow("Expected network host to be a url but received undefined");
 	});
 
-	it("should throw an error if ArkClient crypto() fails during evaluateUrl", async () => {
+	it("should throw an error if Client crypto() fails during evaluateUrl", async () => {
 		await expect(networkInstance.evaluateUrl("http://bad.host")).rejects.toThrow("fetch failed");
 	});
 
@@ -305,6 +309,19 @@ describe("Network", () => {
 			{ data: "fourth", height: 30 },
 		];
 		networkInstance.config().set("height", 35);
+		networkInstance.config().set("crypto", { milestones: [...milestones] });
+
+		const result = networkInstance.milestone(5);
+		expect(result.data).toBe("first");
+	});
+
+	it("should handle milestone where passed height is below initial milestone", () => {
+		const milestones = [
+			{ data: "first", height: 1 },
+			{ data: "second", height: 10 },
+			{ data: "third", height: 20 },
+		];
+		networkInstance.config().set("height", null);
 		networkInstance.config().set("crypto", { milestones: [...milestones] });
 
 		const result = networkInstance.milestone(5);

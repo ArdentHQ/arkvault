@@ -9,36 +9,36 @@ exports[`TransferLedgerReview > should render 1`] = `
       data-testid="DetailWrapper"
     >
       <div
-        class="border-x-theme-primary-400 dim:border-x-theme-dim-navy-400 bg-theme-secondary-100 dim:bg-theme-dim-950 dim:sm:bg-transparent border-l-2 px-3 py-2 sm:border-none sm:bg-transparent sm:p-0 dark:bg-black dark:sm:bg-transparent"
+        class="border-l-2 border-x-theme-primary-400 bg-theme-secondary-100 px-3 py-2 dim:border-x-theme-dim-navy-400 dim:bg-theme-dim-950 dark:bg-black sm:border-none sm:bg-transparent sm:p-0 dim:sm:bg-transparent dark:sm:bg-transparent"
         data-testid="DetailLabel"
       >
         <div
-          class="no-ligatures text-theme-secondary-700 dark:text-theme-secondary-500 dim:text-theme-dim-200 min-w-24 font-semibold text-sm leading-[17px] sm:text-base sm:leading-5"
+          class="no-ligatures min-w-24 font-semibold text-theme-secondary-700 dim:text-theme-dim-200 dark:text-theme-secondary-500 text-sm leading-[17px] sm:text-base sm:leading-5"
           data-testid="DetailLabelText"
         >
           Addressing
         </div>
       </div>
       <div
-        class="border-theme-secondary-300 dark:border-theme-dark-700 dim:border-theme-dim-700 overflow-hidden rounded-xl sm:border mt-0 sm:mt-2 flex flex-col gap-3"
+        class="overflow-hidden rounded-xl border-theme-secondary-300 dim:border-theme-dim-700 dark:border-theme-dark-700 sm:border mt-0 sm:mt-2 flex flex-col gap-3"
       >
         <div
-          class="w-full p-3 break-words sm:px-6 sm:py-5 sm:in-[.condensed]:py-4"
+          class="sm:in-[.condensed]:py-4 w-full break-words p-3 sm:px-6 sm:py-5"
         >
           <div
             class="flex items-center justify-between gap-2 space-x-2 sm:justify-start sm:space-x-0"
           >
             <div
-              class="no-ligatures text-theme-secondary-700 dark:text-theme-secondary-500 dim:text-theme-dim-200 w-20 shrink-0 text-sm leading-[17px] font-semibold sm:text-base sm:leading-5"
+              class="no-ligatures w-20 shrink-0 text-sm font-semibold leading-[17px] text-theme-secondary-700 dim:text-theme-dim-200 dark:text-theme-secondary-500 sm:text-base sm:leading-5"
               data-testid="DetailTitle"
             >
               From
             </div>
             <div
-              class="flex overflow-hidden whitespace-nowrap items-center space-x-2 w-full justify-end sm:justify-start"
+              class="flex w-full min-w-0 items-center overflow-hidden whitespace-nowrap justify-end sm:justify-start"
             >
               <span
-                class="font-semibold text-base text-theme-text text-sm leading-[17px] sm:leading-5 sm:text-base"
+                class="mr-2 min-w-0 truncate text-base font-semibold text-theme-text text-theme-text text-sm leading-[17px] sm:leading-5 sm:text-base"
                 data-testid="Address__alias"
               >
                 <span>
@@ -53,65 +53,70 @@ exports[`TransferLedgerReview > should render 1`] = `
                 </span>
               </span>
               <div
-                class="relative grow leading-[17px] sm:leading-5 text-left"
+                class="min-w-0 shrink-0 grow basis-0"
               >
-                <span>
+                <span
+                  class="block w-full"
+                >
                   <span>
-                    <span
-                      class="no-ligatures min-w-0 overflow-hidden text-sm leading-[17px] sm:leading-5 sm:text-base w-full w-3/4 text-theme-secondary-500 dark:text-theme-secondary-700 dim:text-theme-dim-200 font-semibold text-base absolute w-full"
-                      data-testid="Address__address"
-                    >
-                      0xcd15953dD076e56Dc6a5bc46Da23308Ff3158EE6
+                    <span>
+                      <span
+                        class="no-ligatures block w-full overflow-hidden text-ellipsis whitespace-nowrap font-semibold text-sm leading-[17px] sm:leading-5 sm:text-base w-full w-3/4 text-theme-secondary-500 dark:text-theme-secondary-700 dim:text-theme-dim-200 text-base text-theme-secondary-500 dim:text-theme-dim-200 dark:text-theme-secondary-700"
+                        data-testid="Address__address"
+                      >
+                        0xcd15953dD076e56Dc6a5bc46Da23308Ff3158EE6
+                      </span>
                     </span>
                   </span>
                 </span>
-                <span>
-                   
-                </span>
               </div>
-              <span>
+              <div
+                class="ml-1 shrink-0"
+              >
                 <span>
-                  <button
-                    class="ring-focus relative cursor-pointer focus:outline-hidden"
-                    data-ring-focus-margin="-m-1"
-                    data-testid="clipboard-icon__wrapper"
-                    type="button"
-                  >
-                    <div
-                      class="text-theme-secondary-700 dark:text-theme-dark-200 dark:hover:text-theme-dark-50 hover:text-theme-primary-700 dim:text-theme-dim-200 dim:hover:text-theme-dim-50"
+                  <span>
+                    <button
+                      class="ring-focus focus:outline-hidden relative cursor-pointer flex items-center shrink-0"
+                      data-ring-focus-margin="-m-1"
+                      data-testid="clipboard-icon__wrapper"
+                      type="button"
                     >
                       <div
-                        style="height: 16px; width: 16px;"
+                        class="text-theme-secondary-700 hover:text-theme-primary-700 dim:text-theme-dim-200 dim:hover:text-theme-dim-50 dark:text-theme-dark-200 dark:hover:text-theme-dark-50"
                       >
-                        <svg
-                          id="copy"
-                          style="height: 100%; width: 100%;"
-                          viewBox="0 0 20 20"
-                          x="0"
-                          xml:space="preserve"
-                          xmlns="http://www.w3.org/2000/svg"
-                          y="0"
+                        <div
+                          style="height: 16px; width: 16px;"
                         >
-                          <g
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="2"
+                          <svg
+                            id="copy"
+                            style="height: 100%; width: 100%;"
+                            viewBox="0 0 20 20"
+                            x="0"
+                            xml:space="preserve"
+                            xmlns="http://www.w3.org/2000/svg"
+                            y="0"
                           >
-                            <path
-                              d="M7 17.765C7 18.485 7.496 19 8.09 19h-.099 8.82c.694 0 1.189-.618 1.189-1.235V6.235C18 5.515 17.405 5 16.81 5h0-6.242c-.298 0-.595.103-.892.309l-2.379 2.47C7 8.09 7 8.397 7 8.706v9.059z"
-                            />
-                            <path
-                              d="M13 5V2.235C13 1.515 12.405 1 11.81 1h0-6.242c-.298 0-.595.103-.892.309l-2.379 2.47C2 4.09 2 4.397 2 4.706v9.059C2 14.485 2.496 15 3.09 15h-.099H7"
-                            />
-                          </g>
-                        </svg>
+                            <g
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              stroke-width="2"
+                            >
+                              <path
+                                d="M7 17.765C7 18.485 7.496 19 8.09 19h-.099 8.82c.694 0 1.189-.618 1.189-1.235V6.235C18 5.515 17.405 5 16.81 5h0-6.242c-.298 0-.595.103-.892.309l-2.379 2.47C7 8.09 7 8.397 7 8.706v9.059z"
+                              />
+                              <path
+                                d="M13 5V2.235C13 1.515 12.405 1 11.81 1h0-6.242c-.298 0-.595.103-.892.309l-2.379 2.47C2 4.09 2 4.397 2 4.706v9.059C2 14.485 2.496 15 3.09 15h-.099H7"
+                              />
+                            </g>
+                          </svg>
+                        </div>
                       </div>
-                    </div>
-                  </button>
+                    </button>
+                  </span>
                 </span>
-              </span>
+              </div>
             </div>
           </div>
         </div>
@@ -121,11 +126,11 @@ exports[`TransferLedgerReview > should render 1`] = `
       data-testid="DetailWrapper"
     >
       <div
-        class="border-x-theme-primary-400 dim:border-x-theme-dim-navy-400 bg-theme-secondary-100 dim:bg-theme-dim-950 dim:sm:bg-transparent border-l-2 px-3 py-2 sm:border-none sm:bg-transparent sm:p-0 dark:bg-black dark:sm:bg-transparent"
+        class="border-l-2 border-x-theme-primary-400 bg-theme-secondary-100 px-3 py-2 dim:border-x-theme-dim-navy-400 dim:bg-theme-dim-950 dark:bg-black sm:border-none sm:bg-transparent sm:p-0 dim:sm:bg-transparent dark:sm:bg-transparent"
         data-testid="DetailLabel"
       >
         <div
-          class="no-ligatures text-theme-secondary-700 dark:text-theme-secondary-500 dim:text-theme-dim-200 min-w-24 font-semibold text-sm leading-[17px] sm:text-base sm:leading-5"
+          class="no-ligatures min-w-24 font-semibold text-theme-secondary-700 dim:text-theme-dim-200 dark:text-theme-secondary-500 text-sm leading-[17px] sm:text-base sm:leading-5"
           data-testid="DetailLabelText"
         >
           <div
@@ -138,7 +143,7 @@ exports[`TransferLedgerReview > should render 1`] = `
             <span>
               <span>
                 <div
-                  class="questionmark bg-theme-primary-100 text-theme-primary-600 dark:bg-theme-secondary-800 dark:text-theme-secondary-200 hover:bg-theme-primary-700 dim:bg-theme-dim-700 dim:text-theme-dim-50 flex h-5 w-5 cursor-pointer items-center justify-center rounded-full hover:text-white"
+                  class="questionmark flex h-5 w-5 cursor-pointer items-center justify-center rounded-full bg-theme-primary-100 text-theme-primary-600 hover:bg-theme-primary-700 hover:text-white dim:bg-theme-dim-700 dim:text-theme-dim-50 dark:bg-theme-secondary-800 dark:text-theme-secondary-200"
                 >
                   <div>
                     <div
@@ -174,10 +179,10 @@ exports[`TransferLedgerReview > should render 1`] = `
         </div>
       </div>
       <div
-        class="border-theme-secondary-300 dark:border-theme-dark-700 dim:border-theme-dim-700 overflow-hidden rounded-xl sm:border mt-0 sm:mt-2"
+        class="overflow-hidden rounded-xl border-theme-secondary-300 dim:border-theme-dim-700 dark:border-theme-dark-700 sm:border mt-0 sm:mt-2"
       >
         <div
-          class="w-full p-3 break-words sm:px-6 sm:py-5 sm:in-[.condensed]:py-4"
+          class="sm:in-[.condensed]:py-4 w-full break-words p-3 sm:px-6 sm:py-5"
         >
           123
         </div>
@@ -190,21 +195,21 @@ exports[`TransferLedgerReview > should render 1`] = `
         data-testid="DetailWrapper"
       >
         <div
-          class="border-x-theme-primary-400 dim:border-x-theme-dim-navy-400 bg-theme-secondary-100 dim:bg-theme-dim-950 dim:sm:bg-transparent border-l-2 px-3 py-2 sm:border-none sm:bg-transparent sm:p-0 dark:bg-black dark:sm:bg-transparent"
+          class="border-l-2 border-x-theme-primary-400 bg-theme-secondary-100 px-3 py-2 dim:border-x-theme-dim-navy-400 dim:bg-theme-dim-950 dark:bg-black sm:border-none sm:bg-transparent sm:p-0 dim:sm:bg-transparent dark:sm:bg-transparent"
           data-testid="DetailLabel"
         >
           <div
-            class="no-ligatures text-theme-secondary-700 dark:text-theme-secondary-500 dim:text-theme-dim-200 min-w-24 font-semibold text-sm leading-[17px] sm:text-base sm:leading-5"
+            class="no-ligatures min-w-24 font-semibold text-theme-secondary-700 dim:text-theme-dim-200 dark:text-theme-secondary-500 text-sm leading-[17px] sm:text-base sm:leading-5"
             data-testid="DetailLabelText"
           >
             Transaction Summary
           </div>
         </div>
         <div
-          class="border-theme-secondary-300 dark:border-theme-dark-700 dim:border-theme-dim-700 overflow-hidden sm:border mt-0 sm:mt-2 rounded-xl"
+          class="overflow-hidden border-theme-secondary-300 dim:border-theme-dim-700 dark:border-theme-dark-700 sm:border mt-0 sm:mt-2 rounded-xl"
         >
           <div
-            class="w-full p-3 break-words sm:px-6 sm:py-5 sm:in-[.condensed]:py-4"
+            class="sm:in-[.condensed]:py-4 w-full break-words p-3 sm:px-6 sm:py-5"
           >
             <div
               class="flex flex-col gap-3"
@@ -214,7 +219,7 @@ exports[`TransferLedgerReview > should render 1`] = `
                 data-testid="AmountSection"
               >
                 <div
-                  class="no-ligatures text-theme-secondary-700 dark:text-theme-secondary-500 dim:text-theme-dim-200 shrink-0 text-sm leading-[17px] font-semibold sm:text-base sm:leading-5 w-auto sm:min-w-36"
+                  class="no-ligatures shrink-0 text-sm font-semibold leading-[17px] text-theme-secondary-700 dim:text-theme-dim-200 dark:text-theme-secondary-500 sm:text-base sm:leading-5 w-auto sm:min-w-36"
                   data-testid="DetailTitle"
                 >
                   Amount
@@ -234,7 +239,7 @@ exports[`TransferLedgerReview > should render 1`] = `
                 class="flex items-center justify-between space-x-2 sm:justify-start sm:space-x-0"
               >
                 <div
-                  class="no-ligatures text-theme-secondary-700 dark:text-theme-secondary-500 dim:text-theme-dim-200 shrink-0 text-sm leading-[17px] font-semibold sm:text-base sm:leading-5 w-auto sm:min-w-36"
+                  class="no-ligatures shrink-0 text-sm font-semibold leading-[17px] text-theme-secondary-700 dim:text-theme-dim-200 dark:text-theme-secondary-500 sm:text-base sm:leading-5 w-auto sm:min-w-36"
                   data-testid="DetailTitle"
                 >
                   Fee
@@ -254,7 +259,7 @@ exports[`TransferLedgerReview > should render 1`] = `
                 class="flex items-center justify-between space-x-2 sm:justify-start sm:space-x-0"
               >
                 <div
-                  class="no-ligatures text-theme-secondary-700 dark:text-theme-secondary-500 dim:text-theme-dim-200 shrink-0 text-sm leading-[17px] font-semibold sm:text-base sm:leading-5 w-auto sm:min-w-36"
+                  class="no-ligatures shrink-0 text-sm font-semibold leading-[17px] text-theme-secondary-700 dim:text-theme-dim-200 dark:text-theme-secondary-500 sm:text-base sm:leading-5 w-auto sm:min-w-36"
                   data-testid="DetailTitle"
                 >
                   Total
@@ -273,19 +278,19 @@ exports[`TransferLedgerReview > should render 1`] = `
             </div>
           </div>
           <div
-            class="bg-theme-secondary-300 dark:bg-theme-secondary-800 flex w-full flex-col px-6 py-3"
+            class="flex w-full flex-col bg-theme-secondary-300 px-6 py-3 dark:bg-theme-secondary-800"
           >
             <div
               class="flex items-center justify-between space-x-2 sm:justify-start sm:space-x-0"
             >
               <div
-                class="no-ligatures text-theme-secondary-700 dark:text-theme-secondary-500 dim:text-theme-dim-200 shrink-0 text-sm leading-[17px] font-semibold w-auto leading-4! sm:min-w-36 sm:text-sm"
+                class="no-ligatures shrink-0 text-sm font-semibold leading-[17px] text-theme-secondary-700 dim:text-theme-dim-200 dark:text-theme-secondary-500 leading-4! w-auto sm:min-w-36 sm:text-sm"
                 data-testid="DetailTitle"
               >
                 Confirmation Time
               </div>
               <div
-                class="flex flex-row items-center gap-2 leading-4! lowercase sm:text-sm"
+                class="leading-4! flex flex-row items-center gap-2 lowercase sm:text-sm"
               >
                 ~10s
               </div>
@@ -307,36 +312,36 @@ exports[`TransferLedgerReview > should render skeleton while loading expiration 
       data-testid="DetailWrapper"
     >
       <div
-        class="border-x-theme-primary-400 dim:border-x-theme-dim-navy-400 bg-theme-secondary-100 dim:bg-theme-dim-950 dim:sm:bg-transparent border-l-2 px-3 py-2 sm:border-none sm:bg-transparent sm:p-0 dark:bg-black dark:sm:bg-transparent"
+        class="border-l-2 border-x-theme-primary-400 bg-theme-secondary-100 px-3 py-2 dim:border-x-theme-dim-navy-400 dim:bg-theme-dim-950 dark:bg-black sm:border-none sm:bg-transparent sm:p-0 dim:sm:bg-transparent dark:sm:bg-transparent"
         data-testid="DetailLabel"
       >
         <div
-          class="no-ligatures text-theme-secondary-700 dark:text-theme-secondary-500 dim:text-theme-dim-200 min-w-24 font-semibold text-sm leading-[17px] sm:text-base sm:leading-5"
+          class="no-ligatures min-w-24 font-semibold text-theme-secondary-700 dim:text-theme-dim-200 dark:text-theme-secondary-500 text-sm leading-[17px] sm:text-base sm:leading-5"
           data-testid="DetailLabelText"
         >
           Addressing
         </div>
       </div>
       <div
-        class="border-theme-secondary-300 dark:border-theme-dark-700 dim:border-theme-dim-700 overflow-hidden rounded-xl sm:border mt-0 sm:mt-2 flex flex-col gap-3"
+        class="overflow-hidden rounded-xl border-theme-secondary-300 dim:border-theme-dim-700 dark:border-theme-dark-700 sm:border mt-0 sm:mt-2 flex flex-col gap-3"
       >
         <div
-          class="w-full p-3 break-words sm:px-6 sm:py-5 sm:in-[.condensed]:py-4"
+          class="sm:in-[.condensed]:py-4 w-full break-words p-3 sm:px-6 sm:py-5"
         >
           <div
             class="flex items-center justify-between gap-2 space-x-2 sm:justify-start sm:space-x-0"
           >
             <div
-              class="no-ligatures text-theme-secondary-700 dark:text-theme-secondary-500 dim:text-theme-dim-200 w-20 shrink-0 text-sm leading-[17px] font-semibold sm:text-base sm:leading-5"
+              class="no-ligatures w-20 shrink-0 text-sm font-semibold leading-[17px] text-theme-secondary-700 dim:text-theme-dim-200 dark:text-theme-secondary-500 sm:text-base sm:leading-5"
               data-testid="DetailTitle"
             >
               From
             </div>
             <div
-              class="flex overflow-hidden whitespace-nowrap items-center space-x-2 w-full justify-end sm:justify-start"
+              class="flex w-full min-w-0 items-center overflow-hidden whitespace-nowrap justify-end sm:justify-start"
             >
               <span
-                class="font-semibold text-base text-theme-text text-sm leading-[17px] sm:leading-5 sm:text-base"
+                class="mr-2 min-w-0 truncate text-base font-semibold text-theme-text text-theme-text text-sm leading-[17px] sm:leading-5 sm:text-base"
                 data-testid="Address__alias"
               >
                 <span>
@@ -351,65 +356,70 @@ exports[`TransferLedgerReview > should render skeleton while loading expiration 
                 </span>
               </span>
               <div
-                class="relative grow leading-[17px] sm:leading-5 text-left"
+                class="min-w-0 shrink-0 grow basis-0"
               >
-                <span>
+                <span
+                  class="block w-full"
+                >
                   <span>
-                    <span
-                      class="no-ligatures min-w-0 overflow-hidden text-sm leading-[17px] sm:leading-5 sm:text-base w-full w-3/4 text-theme-secondary-500 dark:text-theme-secondary-700 dim:text-theme-dim-200 font-semibold text-base absolute w-full"
-                      data-testid="Address__address"
-                    >
-                      0xcd15953dD076e56Dc6a5bc46Da23308Ff3158EE6
+                    <span>
+                      <span
+                        class="no-ligatures block w-full overflow-hidden text-ellipsis whitespace-nowrap font-semibold text-sm leading-[17px] sm:leading-5 sm:text-base w-full w-3/4 text-theme-secondary-500 dark:text-theme-secondary-700 dim:text-theme-dim-200 text-base text-theme-secondary-500 dim:text-theme-dim-200 dark:text-theme-secondary-700"
+                        data-testid="Address__address"
+                      >
+                        0xcd15953dD076e56Dc6a5bc46Da23308Ff3158EE6
+                      </span>
                     </span>
                   </span>
                 </span>
-                <span>
-                   
-                </span>
               </div>
-              <span>
+              <div
+                class="ml-1 shrink-0"
+              >
                 <span>
-                  <button
-                    class="ring-focus relative cursor-pointer focus:outline-hidden"
-                    data-ring-focus-margin="-m-1"
-                    data-testid="clipboard-icon__wrapper"
-                    type="button"
-                  >
-                    <div
-                      class="text-theme-secondary-700 dark:text-theme-dark-200 dark:hover:text-theme-dark-50 hover:text-theme-primary-700 dim:text-theme-dim-200 dim:hover:text-theme-dim-50"
+                  <span>
+                    <button
+                      class="ring-focus focus:outline-hidden relative cursor-pointer flex items-center shrink-0"
+                      data-ring-focus-margin="-m-1"
+                      data-testid="clipboard-icon__wrapper"
+                      type="button"
                     >
                       <div
-                        style="height: 16px; width: 16px;"
+                        class="text-theme-secondary-700 hover:text-theme-primary-700 dim:text-theme-dim-200 dim:hover:text-theme-dim-50 dark:text-theme-dark-200 dark:hover:text-theme-dark-50"
                       >
-                        <svg
-                          id="copy"
-                          style="height: 100%; width: 100%;"
-                          viewBox="0 0 20 20"
-                          x="0"
-                          xml:space="preserve"
-                          xmlns="http://www.w3.org/2000/svg"
-                          y="0"
+                        <div
+                          style="height: 16px; width: 16px;"
                         >
-                          <g
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="2"
+                          <svg
+                            id="copy"
+                            style="height: 100%; width: 100%;"
+                            viewBox="0 0 20 20"
+                            x="0"
+                            xml:space="preserve"
+                            xmlns="http://www.w3.org/2000/svg"
+                            y="0"
                           >
-                            <path
-                              d="M7 17.765C7 18.485 7.496 19 8.09 19h-.099 8.82c.694 0 1.189-.618 1.189-1.235V6.235C18 5.515 17.405 5 16.81 5h0-6.242c-.298 0-.595.103-.892.309l-2.379 2.47C7 8.09 7 8.397 7 8.706v9.059z"
-                            />
-                            <path
-                              d="M13 5V2.235C13 1.515 12.405 1 11.81 1h0-6.242c-.298 0-.595.103-.892.309l-2.379 2.47C2 4.09 2 4.397 2 4.706v9.059C2 14.485 2.496 15 3.09 15h-.099H7"
-                            />
-                          </g>
-                        </svg>
+                            <g
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              stroke-width="2"
+                            >
+                              <path
+                                d="M7 17.765C7 18.485 7.496 19 8.09 19h-.099 8.82c.694 0 1.189-.618 1.189-1.235V6.235C18 5.515 17.405 5 16.81 5h0-6.242c-.298 0-.595.103-.892.309l-2.379 2.47C7 8.09 7 8.397 7 8.706v9.059z"
+                              />
+                              <path
+                                d="M13 5V2.235C13 1.515 12.405 1 11.81 1h0-6.242c-.298 0-.595.103-.892.309l-2.379 2.47C2 4.09 2 4.397 2 4.706v9.059C2 14.485 2.496 15 3.09 15h-.099H7"
+                              />
+                            </g>
+                          </svg>
+                        </div>
                       </div>
-                    </div>
-                  </button>
+                    </button>
+                  </span>
                 </span>
-              </span>
+              </div>
             </div>
           </div>
         </div>
@@ -419,11 +429,11 @@ exports[`TransferLedgerReview > should render skeleton while loading expiration 
       data-testid="DetailWrapper"
     >
       <div
-        class="border-x-theme-primary-400 dim:border-x-theme-dim-navy-400 bg-theme-secondary-100 dim:bg-theme-dim-950 dim:sm:bg-transparent border-l-2 px-3 py-2 sm:border-none sm:bg-transparent sm:p-0 dark:bg-black dark:sm:bg-transparent"
+        class="border-l-2 border-x-theme-primary-400 bg-theme-secondary-100 px-3 py-2 dim:border-x-theme-dim-navy-400 dim:bg-theme-dim-950 dark:bg-black sm:border-none sm:bg-transparent sm:p-0 dim:sm:bg-transparent dark:sm:bg-transparent"
         data-testid="DetailLabel"
       >
         <div
-          class="no-ligatures text-theme-secondary-700 dark:text-theme-secondary-500 dim:text-theme-dim-200 min-w-24 font-semibold text-sm leading-[17px] sm:text-base sm:leading-5"
+          class="no-ligatures min-w-24 font-semibold text-theme-secondary-700 dim:text-theme-dim-200 dark:text-theme-secondary-500 text-sm leading-[17px] sm:text-base sm:leading-5"
           data-testid="DetailLabelText"
         >
           <div
@@ -436,7 +446,7 @@ exports[`TransferLedgerReview > should render skeleton while loading expiration 
             <span>
               <span>
                 <div
-                  class="questionmark bg-theme-primary-100 text-theme-primary-600 dark:bg-theme-secondary-800 dark:text-theme-secondary-200 hover:bg-theme-primary-700 dim:bg-theme-dim-700 dim:text-theme-dim-50 flex h-5 w-5 cursor-pointer items-center justify-center rounded-full hover:text-white"
+                  class="questionmark flex h-5 w-5 cursor-pointer items-center justify-center rounded-full bg-theme-primary-100 text-theme-primary-600 hover:bg-theme-primary-700 hover:text-white dim:bg-theme-dim-700 dim:text-theme-dim-50 dark:bg-theme-secondary-800 dark:text-theme-secondary-200"
                 >
                   <div>
                     <div
@@ -472,10 +482,10 @@ exports[`TransferLedgerReview > should render skeleton while loading expiration 
         </div>
       </div>
       <div
-        class="border-theme-secondary-300 dark:border-theme-dark-700 dim:border-theme-dim-700 overflow-hidden rounded-xl sm:border mt-0 sm:mt-2"
+        class="overflow-hidden rounded-xl border-theme-secondary-300 dim:border-theme-dim-700 dark:border-theme-dark-700 sm:border mt-0 sm:mt-2"
       >
         <div
-          class="w-full p-3 break-words sm:px-6 sm:py-5 sm:in-[.condensed]:py-4"
+          class="sm:in-[.condensed]:py-4 w-full break-words p-3 sm:px-6 sm:py-5"
         >
           <span
             class="my-0.5 flex"
@@ -505,21 +515,21 @@ exports[`TransferLedgerReview > should render skeleton while loading expiration 
         data-testid="DetailWrapper"
       >
         <div
-          class="border-x-theme-primary-400 dim:border-x-theme-dim-navy-400 bg-theme-secondary-100 dim:bg-theme-dim-950 dim:sm:bg-transparent border-l-2 px-3 py-2 sm:border-none sm:bg-transparent sm:p-0 dark:bg-black dark:sm:bg-transparent"
+          class="border-l-2 border-x-theme-primary-400 bg-theme-secondary-100 px-3 py-2 dim:border-x-theme-dim-navy-400 dim:bg-theme-dim-950 dark:bg-black sm:border-none sm:bg-transparent sm:p-0 dim:sm:bg-transparent dark:sm:bg-transparent"
           data-testid="DetailLabel"
         >
           <div
-            class="no-ligatures text-theme-secondary-700 dark:text-theme-secondary-500 dim:text-theme-dim-200 min-w-24 font-semibold text-sm leading-[17px] sm:text-base sm:leading-5"
+            class="no-ligatures min-w-24 font-semibold text-theme-secondary-700 dim:text-theme-dim-200 dark:text-theme-secondary-500 text-sm leading-[17px] sm:text-base sm:leading-5"
             data-testid="DetailLabelText"
           >
             Transaction Summary
           </div>
         </div>
         <div
-          class="border-theme-secondary-300 dark:border-theme-dark-700 dim:border-theme-dim-700 overflow-hidden sm:border mt-0 sm:mt-2 rounded-xl"
+          class="overflow-hidden border-theme-secondary-300 dim:border-theme-dim-700 dark:border-theme-dark-700 sm:border mt-0 sm:mt-2 rounded-xl"
         >
           <div
-            class="w-full p-3 break-words sm:px-6 sm:py-5 sm:in-[.condensed]:py-4"
+            class="sm:in-[.condensed]:py-4 w-full break-words p-3 sm:px-6 sm:py-5"
           >
             <div
               class="flex flex-col gap-3"
@@ -529,7 +539,7 @@ exports[`TransferLedgerReview > should render skeleton while loading expiration 
                 data-testid="AmountSection"
               >
                 <div
-                  class="no-ligatures text-theme-secondary-700 dark:text-theme-secondary-500 dim:text-theme-dim-200 shrink-0 text-sm leading-[17px] font-semibold sm:text-base sm:leading-5 w-auto sm:min-w-36"
+                  class="no-ligatures shrink-0 text-sm font-semibold leading-[17px] text-theme-secondary-700 dim:text-theme-dim-200 dark:text-theme-secondary-500 sm:text-base sm:leading-5 w-auto sm:min-w-36"
                   data-testid="DetailTitle"
                 >
                   Amount
@@ -549,7 +559,7 @@ exports[`TransferLedgerReview > should render skeleton while loading expiration 
                 class="flex items-center justify-between space-x-2 sm:justify-start sm:space-x-0"
               >
                 <div
-                  class="no-ligatures text-theme-secondary-700 dark:text-theme-secondary-500 dim:text-theme-dim-200 shrink-0 text-sm leading-[17px] font-semibold sm:text-base sm:leading-5 w-auto sm:min-w-36"
+                  class="no-ligatures shrink-0 text-sm font-semibold leading-[17px] text-theme-secondary-700 dim:text-theme-dim-200 dark:text-theme-secondary-500 sm:text-base sm:leading-5 w-auto sm:min-w-36"
                   data-testid="DetailTitle"
                 >
                   Fee
@@ -569,7 +579,7 @@ exports[`TransferLedgerReview > should render skeleton while loading expiration 
                 class="flex items-center justify-between space-x-2 sm:justify-start sm:space-x-0"
               >
                 <div
-                  class="no-ligatures text-theme-secondary-700 dark:text-theme-secondary-500 dim:text-theme-dim-200 shrink-0 text-sm leading-[17px] font-semibold sm:text-base sm:leading-5 w-auto sm:min-w-36"
+                  class="no-ligatures shrink-0 text-sm font-semibold leading-[17px] text-theme-secondary-700 dim:text-theme-dim-200 dark:text-theme-secondary-500 sm:text-base sm:leading-5 w-auto sm:min-w-36"
                   data-testid="DetailTitle"
                 >
                   Total
@@ -588,19 +598,19 @@ exports[`TransferLedgerReview > should render skeleton while loading expiration 
             </div>
           </div>
           <div
-            class="bg-theme-secondary-300 dark:bg-theme-secondary-800 flex w-full flex-col px-6 py-3"
+            class="flex w-full flex-col bg-theme-secondary-300 px-6 py-3 dark:bg-theme-secondary-800"
           >
             <div
               class="flex items-center justify-between space-x-2 sm:justify-start sm:space-x-0"
             >
               <div
-                class="no-ligatures text-theme-secondary-700 dark:text-theme-secondary-500 dim:text-theme-dim-200 shrink-0 text-sm leading-[17px] font-semibold w-auto leading-4! sm:min-w-36 sm:text-sm"
+                class="no-ligatures shrink-0 text-sm font-semibold leading-[17px] text-theme-secondary-700 dim:text-theme-dim-200 dark:text-theme-secondary-500 leading-4! w-auto sm:min-w-36 sm:text-sm"
                 data-testid="DetailTitle"
               >
                 Confirmation Time
               </div>
               <div
-                class="flex flex-row items-center gap-2 leading-4! lowercase sm:text-sm"
+                class="leading-4! flex flex-row items-center gap-2 lowercase sm:text-sm"
               >
                 ~10s
               </div>
@@ -622,36 +632,36 @@ exports[`TransferLedgerReview > should render with memo 1`] = `
       data-testid="DetailWrapper"
     >
       <div
-        class="border-x-theme-primary-400 dim:border-x-theme-dim-navy-400 bg-theme-secondary-100 dim:bg-theme-dim-950 dim:sm:bg-transparent border-l-2 px-3 py-2 sm:border-none sm:bg-transparent sm:p-0 dark:bg-black dark:sm:bg-transparent"
+        class="border-l-2 border-x-theme-primary-400 bg-theme-secondary-100 px-3 py-2 dim:border-x-theme-dim-navy-400 dim:bg-theme-dim-950 dark:bg-black sm:border-none sm:bg-transparent sm:p-0 dim:sm:bg-transparent dark:sm:bg-transparent"
         data-testid="DetailLabel"
       >
         <div
-          class="no-ligatures text-theme-secondary-700 dark:text-theme-secondary-500 dim:text-theme-dim-200 min-w-24 font-semibold text-sm leading-[17px] sm:text-base sm:leading-5"
+          class="no-ligatures min-w-24 font-semibold text-theme-secondary-700 dim:text-theme-dim-200 dark:text-theme-secondary-500 text-sm leading-[17px] sm:text-base sm:leading-5"
           data-testid="DetailLabelText"
         >
           Addressing
         </div>
       </div>
       <div
-        class="border-theme-secondary-300 dark:border-theme-dark-700 dim:border-theme-dim-700 overflow-hidden rounded-xl sm:border mt-0 sm:mt-2 flex flex-col gap-3"
+        class="overflow-hidden rounded-xl border-theme-secondary-300 dim:border-theme-dim-700 dark:border-theme-dark-700 sm:border mt-0 sm:mt-2 flex flex-col gap-3"
       >
         <div
-          class="w-full p-3 break-words sm:px-6 sm:py-5 sm:in-[.condensed]:py-4"
+          class="sm:in-[.condensed]:py-4 w-full break-words p-3 sm:px-6 sm:py-5"
         >
           <div
             class="flex items-center justify-between gap-2 space-x-2 sm:justify-start sm:space-x-0"
           >
             <div
-              class="no-ligatures text-theme-secondary-700 dark:text-theme-secondary-500 dim:text-theme-dim-200 w-20 shrink-0 text-sm leading-[17px] font-semibold sm:text-base sm:leading-5"
+              class="no-ligatures w-20 shrink-0 text-sm font-semibold leading-[17px] text-theme-secondary-700 dim:text-theme-dim-200 dark:text-theme-secondary-500 sm:text-base sm:leading-5"
               data-testid="DetailTitle"
             >
               From
             </div>
             <div
-              class="flex overflow-hidden whitespace-nowrap items-center space-x-2 w-full justify-end sm:justify-start"
+              class="flex w-full min-w-0 items-center overflow-hidden whitespace-nowrap justify-end sm:justify-start"
             >
               <span
-                class="font-semibold text-base text-theme-text text-sm leading-[17px] sm:leading-5 sm:text-base"
+                class="mr-2 min-w-0 truncate text-base font-semibold text-theme-text text-theme-text text-sm leading-[17px] sm:leading-5 sm:text-base"
                 data-testid="Address__alias"
               >
                 <span>
@@ -666,65 +676,70 @@ exports[`TransferLedgerReview > should render with memo 1`] = `
                 </span>
               </span>
               <div
-                class="relative grow leading-[17px] sm:leading-5 text-left"
+                class="min-w-0 shrink-0 grow basis-0"
               >
-                <span>
+                <span
+                  class="block w-full"
+                >
                   <span>
-                    <span
-                      class="no-ligatures min-w-0 overflow-hidden text-sm leading-[17px] sm:leading-5 sm:text-base w-full w-3/4 text-theme-secondary-500 dark:text-theme-secondary-700 dim:text-theme-dim-200 font-semibold text-base absolute w-full"
-                      data-testid="Address__address"
-                    >
-                      0xcd15953dD076e56Dc6a5bc46Da23308Ff3158EE6
+                    <span>
+                      <span
+                        class="no-ligatures block w-full overflow-hidden text-ellipsis whitespace-nowrap font-semibold text-sm leading-[17px] sm:leading-5 sm:text-base w-full w-3/4 text-theme-secondary-500 dark:text-theme-secondary-700 dim:text-theme-dim-200 text-base text-theme-secondary-500 dim:text-theme-dim-200 dark:text-theme-secondary-700"
+                        data-testid="Address__address"
+                      >
+                        0xcd15953dD076e56Dc6a5bc46Da23308Ff3158EE6
+                      </span>
                     </span>
                   </span>
                 </span>
-                <span>
-                   
-                </span>
               </div>
-              <span>
+              <div
+                class="ml-1 shrink-0"
+              >
                 <span>
-                  <button
-                    class="ring-focus relative cursor-pointer focus:outline-hidden"
-                    data-ring-focus-margin="-m-1"
-                    data-testid="clipboard-icon__wrapper"
-                    type="button"
-                  >
-                    <div
-                      class="text-theme-secondary-700 dark:text-theme-dark-200 dark:hover:text-theme-dark-50 hover:text-theme-primary-700 dim:text-theme-dim-200 dim:hover:text-theme-dim-50"
+                  <span>
+                    <button
+                      class="ring-focus focus:outline-hidden relative cursor-pointer flex items-center shrink-0"
+                      data-ring-focus-margin="-m-1"
+                      data-testid="clipboard-icon__wrapper"
+                      type="button"
                     >
                       <div
-                        style="height: 16px; width: 16px;"
+                        class="text-theme-secondary-700 hover:text-theme-primary-700 dim:text-theme-dim-200 dim:hover:text-theme-dim-50 dark:text-theme-dark-200 dark:hover:text-theme-dark-50"
                       >
-                        <svg
-                          id="copy"
-                          style="height: 100%; width: 100%;"
-                          viewBox="0 0 20 20"
-                          x="0"
-                          xml:space="preserve"
-                          xmlns="http://www.w3.org/2000/svg"
-                          y="0"
+                        <div
+                          style="height: 16px; width: 16px;"
                         >
-                          <g
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="2"
+                          <svg
+                            id="copy"
+                            style="height: 100%; width: 100%;"
+                            viewBox="0 0 20 20"
+                            x="0"
+                            xml:space="preserve"
+                            xmlns="http://www.w3.org/2000/svg"
+                            y="0"
                           >
-                            <path
-                              d="M7 17.765C7 18.485 7.496 19 8.09 19h-.099 8.82c.694 0 1.189-.618 1.189-1.235V6.235C18 5.515 17.405 5 16.81 5h0-6.242c-.298 0-.595.103-.892.309l-2.379 2.47C7 8.09 7 8.397 7 8.706v9.059z"
-                            />
-                            <path
-                              d="M13 5V2.235C13 1.515 12.405 1 11.81 1h0-6.242c-.298 0-.595.103-.892.309l-2.379 2.47C2 4.09 2 4.397 2 4.706v9.059C2 14.485 2.496 15 3.09 15h-.099H7"
-                            />
-                          </g>
-                        </svg>
+                            <g
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              stroke-width="2"
+                            >
+                              <path
+                                d="M7 17.765C7 18.485 7.496 19 8.09 19h-.099 8.82c.694 0 1.189-.618 1.189-1.235V6.235C18 5.515 17.405 5 16.81 5h0-6.242c-.298 0-.595.103-.892.309l-2.379 2.47C7 8.09 7 8.397 7 8.706v9.059z"
+                              />
+                              <path
+                                d="M13 5V2.235C13 1.515 12.405 1 11.81 1h0-6.242c-.298 0-.595.103-.892.309l-2.379 2.47C2 4.09 2 4.397 2 4.706v9.059C2 14.485 2.496 15 3.09 15h-.099H7"
+                              />
+                            </g>
+                          </svg>
+                        </div>
                       </div>
-                    </div>
-                  </button>
+                    </button>
+                  </span>
                 </span>
-              </span>
+              </div>
             </div>
           </div>
         </div>
@@ -734,11 +749,11 @@ exports[`TransferLedgerReview > should render with memo 1`] = `
       data-testid="DetailWrapper"
     >
       <div
-        class="border-x-theme-primary-400 dim:border-x-theme-dim-navy-400 bg-theme-secondary-100 dim:bg-theme-dim-950 dim:sm:bg-transparent border-l-2 px-3 py-2 sm:border-none sm:bg-transparent sm:p-0 dark:bg-black dark:sm:bg-transparent"
+        class="border-l-2 border-x-theme-primary-400 bg-theme-secondary-100 px-3 py-2 dim:border-x-theme-dim-navy-400 dim:bg-theme-dim-950 dark:bg-black sm:border-none sm:bg-transparent sm:p-0 dim:sm:bg-transparent dark:sm:bg-transparent"
         data-testid="DetailLabel"
       >
         <div
-          class="no-ligatures text-theme-secondary-700 dark:text-theme-secondary-500 dim:text-theme-dim-200 min-w-24 font-semibold text-sm leading-[17px] sm:text-base sm:leading-5"
+          class="no-ligatures min-w-24 font-semibold text-theme-secondary-700 dim:text-theme-dim-200 dark:text-theme-secondary-500 text-sm leading-[17px] sm:text-base sm:leading-5"
           data-testid="DetailLabelText"
         >
           <div
@@ -751,7 +766,7 @@ exports[`TransferLedgerReview > should render with memo 1`] = `
             <span>
               <span>
                 <div
-                  class="questionmark bg-theme-primary-100 text-theme-primary-600 dark:bg-theme-secondary-800 dark:text-theme-secondary-200 hover:bg-theme-primary-700 dim:bg-theme-dim-700 dim:text-theme-dim-50 flex h-5 w-5 cursor-pointer items-center justify-center rounded-full hover:text-white"
+                  class="questionmark flex h-5 w-5 cursor-pointer items-center justify-center rounded-full bg-theme-primary-100 text-theme-primary-600 hover:bg-theme-primary-700 hover:text-white dim:bg-theme-dim-700 dim:text-theme-dim-50 dark:bg-theme-secondary-800 dark:text-theme-secondary-200"
                 >
                   <div>
                     <div
@@ -787,10 +802,10 @@ exports[`TransferLedgerReview > should render with memo 1`] = `
         </div>
       </div>
       <div
-        class="border-theme-secondary-300 dark:border-theme-dark-700 dim:border-theme-dim-700 overflow-hidden rounded-xl sm:border mt-0 sm:mt-2"
+        class="overflow-hidden rounded-xl border-theme-secondary-300 dim:border-theme-dim-700 dark:border-theme-dark-700 sm:border mt-0 sm:mt-2"
       >
         <div
-          class="w-full p-3 break-words sm:px-6 sm:py-5 sm:in-[.condensed]:py-4"
+          class="sm:in-[.condensed]:py-4 w-full break-words p-3 sm:px-6 sm:py-5"
         >
           123
         </div>
@@ -803,21 +818,21 @@ exports[`TransferLedgerReview > should render with memo 1`] = `
         data-testid="DetailWrapper"
       >
         <div
-          class="border-x-theme-primary-400 dim:border-x-theme-dim-navy-400 bg-theme-secondary-100 dim:bg-theme-dim-950 dim:sm:bg-transparent border-l-2 px-3 py-2 sm:border-none sm:bg-transparent sm:p-0 dark:bg-black dark:sm:bg-transparent"
+          class="border-l-2 border-x-theme-primary-400 bg-theme-secondary-100 px-3 py-2 dim:border-x-theme-dim-navy-400 dim:bg-theme-dim-950 dark:bg-black sm:border-none sm:bg-transparent sm:p-0 dim:sm:bg-transparent dark:sm:bg-transparent"
           data-testid="DetailLabel"
         >
           <div
-            class="no-ligatures text-theme-secondary-700 dark:text-theme-secondary-500 dim:text-theme-dim-200 min-w-24 font-semibold text-sm leading-[17px] sm:text-base sm:leading-5"
+            class="no-ligatures min-w-24 font-semibold text-theme-secondary-700 dim:text-theme-dim-200 dark:text-theme-secondary-500 text-sm leading-[17px] sm:text-base sm:leading-5"
             data-testid="DetailLabelText"
           >
             Transaction Summary
           </div>
         </div>
         <div
-          class="border-theme-secondary-300 dark:border-theme-dark-700 dim:border-theme-dim-700 overflow-hidden sm:border mt-0 sm:mt-2 rounded-xl"
+          class="overflow-hidden border-theme-secondary-300 dim:border-theme-dim-700 dark:border-theme-dark-700 sm:border mt-0 sm:mt-2 rounded-xl"
         >
           <div
-            class="w-full p-3 break-words sm:px-6 sm:py-5 sm:in-[.condensed]:py-4"
+            class="sm:in-[.condensed]:py-4 w-full break-words p-3 sm:px-6 sm:py-5"
           >
             <div
               class="flex flex-col gap-3"
@@ -827,7 +842,7 @@ exports[`TransferLedgerReview > should render with memo 1`] = `
                 data-testid="AmountSection"
               >
                 <div
-                  class="no-ligatures text-theme-secondary-700 dark:text-theme-secondary-500 dim:text-theme-dim-200 shrink-0 text-sm leading-[17px] font-semibold sm:text-base sm:leading-5 w-auto sm:min-w-36"
+                  class="no-ligatures shrink-0 text-sm font-semibold leading-[17px] text-theme-secondary-700 dim:text-theme-dim-200 dark:text-theme-secondary-500 sm:text-base sm:leading-5 w-auto sm:min-w-36"
                   data-testid="DetailTitle"
                 >
                   Amount
@@ -847,7 +862,7 @@ exports[`TransferLedgerReview > should render with memo 1`] = `
                 class="flex items-center justify-between space-x-2 sm:justify-start sm:space-x-0"
               >
                 <div
-                  class="no-ligatures text-theme-secondary-700 dark:text-theme-secondary-500 dim:text-theme-dim-200 shrink-0 text-sm leading-[17px] font-semibold sm:text-base sm:leading-5 w-auto sm:min-w-36"
+                  class="no-ligatures shrink-0 text-sm font-semibold leading-[17px] text-theme-secondary-700 dim:text-theme-dim-200 dark:text-theme-secondary-500 sm:text-base sm:leading-5 w-auto sm:min-w-36"
                   data-testid="DetailTitle"
                 >
                   Fee
@@ -867,7 +882,7 @@ exports[`TransferLedgerReview > should render with memo 1`] = `
                 class="flex items-center justify-between space-x-2 sm:justify-start sm:space-x-0"
               >
                 <div
-                  class="no-ligatures text-theme-secondary-700 dark:text-theme-secondary-500 dim:text-theme-dim-200 shrink-0 text-sm leading-[17px] font-semibold sm:text-base sm:leading-5 w-auto sm:min-w-36"
+                  class="no-ligatures shrink-0 text-sm font-semibold leading-[17px] text-theme-secondary-700 dim:text-theme-dim-200 dark:text-theme-secondary-500 sm:text-base sm:leading-5 w-auto sm:min-w-36"
                   data-testid="DetailTitle"
                 >
                   Total
@@ -886,19 +901,19 @@ exports[`TransferLedgerReview > should render with memo 1`] = `
             </div>
           </div>
           <div
-            class="bg-theme-secondary-300 dark:bg-theme-secondary-800 flex w-full flex-col px-6 py-3"
+            class="flex w-full flex-col bg-theme-secondary-300 px-6 py-3 dark:bg-theme-secondary-800"
           >
             <div
               class="flex items-center justify-between space-x-2 sm:justify-start sm:space-x-0"
             >
               <div
-                class="no-ligatures text-theme-secondary-700 dark:text-theme-secondary-500 dim:text-theme-dim-200 shrink-0 text-sm leading-[17px] font-semibold w-auto leading-4! sm:min-w-36 sm:text-sm"
+                class="no-ligatures shrink-0 text-sm font-semibold leading-[17px] text-theme-secondary-700 dim:text-theme-dim-200 dark:text-theme-secondary-500 leading-4! w-auto sm:min-w-36 sm:text-sm"
                 data-testid="DetailTitle"
               >
                 Confirmation Time
               </div>
               <div
-                class="flex flex-row items-center gap-2 leading-4! lowercase sm:text-sm"
+                class="leading-4! flex flex-row items-center gap-2 lowercase sm:text-sm"
               >
                 ~10s
               </div>

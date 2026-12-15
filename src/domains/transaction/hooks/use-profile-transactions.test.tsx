@@ -100,7 +100,7 @@ describe("useProfileTransactions", () => {
 	let profile: IProfile;
 
 	beforeAll(async () => {
-		profile = env.profiles().findById(getDefaultProfileId());
+		profile = await env.profiles().findById(getDefaultProfileId());
 	});
 
 	afterEach(() => {
@@ -133,45 +133,98 @@ describe("useProfileTransactions", () => {
 		await waitFor(() => expect(result.current.transactions).toHaveLength(10));
 	});
 
-	it("should fetch transactions when wallet are not synced", async () => {
-		const wallets = profile.wallets().values();
-		const hasSyncedWithNetworkSpy = vi.spyOn(wallets[0], "hasSyncedWithNetwork").mockReturnValue(false);
-		const identifySpy = vi.spyOn(wallets[0].synchroniser(), "identity").mockImplementation(vi.fn());
+	it("should fetch more transactions", async () => {
+		const aggregate = profile.transactionAggregate();
+		const source = await aggregate.all({ cursor: 1, limit: 30 });
+		const pageOne = source.items().slice(0, 5);
+		const pageTwo = source.items().slice(5, 10);
 
-		const { result } = renderHook(() => useProfileTransactions({ profile, wallets }), {
-			wrapper,
+		const collection = (items: typeof pageOne, hasMorePages: boolean) => ({
+			hasMorePages: () => hasMorePages,
+			items: () => items,
 		});
 
-		act(() => {
-			result.current.updateFilters({ activeMode: "all" });
-		});
+		const allSpy = vi
+			.spyOn(aggregate, "all")
+			.mockImplementation((async (query: any) =>
+				query?.cursor === 2 ? collection(pageTwo, false) : collection(pageOne, true)) as any);
 
-		await waitFor(() => expect(result.current.isLoadingTransactions).toBe(false));
-		await waitFor(() => expect(result.current.transactions).toHaveLength(10));
+		const { result } = renderHook(
+			() => useProfileTransactions({ limit: 5, profile, wallets: profile.wallets().values() }),
+			{ wrapper },
+		);
 
-		await waitFor(() => expect(identifySpy).toHaveBeenCalled());
+		try {
+			act(() => {
+				result.current.updateFilters({ activeMode: "all" });
+			});
 
-		identifySpy.mockRestore();
-		hasSyncedWithNetworkSpy.mockRestore();
+			await waitFor(() => expect(result.current.isLoadingTransactions).toBe(false));
+			await waitFor(() => expect(result.current.transactions).toHaveLength(5));
+			expect(result.current.hasMore).toBe(true);
+
+			await act(async () => {
+				await result.current.fetchMore();
+			});
+
+			await waitFor(() => expect(result.current.transactions).toHaveLength(10));
+
+			const hashes = result.current.transactions.map((transaction) => transaction.hash());
+			expect(new Set(hashes).size).toBe(10);
+			expect(result.current.hasMore).toBe(false);
+		} finally {
+			allSpy.mockRestore();
+		}
 	});
 
-	it("should fetch more transactions", async () => {
-		const { result } = renderHook(() => useProfileTransactions({ profile, wallets: profile.wallets().values() }), {
-			wrapper,
+	it("should never append transactions that are already displayed", async () => {
+		const aggregate = profile.transactionAggregate();
+		const source = await aggregate.all({ cursor: 1, limit: 30 });
+		const pageOne = source.items().slice(0, 5);
+		const pageTwo = source.items().slice(5, 10);
+
+		const collection = (items: typeof pageOne, hasMorePages: boolean) => ({
+			hasMorePages: () => hasMorePages,
+			items: () => items,
 		});
 
-		act(() => {
-			result.current.updateFilters({ activeMode: "all" });
-		});
+		// Page 2 comes back as a stale copy of page 1; the real next batch is on page 3.
+		const allSpy = vi
+			.spyOn(aggregate, "all")
+			.mockImplementation((async (query: any) =>
+				query?.cursor === 3 ? collection(pageTwo, true) : collection(pageOne, true)) as any);
 
-		await waitFor(() => expect(result.current.isLoadingTransactions).toBe(false));
-		await waitFor(() => expect(result.current.transactions).toHaveLength(10));
+		const { result } = renderHook(
+			() => useProfileTransactions({ limit: 5, profile, wallets: profile.wallets().values() }),
+			{ wrapper },
+		);
 
-		await act(async () => {
-			await result.current.fetchMore();
-		});
+		try {
+			act(() => {
+				result.current.updateFilters({ activeMode: "all" });
+			});
 
-		await waitFor(() => expect(result.current.transactions).toHaveLength(20));
+			await waitFor(() => expect(result.current.isLoadingTransactions).toBe(false));
+			await waitFor(() => expect(result.current.transactions).toHaveLength(5));
+
+			await act(async () => {
+				await result.current.fetchMore();
+			});
+
+			// The duplicated page renders nothing extra...
+			await waitFor(() => expect(result.current.transactions).toHaveLength(5));
+			expect(new Set(result.current.transactions.map((t) => t.hash())).size).toBe(5);
+
+			// ...and the next click picks up the real next page.
+			await act(async () => {
+				await result.current.fetchMore();
+			});
+
+			await waitFor(() => expect(result.current.transactions).toHaveLength(10));
+			expect(new Set(result.current.transactions.map((t) => t.hash())).size).toBe(10);
+		} finally {
+			allSpy.mockRestore();
+		}
 	});
 
 	it("should update filters and fetch new data", async () => {
@@ -337,11 +390,11 @@ describe("useProfileTransactions", () => {
 		);
 
 		act(() => {
-			result.current.setSortBy({ column: "Fiat Value", desc: false });
+			result.current.setSortBy({ column: "date", desc: false });
 		});
 
 		await waitFor(() =>
-			expect(transactionAggregateSpy).toHaveBeenCalledWith(expect.objectContaining({ orderBy: "amount:asc" })),
+			expect(transactionAggregateSpy).toHaveBeenCalledWith(expect.objectContaining({ orderBy: "timestamp:asc" })),
 		);
 
 		transactionAggregateSpy.mockRestore();
@@ -876,18 +929,16 @@ describe("useProfileTransactions", () => {
 		unconfirmedSpy.mockRestore();
 	});
 
-	it("should handle service initialization failure", async () => {
+	it("should handle error when fetching transactions", async () => {
 		const consoleErrorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+
+		const transactionIndexMock = vi.spyOn(profile.transactionAggregate(), "all").mockImplementation(() => {
+			throw new Error("error");
+		});
 
 		const mockWallet = {
 			address: () => "0xTestAddress",
-			network: () => ({
-				config: () => ({
-					host: () => {
-						throw new Error("Host configuration error");
-					},
-				}),
-			}),
+			network: profile.wallets().first().network(),
 			networkId: () => "test-network",
 			profile: () => profile,
 			transactionTypes: () => ["transfer", "vote"],
@@ -905,6 +956,37 @@ describe("useProfileTransactions", () => {
 
 		consoleErrorSpy.mockRestore();
 		unconfirmedSpy.mockRestore();
+		transactionIndexMock.mockRestore();
+	});
+
+	it("should handle error when fetching unconfirmed transactions", async () => {
+		const consoleErrorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+
+		const transactionIndexMock = vi.spyOn(profile.transactionAggregate(), "unconfirmed").mockImplementation(() => {
+			throw new Error("error");
+		});
+
+		const mockWallet = {
+			address: () => "0xTestAddress",
+			network: profile.wallets().first().network(),
+			networkId: () => "test-network",
+			profile: () => profile,
+			transactionTypes: () => ["transfer", "vote"],
+		};
+
+		const { unconfirmedSpy } = await mockUnconfirmedTransactionsHook([]);
+
+		const { result } = renderHook(() => useProfileTransactions({ profile, wallets: [mockWallet as any] }), {
+			wrapper,
+		});
+
+		await waitFor(() => expect(result.current.isLoadingTransactions).toBe(true));
+
+		expect(consoleErrorSpy).toHaveBeenCalled();
+
+		consoleErrorSpy.mockRestore();
+		unconfirmedSpy.mockRestore();
+		transactionIndexMock.mockRestore();
 	});
 
 	it("should check for unconfirmed transactions after initial render", async () => {

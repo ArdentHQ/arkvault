@@ -5,7 +5,7 @@ import { PageHeader } from "@/app/components/Header";
 import React from "react";
 import { SideBar } from "@/app/components/SideBar";
 import { ThemeIcon } from "@/app/components/Icon";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { useSettingsMenu } from "@/domains/setting/hooks/use-settings-menu";
 import { useTranslation } from "react-i18next";
 
@@ -61,7 +61,7 @@ export const SettingsWrapper = ({
 							/>
 						</div>
 
-						<div className="border-theme-secondary-300 dim:border-theme-dim-700 dark:border-theme-dark-700 flex-1 sm:overflow-hidden sm:rounded-xl sm:border">
+						<div className="flex-1 border-theme-secondary-300 dim:border-theme-dim-700 dark:border-theme-dark-700 sm:overflow-hidden sm:rounded-xl sm:border">
 							{children}
 						</div>
 					</div>

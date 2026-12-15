@@ -6,9 +6,9 @@ import { Amount } from "@/app/components/Amount";
 import { Checkbox } from "@/app/components/Checkbox";
 import { FormField } from "@/app/components/Form";
 import { Link } from "@/app/components/Link";
-import { TruncateMiddleDynamic } from "@/app/components/TruncateMiddleDynamic";
 import { useExchangeContext } from "@/domains/exchange/contexts/Exchange";
 import { FormItem, FormItemRow, FormItemFooter, FormDivider } from "./ExchangeForm.blocks";
+import { MiddleTruncation } from "@/app/components/MiddleTruncation";
 
 export const ReviewStep = ({
 	withSignStep,
@@ -44,16 +44,15 @@ export const ReviewStep = ({
 
 				<FormItem>
 					<FormItemRow label={t("EXCHANGE.EXCHANGE_FORM.YOU_GET")}>
-						<span className="text-theme-secondary-900 dark:text-theme-dark-50 dim:text-theme-dim-50 font-semibold">
+						<span className="font-semibold text-theme-secondary-900 dim:text-theme-dim-50 dark:text-theme-dark-50">
 							≈ <Amount value={payoutAmount} ticker={toCurrency?.coin} className="font-semibold" />
 						</span>
 					</FormItemRow>
 
 					<FormItemRow label={t("COMMON.ADDRESS")}>
-						<TruncateMiddleDynamic
-							value={recipientWallet}
-							className="no-ligatures text-theme-secondary-900 dark:text-theme-dark-50 dim:text-theme-dim-50 font-semibold"
-						/>
+						<MiddleTruncation className="font-semibold text-theme-secondary-900 dim:text-theme-dim-50 dark:text-theme-dark-50">
+							{recipientWallet}
+						</MiddleTruncation>
 					</FormItemRow>
 
 					{estimatedTime && (
@@ -70,7 +69,7 @@ export const ReviewStep = ({
 			<div>
 				<FormField name="hasAgreedToTerms" className="sm:pt-2">
 					<label className="flex cursor-pointer items-center space-x-3">
-						<Checkbox name="hasAgreedToTerms" ref={register({ required: true })} />
+						<Checkbox {...register("hasAgreedToTerms", { required: true })} />
 						<span className="text-sm leading-5">
 							<Trans
 								i18nKey="EXCHANGE.EXCHANGE_FORM.TERMS"
@@ -99,7 +98,7 @@ export const ReviewStep = ({
 						<button
 							data-testid="ExchangeForm__manual_transfer"
 							type="button"
-							className="link text-theme-navy-600! dim:text-theme-dim-navy-600 dim-hover:text-theme-dim-navy-500 text-sm font-semibold"
+							className="link text-theme-navy-600! text-sm font-semibold dim:text-theme-dim-navy-600 dim-hover:text-theme-dim-navy-500"
 							onClick={onManualTransfer}
 							disabled={isSubmitting || !isValid}
 						>

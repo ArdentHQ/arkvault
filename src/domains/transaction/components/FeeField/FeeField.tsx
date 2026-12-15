@@ -14,10 +14,13 @@ interface Properties {
 	data: Record<string, any> | undefined;
 	network: Networks.Network;
 	profile: Contracts.IProfile;
+	isDisabled?: boolean;
 }
 
 const gasLimit21k = BigNumber.make(21_000);
 export const GasLimit: Record<Properties["type"], BigNumber> = {
+	approve: BigNumber.make(200_000),
+	batchTransfer: BigNumber.make(200_000),
 	contractDeployment: BigNumber.make(2_000_000),
 	multiPayment: gasLimit21k,
 	transfer: gasLimit21k,
@@ -30,14 +33,14 @@ export const GasLimit: Record<Properties["type"], BigNumber> = {
 	vote: BigNumber.make(200_000),
 };
 
-export const FeeField: React.FC<Properties> = ({ type, network, profile, data }: Properties) => {
+export const FeeField: React.FC<Properties> = ({ type, network, profile, data, isDisabled }: Properties) => {
 	const { calculate, estimateGas } = useFees(profile);
 
 	const [isLoadingFee, setIsLoadingFee] = useState(false);
 	const [estimatedGasLimit, setEstimatedGasLimit] = useState(BigNumber.make(0));
 
 	const { watch, setValue, getValues } = useFormContext();
-	const { fees, inputFeeSettings = {} } = watch(["fees", "inputFeeSettings"]);
+	const [fees, inputFeeSettings = {}] = watch(["fees", "inputFeeSettings"]);
 
 	const gasPrice = BigNumber.make(getValues("gasPrice") ?? 0);
 	const gasLimit = BigNumber.make(getValues("gasLimit") ?? 0);
@@ -106,6 +109,7 @@ export const FeeField: React.FC<Properties> = ({ type, network, profile, data }:
 			estimatedGasLimit={estimatedGasLimit}
 			network={network}
 			profile={profile}
+			isDisabled={isDisabled}
 			onChangeGasPrice={(value) => {
 				setValue("gasPrice", value, { shouldDirty: true, shouldValidate: true });
 			}}

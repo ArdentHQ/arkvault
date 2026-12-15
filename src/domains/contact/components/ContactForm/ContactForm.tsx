@@ -62,8 +62,10 @@ export const ContactForm = ({
 				<FormLabel>{t("CONTACTS.CONTACT_FORM.NAME")}</FormLabel>
 				<InputDefault
 					data-testid="contact-form__name-input"
-					ref={register(contactFormValidation.name(contact?.id()))}
-					onChange={() => onChange("name")}
+					{...register("name", {
+						...contactFormValidation.name(contact?.id()),
+						onChange: () => onChange("name"),
+					})}
 					defaultValue={contact?.name()}
 				/>
 			</FormField>
@@ -117,7 +119,7 @@ export const ContactForm = ({
 			</FormField>
 
 			<div
-				className={`border-theme-secondary-300 dark:border-theme-dark-700 dim:border-theme-dim-700 -mx-6 flex px-6 sm:border-t ${
+				className={`-mx-6 flex border-theme-secondary-300 px-6 dim:border-theme-dim-700 dark:border-theme-dark-700 sm:border-t ${
 					contact ? "justify-between" : "justify-end"
 				}`}
 			>

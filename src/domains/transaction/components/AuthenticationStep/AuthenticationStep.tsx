@@ -2,17 +2,13 @@ import { Contracts } from "@/app/lib/profiles";
 import React, { useMemo, useState } from "react";
 import { useFormContext } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { ListenLedger } from "./Ledger/ListenLedger";
 import { FormField, FormLabel } from "@/app/components/Form";
 import { InputPassword } from "@/app/components/Input";
-import { LedgerModel, useLedgerModelStatus, useValidation } from "@/app/hooks";
+import { useValidation } from "@/app/hooks";
 import { LedgerConfirmation } from "@/domains/transaction/components/LedgerConfirmation";
-import {
-	LedgerDeviceErrorContent,
-	LedgerWaitingAppContent,
-	LedgerWaitingDeviceContent,
-} from "@/domains/wallet/components/Ledger";
+import { LedgerWaitingAppContent, LedgerWaitingDeviceContent } from "@/domains/wallet/components/Ledger";
 import { StepHeader } from "@/app/components/StepHeader";
 import { Spinner } from "@/app/components/Spinner";
 import { Image } from "@/app/components/Image";
@@ -22,8 +18,7 @@ import { MnemonicRules } from "@/domains/transaction/components/MnemonicRules/Mn
 export interface LedgerStates {
 	ledgerIsAwaitingDevice?: boolean;
 	ledgerIsAwaitingApp?: boolean;
-	ledgerSupportedModels?: LedgerModel[];
-	ledgerConnectedModel?: LedgerModel;
+	ledgerIsConnected?: boolean;
 	onDeviceNotAvailable?: () => void;
 }
 
@@ -32,49 +27,28 @@ type AuthenticationStepProperties = {
 	ledgerDetails?: React.ReactNode;
 	subject?: "transaction" | "message";
 	noHeading?: boolean;
+	noDescription?: boolean;
 	requireLedgerConfirmation?: boolean;
 } & LedgerStates;
 
 const LedgerStateWrapper = ({
-	ledgerConnectedModel,
 	ledgerIsAwaitingApp,
 	ledgerIsAwaitingDevice,
+	ledgerIsConnected,
 	wallet,
 	children,
-	ledgerSupportedModels = [Contracts.WalletLedgerModel.NanoS, Contracts.WalletLedgerModel.NanoX],
 	noHeading,
 	subject,
 }: AuthenticationStepProperties & { children: React.ReactNode }) => {
 	const { t } = useTranslation();
 
-	const { isLedgerModelSupported } = useLedgerModelStatus({
-		connectedModel: ledgerConnectedModel,
-		supportedModels: ledgerSupportedModels,
-	});
-
 	const subtitle = useMemo(() => {
-		if (ledgerSupportedModels.length > 1 || !ledgerConnectedModel) {
+		if (!ledgerIsConnected) {
 			return t("WALLETS.MODAL_LEDGER_WALLET.CONNECT_DEVICE");
 		}
 
-		const modelNames = {
-			[Contracts.WalletLedgerModel.NanoS]: t("WALLETS.MODAL_LEDGER_WALLET.LEDGER_NANO_S"),
-			[Contracts.WalletLedgerModel.NanoX]: t("WALLETS.MODAL_LEDGER_WALLET.LEDGER_NANO_X"),
-		};
-
-		return t("WALLETS.MODAL_LEDGER_WALLET.CONNECT_DEVICE_MODEL", { model: modelNames[ledgerSupportedModels[0]] });
-	}, [ledgerConnectedModel, ledgerSupportedModels, t]);
-
-	if (ledgerConnectedModel && !isLedgerModelSupported) {
-		return (
-			<LedgerDeviceErrorContent
-				connectedModel={ledgerConnectedModel}
-				supportedModel={ledgerSupportedModels[0]}
-				noHeading={noHeading}
-				subject={subject}
-			/>
-		);
-	}
+		return t("WALLETS.MODAL_LEDGER_WALLET.CONNECT_DEVICE");
+	}, [ledgerIsConnected, t]);
 
 	if (ledgerIsAwaitingDevice) {
 		return <LedgerWaitingDeviceContent subtitle={subtitle} noHeading={noHeading} subject={subject} />;
@@ -100,10 +74,10 @@ export const LedgerAuthentication = ({
 	ledgerDetails,
 	ledgerIsAwaitingDevice,
 	ledgerIsAwaitingApp,
-	ledgerConnectedModel,
-	ledgerSupportedModels,
+	ledgerIsConnected,
 	onDeviceNotAvailable,
 	noHeading,
+	noDescription,
 	requireLedgerConfirmation = true,
 }: AuthenticationStepProperties) => {
 	const { t } = useTranslation();
@@ -127,8 +101,7 @@ export const LedgerAuthentication = ({
 			<LedgerStateWrapper
 				ledgerIsAwaitingApp={ledgerIsAwaitingApp}
 				ledgerIsAwaitingDevice={ledgerIsAwaitingDevice}
-				ledgerSupportedModels={ledgerSupportedModels}
-				ledgerConnectedModel={ledgerConnectedModel}
+				ledgerIsConnected={ledgerIsConnected}
 				wallet={wallet}
 				noHeading={noHeading}
 				subject={subject}
@@ -152,7 +125,11 @@ export const LedgerAuthentication = ({
 						/>
 					)}
 
-					{requireLedgerConfirmation && <LedgerConfirmation noHeading>{ledgerDetails}</LedgerConfirmation>}
+					{requireLedgerConfirmation && (
+						<LedgerConfirmation noHeading noDescription={noDescription}>
+							{ledgerDetails}
+						</LedgerConfirmation>
+					)}
 
 					{!requireLedgerConfirmation && subject === "message" && (
 						<Loader
@@ -168,7 +145,7 @@ export const LedgerAuthentication = ({
 							<div className="inline-flex w-full items-center justify-center space-x-3">
 								<Spinner />
 								<span
-									className="text-theme-secondary-text animate-pulse font-semibold"
+									className="animate-pulse font-semibold text-theme-secondary-text"
 									data-testid="LedgerWaitingDevice-loading_message"
 								>
 									{t("WALLETS.MODAL_LEDGER_WALLET.WAITING_DEVICE")}
@@ -187,16 +164,20 @@ export const AuthenticationStep = ({
 	ledgerDetails,
 	ledgerIsAwaitingDevice,
 	ledgerIsAwaitingApp,
-	ledgerConnectedModel,
-	ledgerSupportedModels,
+	ledgerIsConnected,
 	onDeviceNotAvailable,
 	subject = "transaction",
 	noHeading,
+	noDescription,
 	requireLedgerConfirmation,
 }: AuthenticationStepProperties) => {
 	const { t } = useTranslation();
 
-	const { register, errors, getValues } = useFormContext();
+	const {
+		register,
+		getValues,
+		formState: { errors },
+	} = useFormContext();
 	const { authentication } = useValidation();
 
 	if (wallet.isLedger()) {
@@ -205,12 +186,12 @@ export const AuthenticationStep = ({
 				ledgerDetails={ledgerDetails}
 				ledgerIsAwaitingApp={ledgerIsAwaitingApp}
 				ledgerIsAwaitingDevice={ledgerIsAwaitingDevice}
-				ledgerSupportedModels={ledgerSupportedModels}
-				ledgerConnectedModel={ledgerConnectedModel}
+				ledgerIsConnected={ledgerIsConnected}
 				onDeviceNotAvailable={onDeviceNotAvailable}
 				wallet={wallet}
 				subject={subject}
 				noHeading={noHeading}
+				noDescription={noDescription}
 				requireLedgerConfirmation={requireLedgerConfirmation}
 			/>
 		);
@@ -263,7 +244,7 @@ export const AuthenticationStep = ({
 						</FormLabel>
 						<InputPassword
 							data-testid="AuthenticationStep__secret"
-							ref={register(authentication.secret(wallet))}
+							{...register("secret", { ...authentication.secret(wallet), shouldUnregister: true })}
 						/>
 					</FormField>
 				</>
@@ -294,7 +275,10 @@ export const AuthenticationStep = ({
 						<FormLabel>{t("TRANSACTION.ENCRYPTION_PASSWORD")}</FormLabel>
 						<InputPassword
 							data-testid="AuthenticationStep__encryption-password"
-							ref={register(authentication.encryptionPassword(wallet))}
+							{...register("encryptionPassword", {
+								...authentication.encryptionPassword(wallet),
+								shouldUnregister: true,
+							})}
 						/>
 					</FormField>
 				</>
@@ -325,7 +309,7 @@ export const AuthenticationStep = ({
 						<FormLabel>{t("TRANSACTION.MNEMONIC")}</FormLabel>
 						<InputPassword
 							data-testid="AuthenticationStep__mnemonic"
-							ref={register(authentication.mnemonic(wallet))}
+							{...register("mnemonic", { ...authentication.mnemonic(wallet), shouldUnregister: true })}
 						/>
 						<MnemonicRules mnemonic={getValues("mnemonic")} wrapperClass="mt-0" />
 					</FormField>
@@ -337,8 +321,11 @@ export const AuthenticationStep = ({
 					<FormLabel>{t("TRANSACTION.SECOND_MNEMONIC")}</FormLabel>
 					<InputPassword
 						data-testid="AuthenticationStep__second-mnemonic"
-						disabled={!getValues("mnemonic") || errors.mnemonic}
-						ref={register(authentication.secondMnemonic(wallet))}
+						disabled={!getValues("mnemonic") || !!errors.mnemonic}
+						{...register("secondMnemonic", {
+							...authentication.secondMnemonic(wallet),
+							shouldUnregister: true,
+						})}
 					/>
 				</FormField>
 			)}
@@ -348,8 +335,11 @@ export const AuthenticationStep = ({
 					<FormLabel>{t("TRANSACTION.SECOND_SECRET")}</FormLabel>
 					<InputPassword
 						data-testid="AuthenticationStep__second-secret"
-						disabled={!getValues("secret") || errors.secret}
-						ref={register(authentication.secondSecret(wallet))}
+						disabled={!getValues("secret") || !!errors.secret}
+						{...register("secondSecret", {
+							...authentication.secondSecret(wallet),
+							shouldUnregister: true,
+						})}
 					/>
 				</FormField>
 			)}

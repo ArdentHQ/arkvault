@@ -2,7 +2,7 @@ import { Contracts, Helpers } from "@/app/lib/profiles";
 import React, { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-//import { Prompt } from "react-router-dom";
+//import { Prompt } from "react-router";
 
 import { GeneralSettingsState, SettingsOption } from "./General.contracts";
 import { Button } from "@/app/components/Button";
@@ -146,7 +146,7 @@ export const GeneralSettings: React.FC = () => {
 						placeholder={t(selectOption, {
 							option: t("SETTINGS.GENERAL.SECURITY.AUTOMATIC_SIGN_OUT_PERIOD.TITLE"),
 						})}
-						ref={register({
+						{...register("automaticSignOutPeriod", {
 							required: t(requiredFieldMessage, {
 								field: t("SETTINGS.GENERAL.SECURITY.AUTOMATIC_SIGN_OUT_PERIOD.TITLE"),
 							}).toString(),
@@ -156,7 +156,7 @@ export const GeneralSettings: React.FC = () => {
 							value: `${count}`,
 						}))}
 						onChange={(signOutPeriod: SettingsOption | null) => {
-							setValue("automaticSignOutPeriod", signOutPeriod?.value, {
+							setValue("automaticSignOutPeriod", signOutPeriod?.value as string, {
 								shouldDirty: true,
 								shouldValidate: true,
 							});
@@ -230,7 +230,7 @@ export const GeneralSettings: React.FC = () => {
 				<span>
 					<Divider
 						type="vertical"
-						className="text-theme-secondary-300 dark:text-theme-dark-700 dim:text-theme-dim-700"
+						className="text-theme-secondary-300 dim:text-theme-dim-700 dark:text-theme-dark-700"
 					/>
 					<Link isExternal to="https://docs.mainsailhq.com/" showExternalIcon={false} className="text-base">
 						<span className="flex flex-row items-center gap-2">
@@ -240,7 +240,7 @@ export const GeneralSettings: React.FC = () => {
 								data-testid="Link__external"
 								name="ArrowExternal"
 								dimensions={[12, 12]}
-								className="text-theme-secondary-500 dark:text-theme-dark-500 shrink-0 align-middle duration-200"
+								className="shrink-0 align-middle text-theme-secondary-500 duration-200 dark:text-theme-dark-500"
 							/>
 						</span>
 					</Link>
@@ -275,7 +275,7 @@ export const GeneralSettings: React.FC = () => {
 				<Button
 					onClick={() => setIsResetProfileOpen(true)}
 					variant="danger"
-					className="bg-theme-danger-50 w-full sm:w-auto"
+					className="w-full bg-theme-danger-50 sm:w-auto"
 				>
 					<Icon name="ArrowRotateLeft" />
 					<span className="whitespace-nowrap">{t("COMMON.RESET")}</span>
@@ -346,12 +346,12 @@ export const GeneralSettings: React.FC = () => {
 			>
 				<SettingsGroup title={t("SETTINGS.GENERAL.PERSONAL.TITLE")}>
 					<div className="group space-y-2">
-						<span className="text-theme-secondary-text group-hover:text-theme-primary-600 cursor-default text-sm font-semibold transition-colors duration-100">
+						<span className="cursor-default text-sm font-semibold text-theme-secondary-text transition-colors duration-100 group-hover:text-theme-primary-600">
 							{t("SETTINGS.GENERAL.PERSONAL.PROFILE_IMAGE")}
 						</span>
 
 						<div className="relative flex flex-row sm:space-x-3">
-							<div className="bg-theme-primary-50 dark:bg-theme-dark-950 dim:bg-theme-dim-950 hidden h-[92px] min-w-[226px] items-center justify-center rounded-lg px-4 sm:flex">
+							<div className="hidden h-[92px] min-w-[226px] items-center justify-center rounded-lg bg-theme-primary-50 px-4 dim:bg-theme-dim-950 dark:bg-theme-dark-950 sm:flex">
 								<Image className="hidden lg:block" name="ProfileImageExample" />
 								<Image className="lg:hidden" name="ProfileImageExampleResponsive" />
 							</div>
@@ -381,14 +381,16 @@ export const GeneralSettings: React.FC = () => {
 							<FormField name="name">
 								<FormLabel label={t("SETTINGS.GENERAL.PERSONAL.NAME")} />
 								<InputDefault
-									ref={register(settingsValidation.name(profile.id()))}
+									{...register("name", {
+										...settingsValidation.name(profile.id()),
+										onBlur: (event: React.FocusEvent<HTMLInputElement>) => {
+											if (!avatar || hasDefaultAvatar) {
+												const nameValue = event.target.value.trim();
+												setValue("avatar", nameValue ? Helpers.Avatar.make(nameValue) : "");
+											}
+										},
+									})}
 									defaultValue={getDefaultValues().name}
-									onBlur={(event: React.FocusEvent<HTMLInputElement>) => {
-										if (!avatar || hasDefaultAvatar) {
-											const nameValue = event.target.value.trim();
-											setValue("avatar", nameValue ? Helpers.Avatar.make(nameValue) : "");
-										}
-									}}
 									data-testid="General-settings__input--name"
 								/>
 							</FormField>
@@ -400,13 +402,13 @@ export const GeneralSettings: React.FC = () => {
 									placeholder={t(selectOption, {
 										option: t("SETTINGS.GENERAL.PERSONAL.PASSPHRASE_LANGUAGE"),
 									})}
-									ref={register({
+									{...register("bip39Locale", {
 										required: t(requiredFieldMessage, {
 											field: t("SETTINGS.GENERAL.PERSONAL.PASSPHRASE_LANGUAGE"),
 										}).toString(),
 									})}
 									onChange={(bip39Locale: SettingsOption | null) => {
-										setValue("bip39Locale", bip39Locale?.value, {
+										setValue("bip39Locale", bip39Locale?.value as string, {
 											shouldDirty: true,
 											shouldValidate: true,
 										});
@@ -423,7 +425,7 @@ export const GeneralSettings: React.FC = () => {
 									placeholder={t(selectOption, {
 										option: t("SETTINGS.GENERAL.PERSONAL.CURRENCY"),
 									})}
-									ref={register({
+									{...register("exchangeCurrency", {
 										required: t(requiredFieldMessage, {
 											field: t("SETTINGS.GENERAL.PERSONAL.CURRENCY"),
 										}).toString(),
@@ -431,7 +433,7 @@ export const GeneralSettings: React.FC = () => {
 									options={currencyOptions}
 									defaultValue={exchangeCurrency}
 									onChange={(exchangeCurrency: SettingsOption) => {
-										setValue("exchangeCurrency", exchangeCurrency?.value, {
+										setValue("exchangeCurrency", exchangeCurrency?.value as string, {
 											shouldDirty: true,
 											shouldValidate: true,
 										});
@@ -440,7 +442,7 @@ export const GeneralSettings: React.FC = () => {
 							</FormField>
 						</div>
 
-						<div className="mt-5 flex flex-col sm:mt-0 sm:ml-5 sm:w-2/4">
+						<div className="mt-5 flex flex-col sm:ml-5 sm:mt-0 sm:w-2/4">
 							<FormField name="locale">
 								<FormLabel label={t("SETTINGS.GENERAL.PERSONAL.LANGUAGE")} />
 								<Select
@@ -448,7 +450,7 @@ export const GeneralSettings: React.FC = () => {
 									placeholder={t(selectOption, {
 										option: t("SETTINGS.GENERAL.PERSONAL.LANGUAGE"),
 									})}
-									ref={register({
+									{...register("locale", {
 										required: t(requiredFieldMessage, {
 											field: t("SETTINGS.GENERAL.PERSONAL.LANGUAGE"),
 										}).toString(),
@@ -456,7 +458,7 @@ export const GeneralSettings: React.FC = () => {
 									options={PlatformSdkChoices.languages}
 									defaultValue={getDefaultValues().locale}
 									onChange={(locale: SettingsOption) => {
-										setValue("locale", locale?.value, {
+										setValue("locale", locale?.value as string, {
 											shouldDirty: true,
 											shouldValidate: true,
 										});
@@ -471,7 +473,7 @@ export const GeneralSettings: React.FC = () => {
 									placeholder={t(selectOption, {
 										option: t("SETTINGS.GENERAL.PERSONAL.PRICE_SOURCE"),
 									})}
-									ref={register({
+									{...register("marketProvider", {
 										required: t(requiredFieldMessage, {
 											field: t("SETTINGS.GENERAL.PERSONAL.PRICE_SOURCE"),
 										}).toString(),
@@ -493,7 +495,7 @@ export const GeneralSettings: React.FC = () => {
 											});
 										}
 
-										setValue("marketProvider", selectedMarketProvider?.value, {
+										setValue("marketProvider", selectedMarketProvider?.value as string, {
 											shouldDirty: true,
 											shouldValidate: true,
 										});
@@ -508,7 +510,7 @@ export const GeneralSettings: React.FC = () => {
 									placeholder={t(selectOption, {
 										option: t("SETTINGS.GENERAL.PERSONAL.TIME_FORMAT"),
 									})}
-									ref={register({
+									{...register("timeFormat", {
 										required: t(requiredFieldMessage, {
 											field: t("SETTINGS.GENERAL.PERSONAL.TIME_FORMAT"),
 										}).toString(),
@@ -516,7 +518,7 @@ export const GeneralSettings: React.FC = () => {
 									options={PlatformSdkChoices.timeFormats}
 									defaultValue={getDefaultValues().timeFormat}
 									onChange={(timeFormat: SettingsOption) => {
-										setValue("timeFormat", timeFormat?.value, {
+										setValue("timeFormat", timeFormat?.value as string, {
 											shouldDirty: true,
 											shouldValidate: true,
 										});

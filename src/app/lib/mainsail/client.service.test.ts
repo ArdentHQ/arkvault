@@ -163,6 +163,26 @@ describe("ClientService", () => {
 		expect(wallet.primaryKey()).toBe("walletid");
 	});
 
+	it("should fetch and cache a legacy cold wallet", async () => {
+		let count = 0;
+		server.use(
+			http.get("http://localhost/legacy/cold-wallets/walletid", () => {
+				count++;
+				return HttpResponse.json({ data: walletMockData });
+			}),
+		);
+
+		// warm cache
+		const data = await clientService.legacyColdWallet("walletid");
+		expect(data).toBeDefined();
+		expect(data.address).toBe("walletid");
+
+		// should hit cache
+		await clientService.legacyColdWallet("walletid");
+
+		expect(count).toBe(1);
+	});
+
 	it("should fetch wallets", async () => {
 		server.use(
 			http.get(/http:\/\/localhost\/wallets.*/, ({ request }) => {
@@ -508,6 +528,46 @@ describe("ClientService", () => {
 		});
 	});
 
+	describe("allowance", () => {
+		let evmCallSpy: any;
+		const tokenAddress = `0x${"b".repeat(40)}`;
+
+		beforeEach(() => {
+			evmCallSpy = vi.spyOn(clientService, "evmCall");
+		});
+
+		it("should return BigNumber allowance decoded from evmCall hex result", async () => {
+			// 0xa = 10
+			evmCallSpy.mockResolvedValue({
+				id: 1,
+				jsonrpc: "2.0",
+				result: "0x000000000000000000000000000000000000000000000000000000000000000a",
+			});
+
+			const result = await clientService.allowance(validAddress, tokenAddress);
+
+			expect(evmCallSpy).toHaveBeenCalledWith({
+				data: expect.any(String),
+				to: tokenAddress,
+			});
+			expect(result.toNumber()).toBe(10);
+		});
+
+		it("should rethrow Error from evmCall", async () => {
+			evmCallSpy.mockRejectedValue(new Error("evm call failed"));
+
+			await expect(clientService.allowance(validAddress, tokenAddress)).rejects.toThrow("evm call failed");
+		});
+
+		it("should throw TypeError for non-Error thrown from evmCall", async () => {
+			evmCallSpy.mockRejectedValue({});
+
+			await expect(clientService.allowance(validAddress, tokenAddress)).rejects.toThrow(
+				"Failed to fetch allowance: Unknown error occurred",
+			);
+		});
+	});
+
 	describe("#createSearchParams", () => {
 		let spy: vi.SpyInstance;
 
@@ -636,7 +696,7 @@ describe("ClientService", () => {
 			spy.mockRestore();
 		});
 
-		it("should normalize timestamps with epoch calculation", async () => {
+		it("should pass timestamps through unchanged (unix ms, no epoch offset)", async () => {
 			const epoch = "2017-03-21T13:00:00.000Z";
 			const configWithEpoch = {
 				get: (key?: string) => {
@@ -649,13 +709,13 @@ describe("ClientService", () => {
 			};
 			const serviceWithEpoch = new ClientService({ config: configWithEpoch as any, profile: mockProfile });
 
-			const epochUnix = 1490101200;
-			const futureTimestamp = epochUnix + 1000;
+			const from = Date.UTC(2026, 8, 24);
+			const to = Date.UTC(2026, 9, 1, 23, 59, 59);
 
-			await serviceWithEpoch.transactions({ timestamp: { from: futureTimestamp, to: futureTimestamp + 100 } });
+			await serviceWithEpoch.transactions({ timestamp: { from, to } });
 
 			expect(spy).toHaveBeenCalledWith(
-				expect.objectContaining({ limit: 10, page: 1, "timestamp.from": 1000, "timestamp.to": 1100 }),
+				expect.objectContaining({ limit: 10, page: 1, "timestamp.from": from, "timestamp.to": to }),
 			);
 		});
 	});

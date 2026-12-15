@@ -40,7 +40,7 @@ export const InputDate = ({
 			name={fieldContext!.name}
 			control={control}
 			rules={rules}
-			render={(field, { invalid }) => (
+			render={({ field, fieldState: { invalid } }) => (
 				<DatePicker
 					ref={calenderReference}
 					selected={field.value}
@@ -64,7 +64,7 @@ export const InputDate = ({
 											data-testid="InputDate__calendar"
 											type="button"
 											onClick={() => (calenderReference.current as any)?.setOpen(true)}
-											className="ring-focus text-theme-secondary-700 dark:text-theme-secondary-200 relative flex h-full w-full items-center justify-center text-2xl focus:outline-hidden"
+											className="ring-focus focus:outline-hidden relative flex h-full w-full items-center justify-center text-2xl text-theme-secondary-700 dark:text-theme-secondary-200"
 											data-ring-focus-margin="-m-1"
 										>
 											<Icon name="Calendar" size="lg" />

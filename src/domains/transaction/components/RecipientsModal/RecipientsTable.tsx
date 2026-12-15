@@ -38,14 +38,13 @@ export const RecipientsTable: FC<RecipientsProperties> = ({ recipients, ticker }
 		(recipient: RecipientItem, index: number) => (
 			<TableRow key={index} border className="relative">
 				<TableCell variant="start" innerClassName="pl-6">
-					<span className="text-theme-text text-sm leading-[17px] font-semibold">{index + 1}</span>
+					<span className="text-sm font-semibold leading-[17px] text-theme-text">{index + 1}</span>
 				</TableCell>
 
 				<TableCell>
 					<Address
 						walletName={recipient.alias}
 						address={recipient.address}
-						truncateOnTable
 						showCopyButton
 						walletNameClass="text-sm text-theme-secondary-900 dark:text-theme-secondary-200 leading-[17px]"
 						addressClass="text-sm text-theme-secondary-700 dark:text-theme-secondary-500 leading-[17px] flex items-center h-5"
@@ -53,7 +52,7 @@ export const RecipientsTable: FC<RecipientsProperties> = ({ recipients, ticker }
 				</TableCell>
 
 				<TableCell variant="end" innerClassName="justify-end pr-6">
-					<span className="text-sm leading-[17px] font-semibold whitespace-nowrap">
+					<span className="whitespace-nowrap text-sm font-semibold leading-[17px]">
 						<Amount ticker={ticker} value={recipient.amount as string} />
 					</span>
 				</TableCell>

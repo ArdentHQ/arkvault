@@ -2,7 +2,7 @@ import React, { useCallback, useMemo } from "react";
 import { Contracts } from "@/app/lib/profiles";
 import { Icon } from "@/app/components/Icon";
 import { ContactListItemOption } from "@/domains/contact/components/ContactListItem/ContactListItem.contracts";
-import { Dropdown } from "@/app/components/Dropdown";
+import { DropdownRoot, DropdownToggle, DropdownContent, DropdownListItem } from "@/app/components/SimpleDropdown";
 import { useNetworks } from "@/app/hooks";
 import { MobileTableElement, MobileTableElementRow } from "@/app/components/MobileTableElement";
 import { useTranslation } from "react-i18next";
@@ -33,7 +33,7 @@ export const ContactListItemMobile = ({ contact, onSend, options, onAction, hasB
 	}, [hasBalance, profileAvailableNetworks]);
 
 	const renderAddress = useCallback(
-		(address: Contracts.IContactAddress) => <Address address={address.address()} size="sm" showCopyButton />,
+		(address: Contracts.IContactAddress) => <Address address={address.address()} showCopyButton />,
 		[hasBalance, onSend],
 	);
 
@@ -52,27 +52,38 @@ export const ContactListItemMobile = ({ contact, onSend, options, onAction, hasB
 										e.stopPropagation();
 										onSend(contact.addresses().first());
 									}}
-									className="text-theme-primary-600 dark:hover:text-theme-primary-500 hover:text-theme-primary-700 dim:text-theme-dim-navy-600 dim-hover:text-theme-dim-navy-700 p-0 text-sm hover:underline"
+									className="p-0 text-sm text-theme-primary-600 hover:text-theme-primary-700 hover:underline dim:text-theme-dim-navy-600 dim-hover:text-theme-dim-navy-700 dark:hover:text-theme-primary-500"
 									data-testid="ContactListItemMobileAddress__send-button"
 								>
 									{t("COMMON.SEND")}
 								</Button>
 							</Tooltip>
 
-							<span className="bg-theme-secondary-300 dark:bg-theme-secondary-800 dim:bg-theme-dim-700 block h-5 w-px" />
+							<span className="block h-5 w-px bg-theme-secondary-300 dim:bg-theme-dim-700 dark:bg-theme-secondary-800" />
 
-							<Dropdown
-								toggleContent={
+							<DropdownRoot>
+								<DropdownToggle>
 									<button
 										type="button"
-										className="text-theme-secondary-700 dim:text-theme-dim-200 flex"
+										className="flex text-theme-secondary-700 dim:text-theme-dim-200"
 									>
 										<Icon name="EllipsisVerticalFilled" size="md" />
 									</button>
-								}
-								options={options}
-								onSelect={(action: ContactListItemOption) => onAction(action)}
-							/>
+								</DropdownToggle>
+								<DropdownContent>
+									<ul>
+										{options.map((option, index) => (
+											<DropdownListItem
+												key={option.value}
+												data-testid={`dropdown__option--${index}`}
+												onClick={() => onAction(option as ContactListItemOption)}
+											>
+												{option.label}
+											</DropdownListItem>
+										))}
+									</ul>
+								</DropdownContent>
+							</DropdownRoot>
 						</div>
 					}
 				>

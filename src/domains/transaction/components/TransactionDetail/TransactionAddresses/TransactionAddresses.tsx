@@ -18,6 +18,7 @@ interface Properties {
 	explorerLink?: string;
 	interactedWith?: string;
 	isMultiPayment?: boolean;
+	ticker?: string;
 }
 
 export const TransactionAddresses = ({
@@ -29,6 +30,7 @@ export const TransactionAddresses = ({
 	explorerLink,
 	interactedWith,
 	isMultiPayment = false,
+	ticker,
 }: Properties): ReactElement => {
 	const { t } = useTranslation();
 	const { getWalletAlias } = useWalletAlias();
@@ -44,7 +46,6 @@ export const TransactionAddresses = ({
 			<div className="flex items-center justify-between gap-2 space-x-2 sm:justify-start sm:space-x-0">
 				<DetailTitle className={labelClassName}>{t("COMMON.FROM")}</DetailTitle>
 				<Address
-					truncateOnTable
 					address={senderAddress}
 					walletName={alias}
 					showCopyButton
@@ -60,7 +61,6 @@ export const TransactionAddresses = ({
 				<div className="mt-3 flex items-center justify-between gap-2 space-x-2 sm:justify-start sm:space-x-0">
 					<DetailTitle className={labelClassName}>{t("COMMON.CONTRACT")}</DetailTitle>
 					<Address
-						truncateOnTable
 						address={interactedWith}
 						showCopyButton
 						wrapperClass="justify-end sm:justify-start"
@@ -81,7 +81,7 @@ export const TransactionAddresses = ({
 			{!explorerLink && (
 				<TransactionRecipientsModal
 					recipients={recipients}
-					ticker={network.ticker()}
+					ticker={ticker ?? network.ticker()}
 					labelClassName={labelClassName}
 					isMultiPayment={isMultiPayment}
 				/>

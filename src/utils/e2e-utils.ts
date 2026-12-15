@@ -1,4 +1,4 @@
-/* eslint-disable unicorn/prevent-abbreviations */
+/* eslint-disable unicorn/name-replacements */
 /* eslint-disable max-lines */
 /* eslint-disable sonarjs/no-duplicate-string */
 /* eslint-disable import-alias/import-alias */
@@ -7,7 +7,7 @@ import fs from "fs";
 import { ClientFunction, RequestMock, t, Selector } from "testcafe";
 import { Before, Given, IWorld, Then, When } from "@cucumber/cucumber";
 import { TestStepFunction } from "@cucumber/cucumber/lib/support_code_library_builder/types";
-import delve from "dlv";
+import { getProperty } from "dot-prop";
 import { buildTranslations } from "../app/i18n/helpers";
 
 export const getPageURL = () => process.env.E2E_HOST;
@@ -227,15 +227,20 @@ export const requestMocks = {
 	exchange: [
 		mockRequest(
 			// eslint-disable-next-line unicorn/better-regex
-			/https:\/\/min-api\.cryptocompare\.com\/data\/dayAvg\?fsym=ARK&tsym=BTC&toTs=[0-9]/,
-			"exchange/cryptocompare",
+			/https:\/\/pricing\.ardenthq\.com\/api\/v1\/coins\/ark\/average\?currency=BTC/,
+			"exchange/ark-pricing-btc",
 		),
 		mockRequest(
 			// eslint-disable-next-line unicorn/better-regex
-			/https:\/\/min-api\.cryptocompare\.com\/data\/dayAvg\?fsym=ARK&tsym=ETH&toTs=[0-9]/,
-			"exchange/cryptocompare-eth",
+			/https:\/\/pricing\.ardenthq\.com\/api\/v1\/coins\/ark\/average\?currency=ETH/,
+			"exchange/ark-pricing-eth",
 		),
-		mockRequest(/https:\/\/min-api\.cryptocompare\.com\/data\/histoday/, "exchange/cryptocompare-historical"),
+		mockRequest(
+			/https:\/\/pricing\.ardenthq\.com\/api\/v1\/coins\/ark\/history/,
+			"exchange/ark-pricing-historical",
+		),
+		mockRequest(/https:\/\/pricing\.ardenthq\.com\/api\/v1\/coins\/ark\/price/, "exchange/ark-pricing-price"),
+		mockRequest(/https:\/\/pricing\.ardenthq\.com\/api\/v1\/coins\/ark\/market/, "exchange/ark-pricing-market"),
 		mockRequest(/thumbnail.png$/, () => imageFixture),
 		mockRequest(/dark.png$/, () => imageFixture),
 		mockRequest(/light.png$/, () => imageFixture),
@@ -264,9 +269,9 @@ export const requestMocks = {
 		mockRequest(
 			/^https:\/\/(dwallets-evm|testnet)\.mainsailhq.com\/api\/transactions\/[a-fA-F0-9]{64}\?includeTokens=true$/,
 			(request: any) => {
-				const regex = /\/transactions\/(?<hash>0x[a-fA-F0-9]{64})(?=\/?$)/;
+				const regex = /\/transactions\/(0x[a-fA-F0-9]{64})(?=\/?$)/;
 				const match = request.url.match(regex);
-				const hash = match?.groups?.hash;
+				const hash = match?.[1];
 
 				return JSON.stringify({
 					data: {
@@ -509,7 +514,7 @@ export const cucumber = (
 
 // @TODO: fix generics declaration type errors
 export const translate = (path: any, values: Record<string, string> = {}): string => {
-	let languageString = delve(buildTranslations(), path, "No translation found") as string;
+	let languageString = getProperty(buildTranslations(), path, "No translation found") as unknown as string;
 
 	for (const [key, value] of Object.entries(values)) {
 		languageString = languageString.replace(`{{${key}}}`, value);

@@ -3,9 +3,12 @@ import { Exceptions, Networks } from "@/app/lib/mainsail";
 import { BigNumber } from "@/app/lib/helpers";
 
 import { Hex, numberToHex } from "viem";
-import { ContractAddresses, UnitConverter, TransactionDataEncoder } from "@arkecosystem/typescript-crypto";
+import { ContractAddresses, Network, UnitConverter, TransactionDataEncoder } from "@arkecosystem/typescript-crypto";
 import { IProfile } from "@/app/lib/profiles/contracts";
+import { NetworkConfig } from "@/app/lib/mainsail/network-config";
 import { assertToken } from "@/utils/assertions";
+import { TokenDTO } from "@/app/lib/profiles/token.dto";
+import { calculateTotalAmount } from "@/domains/transaction/hooks/use-batch-transfer-details";
 
 interface RecipientPaymentItem {
 	address: string;
@@ -23,7 +26,9 @@ export type EncodeTransactionType =
 	| "usernameRegistration"
 	| "usernameResignation"
 	| "updateValidator"
-	| "contractDeployment";
+	| "contractDeployment"
+	| "approve"
+	| "batchTransfer";
 
 export interface EncodeInputData {
 	bytecode?: string;
@@ -31,9 +36,10 @@ export interface EncodeInputData {
 	recipientAddress?: string;
 	recipients?: RecipientPaymentItem[];
 	username?: string;
-	validatorPublicKey?: string;
+	validatorPassphrase?: string;
 	voteAddresses?: string[];
 	tokenContractAddress?: string;
+	token?: TokenDTO;
 }
 
 interface EncodedData {
@@ -48,6 +54,8 @@ export class TransactionEncoder {
 	constructor(profile: IProfile, network: Networks.Network) {
 		this.#profile = profile;
 		this.#network = network;
+
+		Network.set(new NetworkConfig(network.config()));
 	}
 
 	public multiPayment(recipientList: RecipientPaymentItem[]): EncodedData & { value: Hex } {
@@ -75,9 +83,9 @@ export class TransactionEncoder {
 		};
 	}
 
-	public updateValidator(validatorPublicKey: string): EncodedData {
+	public updateValidator(validatorPassphrase: string, registrantAddress: string): EncodedData {
 		return {
-			data: TransactionDataEncoder.updateValidator(validatorPublicKey),
+			data: TransactionDataEncoder.updateValidator(validatorPassphrase, registrantAddress),
 			to: ContractAddresses.CONSENSUS,
 		};
 	}
@@ -96,11 +104,11 @@ export class TransactionEncoder {
 		};
 	}
 
-	public validatorRegistration(validatorPublicKey: string): EncodedData & { value: Hex } {
+	public validatorRegistration(validatorPassphrase: string, registrantAddress: string): EncodedData & { value: Hex } {
 		const value = this.#network.milestone()["validatorRegistrationFee"] ?? 0;
 
 		return {
-			data: TransactionDataEncoder.validatorRegistration(validatorPublicKey),
+			data: TransactionDataEncoder.validatorRegistration(validatorPassphrase, registrantAddress),
 			to: ContractAddresses.CONSENSUS,
 			value: numberToHex(BigNumber.make(value).toBigInt()),
 		};
@@ -117,6 +125,31 @@ export class TransactionEncoder {
 		return {
 			data: bytecode,
 			to: "",
+		};
+	}
+
+	public approveContract(token: TokenDTO, recipients: RecipientPaymentItem[]): EncodedData {
+		const amount = BigNumber.make(calculateTotalAmount(recipients), token.decimals()).toSatoshi().toFixed(0);
+
+		return {
+			data: TransactionDataEncoder.approveContract(BigInt(amount)),
+			to: token.address(),
+		};
+	}
+
+	public batchTransfer(token: TokenDTO, recipients: RecipientPaymentItem[]): EncodedData {
+		const amounts: bigint[] = [];
+		const addresses: string[] = [];
+
+		for (const recipient of recipients) {
+			const amount = BigNumber.make(recipient.amount, token.decimals()).toSatoshi();
+			addresses.push(recipient.address);
+			amounts.push(BigInt(amount.toFixed(0)));
+		}
+
+		return {
+			data: TransactionDataEncoder.batchTransfer(token.address(), addresses, amounts),
+			to: ContractAddresses.BATCH_TRANSFER,
 		};
 	}
 
@@ -177,8 +210,8 @@ export class TransactionEncoder {
 			return this.vote(inputData.voteAddresses);
 		}
 
-		if (type === "validatorRegistration" && inputData.validatorPublicKey) {
-			return this.validatorRegistration(inputData.validatorPublicKey);
+		if (type === "validatorRegistration" && inputData.validatorPassphrase) {
+			return this.validatorRegistration(inputData.validatorPassphrase, inputData.senderAddress);
 		}
 
 		if (type === "validatorResignation") {
@@ -197,12 +230,20 @@ export class TransactionEncoder {
 			return this.contractDeployment(inputData.bytecode as Hex);
 		}
 
-		if (type === "updateValidator" && inputData.validatorPublicKey) {
-			return this.updateValidator(inputData.validatorPublicKey);
+		if (type === "updateValidator" && inputData.validatorPassphrase) {
+			return this.updateValidator(inputData.validatorPassphrase, inputData.senderAddress);
 		}
 
 		if (type === "multiPayment" && inputData.recipients) {
 			return this.multiPayment(inputData.recipients);
+		}
+
+		if (type === "approve" && inputData.token && inputData.recipients) {
+			return this.approveContract(inputData.token, inputData.recipients);
+		}
+
+		if (type === "batchTransfer" && inputData.token && inputData.recipients) {
+			return this.batchTransfer(inputData.token, inputData.recipients);
 		}
 
 		throw new Exceptions.Exception(

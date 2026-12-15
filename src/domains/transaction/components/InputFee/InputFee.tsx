@@ -58,6 +58,7 @@ export const InputFee: React.FC<InputFeeProperties> = memo(
 		onChangeGasLimit,
 		gasPrice,
 		gasLimit,
+		isDisabled,
 		...properties
 	}: InputFeeProperties) => {
 		const { t } = useTranslation();
@@ -136,9 +137,9 @@ export const InputFee: React.FC<InputFeeProperties> = memo(
 
 		return (
 			<div data-testid="InputFee" className="relative">
-				<div className="absolute right-0 -mt-7">
+				<div className="absolute right-0 -mt-6.5">
 					<Switch
-						disabled={loading}
+						disabled={loading || disabled}
 						size="sm"
 						value={viewType}
 						onChange={onChangeViewType}
@@ -153,7 +154,7 @@ export const InputFee: React.FC<InputFeeProperties> = memo(
 					/>
 				</div>
 
-				{viewType === InputFeeViewType.Simple && (
+				{!isDisabled && viewType === InputFeeViewType.Simple && (
 					<InputFeeSimple
 						blockTime={blockTime}
 						options={options}
@@ -166,7 +167,7 @@ export const InputFee: React.FC<InputFeeProperties> = memo(
 					/>
 				)}
 
-				{viewType === InputFeeViewType.Advanced && renderAdvanced()}
+				{!isDisabled && viewType === InputFeeViewType.Advanced && renderAdvanced()}
 			</div>
 		);
 	},

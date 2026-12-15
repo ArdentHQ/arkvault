@@ -1,4 +1,5 @@
-import { Dropdown, DropdownOption, DropdownOptionGroup } from "@/app/components/Dropdown";
+import { DropdownOption, DropdownOptionGroup } from "@/app/components/Dropdown/Dropdown.contracts";
+import { DropdownRoot, DropdownToggle, DropdownContent, DropdownListItem } from "@/app/components/SimpleDropdown";
 import React, { memo, JSX } from "react";
 
 import { Button } from "@/app/components/Button";
@@ -31,9 +32,9 @@ const FilterOption = ({
 	<span
 		data-testid="FilterOption"
 		className={classNames("group -my-1 flex w-screen items-center space-x-2 transition-all", {
-			"border-theme-secondary-300 dark:border-theme-secondary-600 dim:border-theme-dim-600 border-b": hasDivider,
-			"hover:text-theme-navy-600 font-semibold": isChecked,
-			"hover:text-theme-secondary-900 dark:hover:text-theme-secondary-200 font-normal": !isChecked,
+			"border-b border-theme-secondary-300 dim:border-theme-dim-600 dark:border-theme-secondary-600": hasDivider,
+			"font-normal hover:text-theme-secondary-900 dark:hover:text-theme-secondary-200": !isChecked,
+			"font-semibold hover:text-theme-navy-600": isChecked,
 		})}
 		onClick={() => onChange?.(!isChecked)}
 	>
@@ -91,7 +92,7 @@ export const FilterTransactions = memo(
 									onChange={() => onToggleAll(!isAllSelected)}
 								/>
 
-								<hr className="border-theme-secondary-300 dark:border-theme-dark-700 dim:border-theme-dim-700 -mx-7 mt-3.5 -mb-3.5 border-t border-b-0" />
+								<hr className="-mx-6 -mb-3.5 mt-3.5 border-b-0 border-t border-theme-secondary-300 dim:border-theme-dim-700 dark:border-theme-dark-700" />
 							</div>
 						),
 						label: "",
@@ -136,7 +137,7 @@ export const FilterTransactions = memo(
 							/>
 						),
 						label: "",
-						value: "transfer",
+						value: "multiPayment",
 					},
 					{
 						disableFocus: true,
@@ -148,7 +149,7 @@ export const FilterTransactions = memo(
 							/>
 						),
 						label: "",
-						value: "transfer",
+						value: "others",
 					},
 				],
 				title: t("COMMON.TYPES"),
@@ -157,27 +158,43 @@ export const FilterTransactions = memo(
 
 		return (
 			<div className={className} data-testid="FilterTransactions" {...properties}>
-				<Dropdown
-					placement="bottom-end"
-					wrapperClass="sm:max-w-56"
-					options={options}
-					variant="options"
-					disableToggle={isDisabled}
-					closeOnSelect={false}
-					toggleContent={
+				<DropdownRoot>
+					<DropdownToggle>
 						<Button
 							variant="secondary"
 							size="sm"
 							icon="Funnel"
 							iconSize="md"
-							className="dark:hover:bg-theme-dark-navy-700 w-full px-4 py-1.5 text-base sm:w-fit"
+							className="w-full px-4 py-1.5 text-base dark:hover:bg-theme-dark-navy-700 sm:w-fit"
 							disabled={isDisabled}
 							data-testid="CollapseToggleButton"
 						>
 							<span>{t("COMMON.TYPE")}</span>
 						</Button>
-					}
-				/>
+					</DropdownToggle>
+					<DropdownContent className="sm:max-w-56">
+						{options.map((group) => (
+							<div key={group.key}>
+								<ul>
+									{group.title && (
+										<li className="mx-1 my-1 block whitespace-nowrap rounded-lg bg-theme-primary-50 px-5 py-1 text-left text-xs font-semibold text-theme-secondary-700 dim:bg-theme-dim-navy-900 dim:text-theme-dim-200 dark:bg-theme-dark-800 dark:text-theme-dark-200">
+											{group.title}
+										</li>
+									)}
+									{group.options.map((option, index) => (
+										<DropdownListItem
+											key={option.value}
+											data-testid={`dropdown__option--${group.key}-${index}`}
+											tabIndex={-1}
+										>
+											{option.element}
+										</DropdownListItem>
+									))}
+								</ul>
+							</div>
+						))}
+					</DropdownContent>
+				</DropdownRoot>
 			</div>
 		);
 	},

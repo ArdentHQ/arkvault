@@ -21,22 +21,20 @@ jobs:
 
         strategy:
             matrix:
-                node-version: [22]
+                node-version: [24]
 
         concurrency:
             group: ${{ github.head_ref }}-build-and-upload
             cancel-in-progress: true
 
         steps:
-            - uses: actions/checkout@v4
+            - uses: actions/checkout@v6
               with:
                   ref: ${{ github.head_ref }}
 
-            - uses: pnpm/action-setup@v4
-              with:
-                  version: 10
+            - uses: pnpm/action-setup@v6
 
-            - uses: actions/setup-node@v4
+            - uses: actions/setup-node@v6
               with:
                   node-version: ${{ matrix.node-version }}
                   cache: pnpm
@@ -56,7 +54,7 @@ jobs:
               run: pnpm build:e2e
 
             - name: Upload Build Artifacts
-              uses: actions/upload-artifact@v4
+              uses: actions/upload-artifact@v6
               with:
                   name: dist
                   path: ${{ github.workspace }}/dist
@@ -68,22 +66,20 @@ jobs:
 
         strategy:
             matrix:
-                node-version: [22]
+                node-version: [24]
 
         concurrency:
             group: ${{ github.head_ref }}-e2e-vote
             cancel-in-progress: true
 
         steps:
-            - uses: actions/checkout@v4
+            - uses: actions/checkout@v6
               with:
                   ref: ${{ github.head_ref }}
 
-            - uses: pnpm/action-setup@v4
-              with:
-                  version: 10
+            - uses: pnpm/action-setup@v6
 
-            - uses: actions/setup-node@v4
+            - uses: actions/setup-node@v6
               with:
                   node-version: ${{ matrix.node-version }}
                   cache: pnpm
@@ -103,10 +99,10 @@ jobs:
                   sudo install -o root -g root -m 644 microsoft.gpg /etc/apt/trusted.gpg.d/
                   sudo sh -c 'echo "deb [arch=amd64] https://packages.microsoft.com/repos/edge stable main" > /etc/apt/sources.list.d/microsoft-edge-dev.list'
                   sudo apt update
-                  sudo apt install microsoft-edge-beta
+                  sudo apt install -y microsoft-edge-stable
 
             - name: Download Build Artifact
-              uses: actions/download-artifact@v4
+              uses: actions/download-artifact@v6
               with:
                   name: dist
                   path: ${{ github.workspace }}/dist
@@ -122,7 +118,7 @@ jobs:
 
             - name: Upload Screenshots
               if: ${{ failure() }}
-              uses: actions/upload-artifact@v4
+              uses: actions/upload-artifact@v6
               with:
                   name: ${{ github.job }}-screenshots
                   path: ${{ github.workspace }}/screenshots/**/*
@@ -134,22 +130,20 @@ jobs:
 
         strategy:
             matrix:
-                node-version: [22]
+                node-version: [24]
 
         concurrency:
             group: ${{ github.head_ref }}-e2e-transaction
             cancel-in-progress: true
 
         steps:
-            - uses: actions/checkout@v4
+            - uses: actions/checkout@v6
               with:
                   ref: ${{ github.head_ref }}
 
-            - uses: pnpm/action-setup@v4
-              with:
-                  version: 10
+            - uses: pnpm/action-setup@v6
 
-            - uses: actions/setup-node@v4
+            - uses: actions/setup-node@v6
               with:
                   node-version: ${{ matrix.node-version }}
                   cache: pnpm
@@ -169,10 +163,10 @@ jobs:
                   sudo install -o root -g root -m 644 microsoft.gpg /etc/apt/trusted.gpg.d/
                   sudo sh -c 'echo "deb [arch=amd64] https://packages.microsoft.com/repos/edge stable main" > /etc/apt/sources.list.d/microsoft-edge-dev.list'
                   sudo apt update
-                  sudo apt install microsoft-edge-beta
+                  sudo apt install -y microsoft-edge-stable
 
             - name: Download Build Artifact
-              uses: actions/download-artifact@v4
+              uses: actions/download-artifact@v6
               with:
                   name: dist
                   path: ${{ github.workspace }}/dist
@@ -188,7 +182,7 @@ jobs:
 
             - name: Upload Screenshots
               if: ${{ failure() }}
-              uses: actions/upload-artifact@v4
+              uses: actions/upload-artifact@v6
               with:
                   name: ${{ github.job }}-screenshots
                   path: ${{ github.workspace }}/screenshots/**/*
@@ -200,22 +194,20 @@ jobs:
 
         strategy:
             matrix:
-                node-version: [22]
+                node-version: [24]
 
         concurrency:
             group: ${{ github.head_ref }}-e2e-contact
             cancel-in-progress: true
 
         steps:
-            - uses: actions/checkout@v4
+            - uses: actions/checkout@v6
               with:
                   ref: ${{ github.head_ref }}
 
-            - uses: pnpm/action-setup@v4
-              with:
-                  version: 10
+            - uses: pnpm/action-setup@v6
 
-            - uses: actions/setup-node@v4
+            - uses: actions/setup-node@v6
               with:
                   node-version: ${{ matrix.node-version }}
                   cache: pnpm
@@ -235,10 +227,10 @@ jobs:
                   sudo install -o root -g root -m 644 microsoft.gpg /etc/apt/trusted.gpg.d/
                   sudo sh -c 'echo "deb [arch=amd64] https://packages.microsoft.com/repos/edge stable main" > /etc/apt/sources.list.d/microsoft-edge-dev.list'
                   sudo apt update
-                  sudo apt install microsoft-edge-beta
+                  sudo apt install -y microsoft-edge-stable
 
             - name: Download Build Artifact
-              uses: actions/download-artifact@v4
+              uses: actions/download-artifact@v6
               with:
                   name: dist
                   path: ${{ github.workspace }}/dist
@@ -254,7 +246,7 @@ jobs:
 
             - name: Upload Screenshots
               if: ${{ failure() }}
-              uses: actions/upload-artifact@v4
+              uses: actions/upload-artifact@v6
               with:
                   name: ${{ github.job }}-screenshots
                   path: ${{ github.workspace }}/screenshots/**/*
@@ -266,22 +258,20 @@ jobs:
 
         strategy:
             matrix:
-                node-version: [22]
+                node-version: [24]
 
         concurrency:
             group: ${{ github.head_ref }}-e2e-dashboard
             cancel-in-progress: true
 
         steps:
-            - uses: actions/checkout@v4
+            - uses: actions/checkout@v6
               with:
                   ref: ${{ github.head_ref }}
 
-            - uses: pnpm/action-setup@v4
-              with:
-                  version: 10
+            - uses: pnpm/action-setup@v6
 
-            - uses: actions/setup-node@v4
+            - uses: actions/setup-node@v6
               with:
                   node-version: ${{ matrix.node-version }}
                   cache: pnpm
@@ -301,10 +291,10 @@ jobs:
                   sudo install -o root -g root -m 644 microsoft.gpg /etc/apt/trusted.gpg.d/
                   sudo sh -c 'echo "deb [arch=amd64] https://packages.microsoft.com/repos/edge stable main" > /etc/apt/sources.list.d/microsoft-edge-dev.list'
                   sudo apt update
-                  sudo apt install microsoft-edge-beta
+                  sudo apt install -y microsoft-edge-stable
 
             - name: Download Build Artifact
-              uses: actions/download-artifact@v4
+              uses: actions/download-artifact@v6
               with:
                   name: dist
                   path: ${{ github.workspace }}/dist
@@ -320,7 +310,7 @@ jobs:
 
             - name: Upload Screenshots
               if: ${{ failure() }}
-              uses: actions/upload-artifact@v4
+              uses: actions/upload-artifact@v6
               with:
                   name: ${{ github.job }}-screenshots
                   path: ${{ github.workspace }}/screenshots/**/*
@@ -332,22 +322,20 @@ jobs:
 
         strategy:
             matrix:
-                node-version: [22]
+                node-version: [24]
 
         concurrency:
             group: ${{ github.head_ref }}-e2e-profile
             cancel-in-progress: true
 
         steps:
-            - uses: actions/checkout@v4
+            - uses: actions/checkout@v6
               with:
                   ref: ${{ github.head_ref }}
 
-            - uses: pnpm/action-setup@v4
-              with:
-                  version: 10
+            - uses: pnpm/action-setup@v6
 
-            - uses: actions/setup-node@v4
+            - uses: actions/setup-node@v6
               with:
                   node-version: ${{ matrix.node-version }}
                   cache: pnpm
@@ -367,10 +355,10 @@ jobs:
                   sudo install -o root -g root -m 644 microsoft.gpg /etc/apt/trusted.gpg.d/
                   sudo sh -c 'echo "deb [arch=amd64] https://packages.microsoft.com/repos/edge stable main" > /etc/apt/sources.list.d/microsoft-edge-dev.list'
                   sudo apt update
-                  sudo apt install microsoft-edge-beta
+                  sudo apt install -y microsoft-edge-stable
 
             - name: Download Build Artifact
-              uses: actions/download-artifact@v4
+              uses: actions/download-artifact@v6
               with:
                   name: dist
                   path: ${{ github.workspace }}/dist
@@ -386,7 +374,7 @@ jobs:
 
             - name: Upload Screenshots
               if: ${{ failure() }}
-              uses: actions/upload-artifact@v4
+              uses: actions/upload-artifact@v6
               with:
                   name: ${{ github.job }}-screenshots
                   path: ${{ github.workspace }}/screenshots/**/*
@@ -398,22 +386,20 @@ jobs:
 
         strategy:
             matrix:
-                node-version: [22]
+                node-version: [24]
 
         concurrency:
             group: ${{ github.head_ref }}-e2e-message
             cancel-in-progress: true
 
         steps:
-            - uses: actions/checkout@v4
+            - uses: actions/checkout@v6
               with:
                   ref: ${{ github.head_ref }}
 
-            - uses: pnpm/action-setup@v4
-              with:
-                  version: 10
+            - uses: pnpm/action-setup@v6
 
-            - uses: actions/setup-node@v4
+            - uses: actions/setup-node@v6
               with:
                   node-version: ${{ matrix.node-version }}
                   cache: pnpm
@@ -433,10 +419,10 @@ jobs:
                   sudo install -o root -g root -m 644 microsoft.gpg /etc/apt/trusted.gpg.d/
                   sudo sh -c 'echo "deb [arch=amd64] https://packages.microsoft.com/repos/edge stable main" > /etc/apt/sources.list.d/microsoft-edge-dev.list'
                   sudo apt update
-                  sudo apt install microsoft-edge-beta
+                  sudo apt install -y microsoft-edge-stable
 
             - name: Download Build Artifact
-              uses: actions/download-artifact@v4
+              uses: actions/download-artifact@v6
               with:
                   name: dist
                   path: ${{ github.workspace }}/dist
@@ -452,139 +438,199 @@ jobs:
 
             - name: Upload Screenshots
               if: ${{ failure() }}
-              uses: actions/upload-artifact@v4
+              uses: actions/upload-artifact@v6
               with:
                   name: ${{ github.job }}-screenshots
                   path: ${{ github.workspace }}/screenshots/**/*
 
-#    e2e-portfolio:
-#        needs: e2e-message
-#
-#        runs-on: ubuntu-latest
-#
-#        strategy:
-#            matrix:
-#                node-version: [22]
-#
-#        concurrency:
-#            group: ${{ github.head_ref }}-e2e-portfolio
-#            cancel-in-progress: true
-#
-#        steps:
-#            - uses: actions/checkout@v4
-#              with:
-#                  ref: ${{ github.head_ref }}
-#
-#            - uses: pnpm/action-setup@v4
-#              with:
-#                  version: 10
-#
-#            - uses: actions/setup-node@v4
-#              with:
-#                  node-version: ${{ matrix.node-version }}
-#                  cache: pnpm
-#
-#            - name: Update System
-#              run: sudo apt-get update
-#
-#            - name: Install (Ledger Requirements)
-#              run: sudo apt-get install libudev-dev libusb-1.0-0-dev
-#
-#            - name: Install (pnpm)
-#              run: pnpm install --frozen-lockfile
-#
-#            - name: Set up Microsoft Edge
-#              run: |
-#                  curl https://packages.microsoft.com/keys/microsoft.asc | gpg --dearmor > microsoft.gpg
-#                  sudo install -o root -g root -m 644 microsoft.gpg /etc/apt/trusted.gpg.d/
-#                  sudo sh -c 'echo "deb [arch=amd64] https://packages.microsoft.com/repos/edge stable main" > /etc/apt/sources.list.d/microsoft-edge-dev.list'
-#                  sudo apt update
-#                  sudo apt install microsoft-edge-beta
-#
-#            - name: Download Build Artifact
-#              uses: actions/download-artifact@v4
-#              with:
-#                  name: dist
-#                  path: ${{ github.workspace }}/dist
-#
-#            - name: Chromium
-#              run: pnpm test:e2e:ci src/domains/portfolio/cucumber
-#
-#            - name: Firefox
-#              run: pnpm test:e2e:ci:firefox src/domains/portfolio/cucumber
-#
-#            - name: Edge
-#              run: pnpm test:e2e:ci:edge src/domains/portfolio/cucumber
-#
-#            - name: Upload Screenshots
-#              if: ${{ failure() }}
-#              uses: actions/upload-artifact@v4
-#              with:
-#                  name: ${{ github.job }}-screenshots
-#                  path: ${{ github.workspace }}/screenshots/**/*
-#
-#    e2e-settings:
-#        needs: e2e-portfolio
-#
-#        runs-on: ubuntu-latest
-#
-#        strategy:
-#            matrix:
-#                node-version: [22]
-#
-#        concurrency:
-#            group: ${{ github.head_ref }}-e2e-settings
-#            cancel-in-progress: true
-#
-#        steps:
-#            - uses: actions/checkout@v4
-#              with:
-#                  ref: ${{ github.head_ref }}
-#
-#            - uses: pnpm/action-setup@v4
-#              with:
-#                  version: 10
-#
-#            - uses: actions/setup-node@v4
-#              with:
-#                  node-version: ${{ matrix.node-version }}
-#                  cache: pnpm
-#
-#            - name: Update System
-#              run: sudo apt-get update
-#
-#            - name: Install (Ledger Requirements)
-#              run: sudo apt-get install libudev-dev libusb-1.0-0-dev
-#
-#            - name: Install (pnpm)
-#              run: pnpm install --frozen-lockfile
-#
-#            - name: Set up Microsoft Edge
-#              run: |
-#                  curl https://packages.microsoft.com/keys/microsoft.asc | gpg --dearmor > microsoft.gpg
-#                  sudo install -o root -g root -m 644 microsoft.gpg /etc/apt/trusted.gpg.d/
-#                  sudo sh -c 'echo "deb [arch=amd64] https://packages.microsoft.com/repos/edge stable main" > /etc/apt/sources.list.d/microsoft-edge-dev.list'
-#                  sudo apt update
-#                  sudo apt install microsoft-edge-beta
-#
-#            - name: Download Build Artifact
-#              uses: actions/download-artifact@v4
-#              with:
-#                  name: dist
-#                  path: ${{ github.workspace }}/dist
-#
-#            - name: Chromium
-#              run: pnpm test:e2e:ci src/domains/setting/cucumber
-#
-#            - name: Firefox
-#              run: pnpm test:e2e:ci:firefox src/domains/setting/cucumber
-#
-#            - name: Edge
-#              run: pnpm test:e2e:ci:edge src/domains/setting/cucumber
-#
-#            - name: Upload Screenshots
-#              if: ${{ failure() }}
-#              uses: actions/upload-artifact@v4
-#              with:
-#                  name: ${{ github.job }}-screenshots
-#                  path: ${{ github.workspace }}/screenshots/**/*
+    e2e-portfolio:
+        needs: build-and-upload
+
+        runs-on: ubuntu-latest
+
+        strategy:
+            matrix:
+                node-version: [24]
+
+        concurrency:
+            group: ${{ github.head_ref }}-e2e-portfolio
+            cancel-in-progress: true
+
+        steps:
+            - uses: actions/checkout@v6
+              with:
+                  ref: ${{ github.head_ref }}
+
+            - uses: pnpm/action-setup@v6
+
+            - uses: actions/setup-node@v6
+              with:
+                  node-version: ${{ matrix.node-version }}
+                  cache: pnpm
+
+            - name: Update System
+              run: sudo apt-get update
+
+            - name: Install (Ledger Requirements)
+              run: sudo apt-get install libudev-dev libusb-1.0-0-dev
+
+            - name: Install (pnpm)
+              run: pnpm install --frozen-lockfile
+
+            - name: Set up Microsoft Edge
+              run: |
+                  curl https://packages.microsoft.com/keys/microsoft.asc | gpg --dearmor > microsoft.gpg
+                  sudo install -o root -g root -m 644 microsoft.gpg /etc/apt/trusted.gpg.d/
+                  sudo sh -c 'echo "deb [arch=amd64] https://packages.microsoft.com/repos/edge stable main" > /etc/apt/sources.list.d/microsoft-edge-dev.list'
+                  sudo apt update
+                  sudo apt install -y microsoft-edge-stable
+
+            - name: Download Build Artifact
+              uses: actions/download-artifact@v6
+              with:
+                  name: dist
+                  path: ${{ github.workspace }}/dist
+
+            - name: Chromium
+              run: pnpm test:e2e:ci src/domains/portfolio/cucumber
+
+            - name: Firefox
+              run: pnpm test:e2e:ci:firefox src/domains/portfolio/cucumber
+
+            - name: Edge
+              run: pnpm test:e2e:ci:edge src/domains/portfolio/cucumber
+
+            - name: Upload Screenshots
+              if: ${{ failure() }}
+              uses: actions/upload-artifact@v6
+              with:
+                  name: ${{ github.job }}-screenshots
+                  path: ${{ github.workspace }}/screenshots/**/*
+
+    e2e-settings:
+        needs: build-and-upload
+
+        runs-on: ubuntu-latest
+
+        strategy:
+            matrix:
+                node-version: [24]
+
+        concurrency:
+            group: ${{ github.head_ref }}-e2e-settings
+            cancel-in-progress: true
+
+        steps:
+            - uses: actions/checkout@v6
+              with:
+                  ref: ${{ github.head_ref }}
+
+            - uses: pnpm/action-setup@v6
+
+            - uses: actions/setup-node@v6
+              with:
+                  node-version: ${{ matrix.node-version }}
+                  cache: pnpm
+
+            - name: Update System
+              run: sudo apt-get update
+
+            - name: Install (Ledger Requirements)
+              run: sudo apt-get install libudev-dev libusb-1.0-0-dev
+
+            - name: Install (pnpm)
+              run: pnpm install --frozen-lockfile
+
+            - name: Set up Microsoft Edge
+              run: |
+                  curl https://packages.microsoft.com/keys/microsoft.asc | gpg --dearmor > microsoft.gpg
+                  sudo install -o root -g root -m 644 microsoft.gpg /etc/apt/trusted.gpg.d/
+                  sudo sh -c 'echo "deb [arch=amd64] https://packages.microsoft.com/repos/edge stable main" > /etc/apt/sources.list.d/microsoft-edge-dev.list'
+                  sudo apt update
+                  sudo apt install -y microsoft-edge-stable
+
+            - name: Download Build Artifact
+              uses: actions/download-artifact@v6
+              with:
+                  name: dist
+                  path: ${{ github.workspace }}/dist
+
+            - name: Chromium
+              run: pnpm test:e2e:ci src/domains/setting/cucumber
+
+            - name: Firefox
+              run: pnpm test:e2e:ci:firefox src/domains/setting/cucumber
+
+            - name: Edge
+              run: pnpm test:e2e:ci:edge src/domains/setting/cucumber
+
+            - name: Upload Screenshots
+              if: ${{ failure() }}
+              uses: actions/upload-artifact@v6
+              with:
+                  name: ${{ github.job }}-screenshots
+                  path: ${{ github.workspace }}/screenshots/**/*
+
+    e2e-tokens:
+        needs: build-and-upload
+
+        runs-on: ubuntu-latest
+
+        strategy:
+            matrix:
+                node-version: [24]
+
+        concurrency:
+            group: ${{ github.head_ref }}-e2e-tokens
+            cancel-in-progress: true
+
+        steps:
+            - uses: actions/checkout@v6
+              with:
+                  ref: ${{ github.head_ref }}
+
+            - uses: pnpm/action-setup@v6
+
+            - uses: actions/setup-node@v6
+              with:
+                  node-version: ${{ matrix.node-version }}
+                  cache: pnpm
+
+            - name: Update System
+              run: sudo apt-get update
+
+            - name: Install (Ledger Requirements)
+              run: sudo apt-get install libudev-dev libusb-1.0-0-dev
+
+            - name: Install (pnpm)
+              run: pnpm install --frozen-lockfile
+
+            - name: Set up Microsoft Edge
+              run: |
+                  curl https://packages.microsoft.com/keys/microsoft.asc | gpg --dearmor > microsoft.gpg
+                  sudo install -o root -g root -m 644 microsoft.gpg /etc/apt/trusted.gpg.d/
+                  sudo sh -c 'echo "deb [arch=amd64] https://packages.microsoft.com/repos/edge stable main" > /etc/apt/sources.list.d/microsoft-edge-dev.list'
+                  sudo apt update
+                  sudo apt install -y microsoft-edge-stable
+
+            - name: Download Build Artifact
+              uses: actions/download-artifact@v6
+              with:
+                  name: dist
+                  path: ${{ github.workspace }}/dist
+
+            - name: Chromium
+              run: pnpm test:e2e:ci src/domains/tokens/cucumber
+
+            - name: Firefox
+              run: pnpm test:e2e:ci:firefox src/domains/tokens/cucumber
+
+            - name: Edge
+              run: pnpm test:e2e:ci:edge src/domains/tokens/cucumber
+
+            - name: Upload Screenshots
+              if: ${{ failure() }}
+              uses: actions/upload-artifact@v6
+              with:
+                  name: ${{ github.job }}-screenshots
+                  path: ${{ github.workspace }}/screenshots/**/

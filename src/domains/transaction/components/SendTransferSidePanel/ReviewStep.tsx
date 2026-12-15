@@ -30,10 +30,19 @@ const DUST_AMOUNT = 0.00015;
 export const ReviewStep = ({ wallet, network }: ReviewStepProperties) => {
 	const { t } = useTranslation();
 
-	const { unregister, watch, register, getValues, setError, errors, clearErrors, setValue } = useFormContext();
+	const {
+		unregister,
+		watch,
+		register,
+		getValues,
+		setError,
+		formState: { errors },
+		clearErrors,
+		setValue,
+	} = useFormContext();
 	const { recipients, tokenContractAddress } = watch();
 	const profile = useActiveProfile();
-	const { gasPrice, gasLimit } = getValues(["gasPrice", "gasLimit"]);
+	const { gasPrice, gasLimit } = getValues();
 
 	const nativeTokenBalance = wallet.balance();
 
@@ -43,10 +52,9 @@ export const ReviewStep = ({ wallet, network }: ReviewStepProperties) => {
 		amount = amount.plus(BigNumber.make(recipient.amount));
 	}
 
-	const token = profile
+	const token = wallet
 		.tokens()
-		.selected()
-		.items()
+		.values()
 		.find((token) => token.token().address() === tokenContractAddress);
 
 	const ticker = token ? token.token().displaySymbol() : wallet.currency();
@@ -148,7 +156,7 @@ export const ReviewStep = ({ wallet, network }: ReviewStepProperties) => {
 											ticker={ticker}
 											value={amount}
 											decimals={token?.token().decimals()}
-											className="text-sm font-semibold break-all whitespace-normal md:text-base"
+											className="whitespace-normal break-all text-sm font-semibold md:text-base"
 										/>
 										<ExchangeCurrencyAmount
 											isTestnet={isTestnet}
@@ -160,10 +168,10 @@ export const ReviewStep = ({ wallet, network }: ReviewStepProperties) => {
 									{errors.amount && (
 										<div
 											data-testid="Input__addon-end"
-											className="divide-theme-secondary-300 text-theme-danger-500 dark:divide-theme-secondary-800 dim:divide-theme-dim-700 flex items-center divide-x"
+											className="flex items-center divide-x divide-theme-secondary-300 text-theme-danger-500 dim:divide-theme-dim-700 dark:divide-theme-secondary-800"
 										>
 											<div>
-												<Tooltip content={errors.amount.message} size="sm">
+												<Tooltip content={errors.amount.message as string} size="sm">
 													<span
 														data-errortext={errors.amount.message}
 														data-testid="Input__error"
@@ -184,7 +192,7 @@ export const ReviewStep = ({ wallet, network }: ReviewStepProperties) => {
 					</div>
 				</div>
 
-				<div className="border-theme-secondary-300 dark:border-theme-dark-700 dim:border-theme-dim-700 border-t px-3 pt-6 sm:border-none sm:px-0 sm:pt-0">
+				<div className="border-t border-theme-secondary-300 px-3 pt-6 dim:border-theme-dim-700 dark:border-theme-dark-700 sm:border-none sm:px-0 sm:pt-0">
 					{showFeeInput && (
 						<FormField name="fee" disableStateHints>
 							<FormLabel

@@ -1,9 +1,8 @@
 import React from "react";
-import { SubmitHandler, UseFormMethods } from "react-hook-form";
-import { FieldValues } from "react-hook-form/dist/types/fields";
+import { FieldValues, SubmitHandler, UseFormReturn } from "react-hook-form";
 
 export type FormProperties<T extends FieldValues = any> = {
 	onSubmit?: SubmitHandler<T>;
-	context: UseFormMethods<T>;
+	context: UseFormReturn<T>;
 	ref?: React.Ref<HTMLFormElement>;
 } & Omit<React.FormHTMLAttributes<Element>, "onSubmit">;

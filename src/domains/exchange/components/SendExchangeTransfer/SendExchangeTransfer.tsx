@@ -76,10 +76,12 @@ export const SendExchangeTransfer: React.FC<TransferProperties> = ({
 		const validate = async () => {
 			await form.trigger("amount");
 
-			if (form.errors.amount) {
+			const { error } = form.getFieldState("amount");
+
+			if (error) {
 				form.setError("senderAddress", {
-					message: form.errors.amount.message,
-					type: form.errors.amount.type,
+					message: error.message,
+					type: error.type,
 				});
 			}
 		};
@@ -210,7 +212,7 @@ export const SendExchangeTransfer: React.FC<TransferProperties> = ({
 			)}
 
 			<Form context={form} onSubmit={() => submit()}>
-				<div className="text-theme-text mt-4 space-y-4">
+				<div className="mt-4 space-y-4 text-theme-text">
 					{!errorMessage && (
 						<FormField name="senderAddress">
 							<FormLabel label={t("TRANSACTION.SENDER")} />

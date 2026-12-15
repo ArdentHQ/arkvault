@@ -53,12 +53,16 @@ export class LedgerMigrator {
 		this.#currentTransaction = undefined;
 	}
 
-	public migratePath(path: string, slip44: number, newIndex: number): string {
+	public migratePath(path: string, slip44: number, newAccountIndex: number): string {
 		const existingPath = BIP44.parse(path);
+		// Map ARK address index to new Eth account index.
+		// Example: m/44'/111'/0'/0/1 (addressIndex=1) to m/44'/60'/1'/0/0 (account=1)
 		return BIP44.stringify({
-			...existingPath,
+			account: newAccountIndex,
+			change: existingPath.change,
 			coinType: slip44,
-			index: newIndex,
+			index: 0,
+			purpose: existingPath.purpose,
 		});
 	}
 
@@ -126,7 +130,7 @@ export class LedgerMigrator {
 		// Start with the min path of the given list,
 		// and increment by 1 for the migrated addresses not to have gaps.
 		let currentIndex = BIP44.parse(migratingAddresses[0].path).addressIndex;
-		let firstRecipient: Contracts.IReadWriteWallet | undefined = undefined;
+		let firstRecipient: Contracts.IReadWriteWallet | undefined;
 
 		for (const { address, path } of migratingAddresses) {
 			const newPath =
@@ -162,6 +166,10 @@ export class LedgerMigrator {
 
 	public completedTransactions(): MigrationTransaction[] {
 		return this.transactions().filter((transaction) => transaction.isCompleted());
+	}
+
+	public isPendingCompletion(): boolean {
+		return this.transactions().length > 0 && this.transactions().length > this.completedTransactions().length;
 	}
 
 	public currentTransaction(): MigrationTransaction | undefined {
@@ -208,11 +216,11 @@ export class LedgerMigrator {
 			}
 
 			wallet.mutator().alias(wallet.generateAlias());
+			this.#profile.wallets().push(wallet);
 
 			if (this.#profile.wallets().has(oldWallet.id())) {
 				this.#profile.wallets().forget(oldWallet.id());
 			}
-			this.#profile.wallets().push(wallet);
 		}
 	}
 

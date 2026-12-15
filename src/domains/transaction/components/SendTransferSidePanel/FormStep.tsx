@@ -1,6 +1,6 @@
 import { Networks } from "@/app/lib/mainsail";
 import { Contracts } from "@/app/lib/profiles";
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { useFormContext } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { FormField, FormLabel } from "@/app/components/Form";
@@ -13,6 +13,10 @@ import { SelectAddressDropdown } from "@/domains/profile/components/SelectAddres
 import { useActiveNetwork } from "@/app/hooks/use-active-network";
 import { WalletToken } from "@/app/lib/profiles/wallet-token";
 import { getRecipientsFromDeeplink } from "./utils";
+import { SelectToken } from "@/domains/tokens/components/SelectToken";
+import { useTransferAssets } from "@/domains/transaction/hooks/use-send-transfer-assets";
+import { ContractAddressHint } from "@/domains/transaction/components/ContractAddressHint/ContractAddressHint";
+import cn from "classnames";
 
 export const FormStep = ({
 	network,
@@ -35,7 +39,9 @@ export const FormStep = ({
 }) => {
 	const { t } = useTranslation();
 
-	const { setValue, getValues, unregister } = useFormContext();
+	const { setValue, getValues, unregister, watch, trigger } = useFormContext();
+
+	const { amount, tokenContractAddress } = watch();
 
 	const { activeNetwork } = useActiveNetwork({ profile });
 
@@ -44,6 +50,8 @@ export const FormStep = ({
 	}, [unregister]);
 
 	const { recipients } = getValues();
+
+	const [isSingle, setIsSingle] = useState(recipients.length <= 1);
 
 	const handleSelectSender = async (address: string) => {
 		const sender = profile.wallets().findByAddressWithNetwork(address, network.id());
@@ -58,6 +66,15 @@ export const FormStep = ({
 		});
 	};
 
+	const selectedToken = tokens.find((token) => token.token().address() === tokenContractAddress);
+
+	const { assets } = useTransferAssets({
+		isSingle: recipients.length === 1,
+		profile,
+		selectedAsset: recipients.length > 0 ? tokenContractAddress : undefined,
+		tokens,
+	});
+
 	return (
 		<section data-testid="SendTransfer__form-step">
 			<div className="space-y-4">
@@ -66,19 +83,21 @@ export const FormStep = ({
 						<div className="mb-2 flex items-center justify-between">
 							<FormLabel
 								label={t("TRANSACTION.SENDER")}
-								className="text-theme-secondary-text hover:text-theme-primary-600! mb-0 text-sm leading-[17px] font-semibold sm:text-base sm:leading-5"
+								className="hover:text-theme-primary-600! mb-0 text-sm font-semibold leading-[17px] text-theme-secondary-text sm:text-base sm:leading-5"
 							/>
 							<Button
 								type="button"
 								variant="transparent"
-								className="text-theme-navy-600 block p-0 text-sm"
+								className="group block p-0 text-sm text-theme-navy-600 hover:text-theme-navy-700 dim:hover:text-theme-dim-navy-700 dark:hover:text-theme-dark-navy-500"
 								onClick={onScan}
 							>
 								<span className="hidden sm:block">
 									<Icon size="md" name="QRCode" />
 								</span>
 
-								<span>{t("TRANSACTION.PAGE_TRANSACTION_SEND.FORM_STEP.SCAN_FULL")}</span>
+								<span className="underline-offset-4 group-hover:underline">
+									{t("TRANSACTION.PAGE_TRANSACTION_SEND.FORM_STEP.SCAN_FULL")}
+								</span>
 							</Button>
 						</div>
 
@@ -97,6 +116,39 @@ export const FormStep = ({
 					</div>
 				</FormField>
 
+				<FormField name="asset">
+					<div className="relative block space-y-2">
+						<FormLabel>
+							<div>{t("COMMON.ASSET")}</div>
+						</FormLabel>
+						<SelectToken
+							disabled={!isSingle && recipients.length > 0 && tokenContractAddress}
+							className={cn({ "rounded-b-none focus-within:rounded hover:rounded": selectedToken })}
+							value={tokenContractAddress}
+							tokens={assets}
+							wallet={senderWallet}
+							onChange={({ value }) => {
+								const tokenAddress = value;
+
+								if (amount) {
+									void trigger("amount");
+								}
+
+								setValue("tokenContractAddress", tokenAddress, {
+									shouldDirty: true,
+									shouldValidate: true,
+								});
+							}}
+						/>
+					</div>
+					{selectedToken && senderWallet && (
+						<ContractAddressHint
+							token={selectedToken}
+							link={senderWallet.link().wallet(selectedToken.token().address())}
+						/>
+					)}
+				</FormField>
+
 				<div data-testid="recipient-address">
 					<AddRecipient
 						tokens={tokens}
@@ -107,6 +159,8 @@ export const FormStep = ({
 						profile={profile}
 						recipients={getRecipientsFromDeeplink(recipients, deeplinkProps)}
 						wallet={senderWallet}
+						isSingle={isSingle}
+						onIsSingleChange={setIsSingle}
 					/>
 				</div>
 			</div>

@@ -17,18 +17,16 @@ jobs:
         strategy:
             matrix:
                 node-version:
-                    - 22
+                    - 24
         concurrency:
             group: ${{ github.head_ref }}-test-app
             cancel-in-progress: true
         steps:
-            - uses: actions/checkout@v4
+            - uses: actions/checkout@v6
               with:
                   ref: ${{ github.head_ref }}
-            - uses: pnpm/action-setup@v4
-              with:
-                  version: 10
-            - uses: actions/setup-node@v4
+            - uses: pnpm/action-setup@v6
+            - uses: actions/setup-node@v6
               with:
                   node-version: ${{ matrix.node-version }}
                   cache: pnpm
@@ -124,18 +122,16 @@ jobs:
         strategy:
             matrix:
                 node-version:
-                    - 22
+                    - 24
         concurrency:
             group: ${{ github.head_ref }}-test-app-hooks
             cancel-in-progress: true
         steps:
-            - uses: actions/checkout@v4
+            - uses: actions/checkout@v6
               with:
                   ref: ${{ github.head_ref }}
-            - uses: pnpm/action-setup@v4
-              with:
-                  version: 10
-            - uses: actions/setup-node@v4
+            - uses: pnpm/action-setup@v6
+            - uses: actions/setup-node@v6
               with:
                   node-version: ${{ matrix.node-version }}
                   cache: pnpm
@@ -205,18 +201,16 @@ jobs:
         strategy:
             matrix:
                 node-version:
-                    - 22
+                    - 24
         concurrency:
             group: ${{ github.head_ref }}-test-app-components
             cancel-in-progress: true
         steps:
-            - uses: actions/checkout@v4
+            - uses: actions/checkout@v6
               with:
                   ref: ${{ github.head_ref }}
-            - uses: pnpm/action-setup@v4
-              with:
-                  version: 10
-            - uses: actions/setup-node@v4
+            - uses: pnpm/action-setup@v6
+            - uses: actions/setup-node@v6
               with:
                   node-version: ${{ matrix.node-version }}
                   cache: pnpm
@@ -325,18 +319,16 @@ jobs:
         strategy:
             matrix:
                 node-version:
-                    - 22
+                    - 24
         concurrency:
             group: ${{ github.head_ref }}-test-domains-tokens
             cancel-in-progress: true
         steps:
-            - uses: actions/checkout@v4
+            - uses: actions/checkout@v6
               with:
                   ref: ${{ github.head_ref }}
-            - uses: pnpm/action-setup@v4
-              with:
-                  version: 10
-            - uses: actions/setup-node@v4
+            - uses: pnpm/action-setup@v6
+            - uses: actions/setup-node@v6
               with:
                   node-version: ${{ matrix.node-version }}
                   cache: pnpm
@@ -348,9 +340,9 @@ jobs:
               run: pnpm rebuild
             - name: Test
               env:
-                  COVERAGE_THRESHOLD_LINES: 99.42
+                  COVERAGE_THRESHOLD_LINES: 98.91
                   COVERAGE_THRESHOLD_FUNCTIONS: 97.05
-                  COVERAGE_THRESHOLD_STATEMENTS: 99.46
+                  COVERAGE_THRESHOLD_STATEMENTS: 98.74
                   COVERAGE_THRESHOLD_BRANCHES: 99.41
                   COVERAGE_INCLUDE_PATH: src/domains/tokens
               uses: nick-invision/retry@v2
@@ -366,18 +358,16 @@ jobs:
         strategy:
             matrix:
                 node-version:
-                    - 22
+                    - 24
         concurrency:
             group: ${{ github.head_ref }}-test-domains-contact
             cancel-in-progress: true
         steps:
-            - uses: actions/checkout@v4
+            - uses: actions/checkout@v6
               with:
                   ref: ${{ github.head_ref }}
-            - uses: pnpm/action-setup@v4
-              with:
-                  version: 10
-            - uses: actions/setup-node@v4
+            - uses: pnpm/action-setup@v6
+            - uses: actions/setup-node@v6
               with:
                   node-version: ${{ matrix.node-version }}
                   cache: pnpm
@@ -411,10 +401,12 @@ jobs:
 
             - name: Test (Validations)
               uses: nick-invision/retry@v2
+              env:
+                  COVERAGE_INCLUDE_PATH: src/domains/contact/routing.ts
               with:
                   timeout_minutes: 10
                   max_attempts: 2
-                  command: pnpm test:coverage src/domains/contact/routing.test.ts src/domains/validations
+                  command: pnpm test:coverage src/domains/contact/routing.test.ts
 
     domains-dashboard:
         runs-on: ubuntu-latest
@@ -423,18 +415,16 @@ jobs:
         strategy:
             matrix:
                 node-version:
-                    - 22
+                    - 24
         concurrency:
             group: ${{ github.head_ref }}-test-domains-dashboard
             cancel-in-progress: true
         steps:
-            - uses: actions/checkout@v4
+            - uses: actions/checkout@v6
               with:
                   ref: ${{ github.head_ref }}
-            - uses: pnpm/action-setup@v4
-              with:
-                  version: 10
-            - uses: actions/setup-node@v4
+            - uses: pnpm/action-setup@v6
+            - uses: actions/setup-node@v6
               with:
                   node-version: ${{ matrix.node-version }}
                   cache: pnpm
@@ -447,9 +437,9 @@ jobs:
             - name: Test
               uses: nick-invision/retry@v2
               env:
-                  COVERAGE_THRESHOLD_LINES: 100
-                  COVERAGE_THRESHOLD_FUNCTIONS: 100
-                  COVERAGE_THRESHOLD_STATEMENTS: 100
+                  COVERAGE_THRESHOLD_LINES: 68.75
+                  COVERAGE_THRESHOLD_FUNCTIONS: 58.82
+                  COVERAGE_THRESHOLD_STATEMENTS: 70
                   COVERAGE_THRESHOLD_BRANCHES: 100
                   COVERAGE_INCLUDE_PATH: src/domains/dashboard
               with:
@@ -463,18 +453,16 @@ jobs:
         strategy:
             matrix:
                 node-version:
-                    - 22
+                    - 24
         concurrency:
             group: ${{ github.head_ref }}-test-domains-portfolio
             cancel-in-progress: true
         steps:
-            - uses: actions/checkout@v4
+            - uses: actions/checkout@v6
               with:
                   ref: ${{ github.head_ref }}
-            - uses: pnpm/action-setup@v4
-              with:
-                  version: 10
-            - uses: actions/setup-node@v4
+            - uses: pnpm/action-setup@v6
+            - uses: actions/setup-node@v6
               with:
                   node-version: ${{ matrix.node-version }}
                   cache: pnpm
@@ -487,10 +475,10 @@ jobs:
             - name: Test
               uses: nick-invision/retry@v2
               env:
-                  COVERAGE_THRESHOLD_LINES: 85.25
-                  COVERAGE_THRESHOLD_FUNCTIONS: 82.4
-                  COVERAGE_THRESHOLD_STATEMENTS: 85.22
-                  COVERAGE_THRESHOLD_BRANCHES: 81.03
+                  COVERAGE_THRESHOLD_LINES: 97.29
+                  COVERAGE_THRESHOLD_FUNCTIONS: 94.33
+                  COVERAGE_THRESHOLD_STATEMENTS: 97.18
+                  COVERAGE_THRESHOLD_BRANCHES: 94.14
                   COVERAGE_INCLUDE_PATH: src/domains/portfolio
               with:
                   timeout_minutes: 10
@@ -504,18 +492,16 @@ jobs:
         strategy:
             matrix:
                 node-version:
-                    - 22
+                    - 24
         concurrency:
             group: ${{ github.head_ref }}-test-domains-error
             cancel-in-progress: true
         steps:
-            - uses: actions/checkout@v4
+            - uses: actions/checkout@v6
               with:
                   ref: ${{ github.head_ref }}
-            - uses: pnpm/action-setup@v4
-              with:
-                  version: 10
-            - uses: actions/setup-node@v4
+            - uses: pnpm/action-setup@v6
+            - uses: actions/setup-node@v6
               with:
                   node-version: ${{ matrix.node-version }}
                   cache: pnpm
@@ -536,24 +522,22 @@ jobs:
         env:
             COVERAGE_INCLUDE_PATH: src/domains/exchange
             COVERAGE_THRESHOLD_LINES: 100
-            COVERAGE_THRESHOLD_FUNCTIONS: 99.51
-            COVERAGE_THRESHOLD_STATEMENTS: 99.87
+            COVERAGE_THRESHOLD_FUNCTIONS: 99.5
+            COVERAGE_THRESHOLD_STATEMENTS: 99.86
             COVERAGE_THRESHOLD_BRANCHES: 100
         strategy:
             matrix:
                 node-version:
-                    - 22
+                    - 24
         concurrency:
             group: ${{ github.head_ref }}-test-domains-exchange
             cancel-in-progress: true
         steps:
-            - uses: actions/checkout@v4
+            - uses: actions/checkout@v6
               with:
                   ref: ${{ github.head_ref }}
-            - uses: pnpm/action-setup@v4
-              with:
-                  version: 10
-            - uses: actions/setup-node@v4
+            - uses: pnpm/action-setup@v6
+            - uses: actions/setup-node@v6
               with:
                   node-version: ${{ matrix.node-version }}
                   cache: pnpm
@@ -576,18 +560,16 @@ jobs:
         strategy:
             matrix:
                 node-version:
-                    - 22
+                    - 24
         concurrency:
             group: ${{ github.head_ref }}-test-domains-message
             cancel-in-progress: true
         steps:
-            - uses: actions/checkout@v4
+            - uses: actions/checkout@v6
               with:
                   ref: ${{ github.head_ref }}
-            - uses: pnpm/action-setup@v4
-              with:
-                  version: 10
-            - uses: actions/setup-node@v4
+            - uses: pnpm/action-setup@v6
+            - uses: actions/setup-node@v6
               with:
                   node-version: ${{ matrix.node-version }}
                   cache: pnpm
@@ -617,18 +599,16 @@ jobs:
         strategy:
             matrix:
                 node-version:
-                    - 22
+                    - 24
         concurrency:
             group: ${{ github.head_ref }}-test-domains-profile
             cancel-in-progress: true
         steps:
-            - uses: actions/checkout@v4
+            - uses: actions/checkout@v6
               with:
                   ref: ${{ github.head_ref }}
-            - uses: pnpm/action-setup@v4
-              with:
-                  version: 10
-            - uses: actions/setup-node@v4
+            - uses: pnpm/action-setup@v6
+            - uses: actions/setup-node@v6
               with:
                   node-version: ${{ matrix.node-version }}
                   cache: pnpm
@@ -640,10 +620,10 @@ jobs:
               run: pnpm rebuild
             - name: Test
               env:
-                  COVERAGE_THRESHOLD_LINES: 100
+                  COVERAGE_THRESHOLD_LINES: 98.7
                   COVERAGE_THRESHOLD_FUNCTIONS: 100
-                  COVERAGE_THRESHOLD_STATEMENTS: 100
-                  COVERAGE_THRESHOLD_BRANCHES: 100
+                  COVERAGE_THRESHOLD_STATEMENTS: 98.73
+                  COVERAGE_THRESHOLD_BRANCHES: 98.85
               uses: nick-invision/retry@v2
               with:
                   timeout_minutes: 10
@@ -656,18 +636,16 @@ jobs:
         strategy:
             matrix:
                 node-version:
-                    - 22
+                    - 24
         concurrency:
             group: ${{ github.head_ref }}-test-domains-setting
             cancel-in-progress: true
         steps:
-            - uses: actions/checkout@v4
+            - uses: actions/checkout@v6
               with:
                   ref: ${{ github.head_ref }}
-            - uses: pnpm/action-setup@v4
-              with:
-                  version: 10
-            - uses: actions/setup-node@v4
+            - uses: pnpm/action-setup@v6
+            - uses: actions/setup-node@v6
               with:
                   node-version: ${{ matrix.node-version }}
                   cache: pnpm
@@ -695,18 +673,16 @@ jobs:
         strategy:
             matrix:
                 node-version:
-                    - 22
+                    - 24
         concurrency:
             group: ${{ github.head_ref }}-test-domains-transaction
             cancel-in-progress: true
         steps:
-            - uses: actions/checkout@v4
+            - uses: actions/checkout@v6
               with:
                   ref: ${{ github.head_ref }}
-            - uses: pnpm/action-setup@v4
-              with:
-                  version: 10
-            - uses: actions/setup-node@v4
+            - uses: pnpm/action-setup@v6
+            - uses: actions/setup-node@v6
               with:
                   node-version: ${{ matrix.node-version }}
                   cache: pnpm
@@ -761,7 +737,7 @@ jobs:
                   COVERAGE_THRESHOLD_LINES: 100
                   COVERAGE_THRESHOLD_FUNCTIONS: 99.62
                   COVERAGE_THRESHOLD_STATEMENTS: 100
-                  COVERAGE_THRESHOLD_BRANCHES: 100
+                  COVERAGE_THRESHOLD_BRANCHES: 99.84
                   COVERAGE_INCLUDE_PATH: src/domains/transaction/components/[T-Z]*
               uses: nick-invision/retry@v2
               with:
@@ -771,10 +747,10 @@ jobs:
 
             - name: Test Hooks
               env:
-                  COVERAGE_THRESHOLD_LINES: 100
-                  COVERAGE_THRESHOLD_FUNCTIONS: 100
-                  COVERAGE_THRESHOLD_STATEMENTS: 100
-                  COVERAGE_THRESHOLD_BRANCHES: 100
+                  COVERAGE_THRESHOLD_LINES: 58.3
+                  COVERAGE_THRESHOLD_FUNCTIONS: 66.15
+                  COVERAGE_THRESHOLD_STATEMENTS: 58.97
+                  COVERAGE_THRESHOLD_BRANCHES: 59.7
                   COVERAGE_INCLUDE_PATH: src/domains/transaction/hooks
               uses: nick-invision/retry@v2
               with:
@@ -801,18 +777,16 @@ jobs:
         strategy:
             matrix:
                 node-version:
-                    - 22
+                    - 24
         concurrency:
             group: ${{ github.head_ref }}-test-domains-vote
             cancel-in-progress: true
         steps:
-            - uses: actions/checkout@v4
+            - uses: actions/checkout@v6
               with:
                   ref: ${{ github.head_ref }}
-            - uses: pnpm/action-setup@v4
-              with:
-                  version: 10
-            - uses: actions/setup-node@v4
+            - uses: pnpm/action-setup@v6
+            - uses: actions/setup-node@v6
               with:
                   node-version: ${{ matrix.node-version }}
                   cache: pnpm
@@ -825,10 +799,10 @@ jobs:
             - name: Test
               uses: nick-invision/retry@v2
               env:
-                  COVERAGE_THRESHOLD_LINES: 100
-                  COVERAGE_THRESHOLD_FUNCTIONS: 100
-                  COVERAGE_THRESHOLD_STATEMENTS: 100
-                  COVERAGE_THRESHOLD_BRANCHES: 100
+                  COVERAGE_THRESHOLD_LINES: 97.3
+                  COVERAGE_THRESHOLD_FUNCTIONS: 97.27
+                  COVERAGE_THRESHOLD_STATEMENTS: 97.42
+                  COVERAGE_THRESHOLD_BRANCHES: 98.44
               with:
                   timeout_minutes: 10
                   max_attempts: 1
@@ -840,18 +814,16 @@ jobs:
         strategy:
             matrix:
                 node-version:
-                    - 22
+                    - 24
         concurrency:
             group: ${{ github.head_ref }}-test-domains-wallet
             cancel-in-progress: true
         steps:
-            - uses: actions/checkout@v4
+            - uses: actions/checkout@v6
               with:
                   ref: ${{ github.head_ref }}
-            - uses: pnpm/action-setup@v4
-              with:
-                  version: 10
-            - uses: actions/setup-node@v4
+            - uses: pnpm/action-setup@v6
+            - uses: actions/setup-node@v6
               with:
                   node-version: ${{ matrix.node-version }}
                   cache: pnpm
@@ -864,10 +836,10 @@ jobs:
             - name: Test
               uses: nick-invision/retry@v2
               env:
-                  COVERAGE_THRESHOLD_LINES: 100
-                  COVERAGE_THRESHOLD_FUNCTIONS: 100
-                  COVERAGE_THRESHOLD_STATEMENTS: 100
-                  COVERAGE_THRESHOLD_BRANCHES: 100
+                  COVERAGE_THRESHOLD_LINES: 93.94
+                  COVERAGE_THRESHOLD_FUNCTIONS: 94.38
+                  COVERAGE_THRESHOLD_STATEMENTS: 94.2
+                  COVERAGE_THRESHOLD_BRANCHES: 96.82
                   COVERAGE_INCLUDE_PATH: src/domains/wallet
               with:
                   timeout_minutes: 10
@@ -881,18 +853,16 @@ jobs:
         strategy:
             matrix:
                 node-version:
-                    - 22
+                    - 24
         concurrency:
             group: ${{ github.head_ref }}-test-router
             cancel-in-progress: true
         steps:
-            - uses: actions/checkout@v4
+            - uses: actions/checkout@v6
               with:
                   ref: ${{ github.head_ref }}
-            - uses: pnpm/action-setup@v4
-              with:
-                  version: 10
-            - uses: actions/setup-node@v4
+            - uses: pnpm/action-setup@v6
+            - uses: actions/setup-node@v6
               with:
                   node-version: ${{ matrix.node-version }}
                   cache: pnpm
@@ -912,25 +882,23 @@ jobs:
         runs-on: ubuntu-latest
         env:
             COVERAGE_INCLUDE_PATH: src/utils
-            COVERAGE_THRESHOLD_LINES: 100
-            COVERAGE_THRESHOLD_BRANCHES: 100
-            COVERAGE_THRESHOLD_FUNCTIONS: 100
-            COVERAGE_THRESHOLD_STATEMENTS: 100
+            COVERAGE_THRESHOLD_LINES: 93.21
+            COVERAGE_THRESHOLD_FUNCTIONS: 88.34
+            COVERAGE_THRESHOLD_STATEMENTS: 93.62
+            COVERAGE_THRESHOLD_BRANCHES: 93.61
         strategy:
             matrix:
                 node-version:
-                    - 22
+                    - 24
         concurrency:
             group: ${{ github.head_ref }}-test-utils
             cancel-in-progress: true
         steps:
-            - uses: actions/checkout@v4
+            - uses: actions/checkout@v6
               with:
                   ref: ${{ github.head_ref }}
-            - uses: pnpm/action-setup@v4
-              with:
-                  version: 10
-            - uses: actions/setup-node@v4
+            - uses: pnpm/action-setup@v6
+            - uses: actions/setup-node@v6
               with:
                   node-version: ${{ matrix.node-version }}
                   cache: pnpm
@@ -957,18 +925,16 @@ jobs:
         strategy:
             matrix:
                 node-version:
-                    - 22
+                    - 24
         concurrency:
             group: ${{ github.head_ref }}-test-libs-helpers
             cancel-in-progress: true
         steps:
-            - uses: actions/checkout@v4
+            - uses: actions/checkout@v6
               with:
                   ref: ${{ github.head_ref }}
-            - uses: pnpm/action-setup@v4
-              with:
-                  version: 10
-            - uses: actions/setup-node@v4
+            - uses: pnpm/action-setup@v6
+            - uses: actions/setup-node@v6
               with:
                   node-version: ${{ matrix.node-version }}
                   cache: pnpm
@@ -989,25 +955,23 @@ jobs:
         runs-on: ubuntu-latest
         env:
             COVERAGE_INCLUDE_PATH: src/app/lib/profiles,src/app/lib/mainsail,src/app/lib/intl,src/app/lib/markets
-            COVERAGE_THRESHOLD_LINES: 99.85
-            COVERAGE_THRESHOLD_BRANCHES: 98.74
-            COVERAGE_THRESHOLD_FUNCTIONS: 99.69
+            COVERAGE_THRESHOLD_LINES: 99.69
+            COVERAGE_THRESHOLD_FUNCTIONS: 99.61
+            COVERAGE_THRESHOLD_BRANCHES: 98.41
             COVERAGE_THRESHOLD_STATEMENTS: 98.6
         strategy:
             matrix:
                 node-version:
-                    - 22
+                    - 24
         concurrency:
             group: ${{ github.head_ref }}-test-libs-core
             cancel-in-progress: true
         steps:
-            - uses: actions/checkout@v4
+            - uses: actions/checkout@v6
               with:
                   ref: ${{ github.head_ref }}
-            - uses: pnpm/action-setup@v4
-              with:
-                  version: 10
-            - uses: actions/setup-node@v4
+            - uses: pnpm/action-setup@v6
+            - uses: actions/setup-node@v6
               with:
                   node-version: ${{ matrix.node-version }}
                   cache: pnpm

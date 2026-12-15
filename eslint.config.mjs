@@ -14,6 +14,7 @@ import sortImportsEs6Autofix from "eslint-plugin-sort-imports-es6-autofix";
 import sortKeysFix from "eslint-plugin-sort-keys-fix";
 import importAlias from "eslint-plugin-import-alias";
 import globals from "globals";
+import { fixupPluginRules } from "@eslint/compat";
 
 export default [
 	{
@@ -23,6 +24,7 @@ export default [
 			parserOptions: {
 				ecmaFeatures: { jsx: true },
 				ecmaVersion: "latest",
+				jsxPragma: "React",
 				sourceType: "module",
 				project: "./tsconfig.eslint.json",
 				tsconfigRootDir: new URL(".", import.meta.url).pathname,
@@ -37,7 +39,7 @@ export default [
 			},
 		},
 		settings: {
-			react: { version: "detect" },
+			react: { version: "19.2" },
 		},
 		plugins: {
 			"@typescript-eslint": tseslint.plugin,
@@ -52,8 +54,8 @@ export default [
 			"unused-imports": unusedImports,
 			"simple-import-sort": simpleImportSort,
 			"sort-imports-es6-autofix": sortImportsEs6Autofix,
-			"sort-keys-fix": sortKeysFix,
-			"import-alias": importAlias,
+			"sort-keys-fix": fixupPluginRules(sortKeysFix),
+			"import-alias": fixupPluginRules(importAlias),
 		},
 		rules: {
 			...js.configs.recommended.rules,
@@ -99,6 +101,8 @@ export default [
 			"no-unneeded-ternary": "error",
 			"no-unused-expressions": "off",
 			"no-unused-vars": "off",
+			"no-useless-assignment": "off",
+			"preserve-caught-error": "off",
 			"prefer-const": ["warn", { destructuring: "all" }],
 			"prettier/prettier": ["off", { endOfLine: "auto" }],
 			"promise/param-names": "warn",
@@ -142,7 +146,7 @@ export default [
 			"unicorn/import-style": "error",
 			"unicorn/no-abusive-eslint-disable": "error",
 			"unicorn/no-array-callback-reference": "warn",
-			"unicorn/no-array-for-each": "error",
+			"unicorn/no-for-each": "error",
 			"unicorn/no-array-method-this-argument": "warn",
 			"unicorn/no-array-reduce": "error",
 			"unicorn/no-await-expression-member": "error",
@@ -160,7 +164,7 @@ export default [
 			"unicorn/prefer-string-slice": "error",
 			"unicorn/prefer-ternary": "off",
 			"unicorn/prefer-top-level-await": "error",
-			"unicorn/prevent-abbreviations": ["error", { ignore: [{}, "i18n", "e2e"] }],
+			"unicorn/name-replacements": ["error", { ignore: [{}, "i18n", "e2e"] }],
 			"unicorn/prefer-blob-reading-methods": "warn",
 		},
 	},
@@ -169,6 +173,12 @@ export default [
 		rules: {
 			"@typescript-eslint/no-unused-vars": "off",
 			"unicorn/no-empty-file": "off",
+		},
+	},
+	{
+		files: ["**/*.test.{ts,tsx}"],
+		rules: {
+			"unicorn/consistent-function-scoping": "off",
 		},
 	},
 	{

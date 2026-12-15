@@ -32,10 +32,7 @@ export const ViewingAddressInfo = ({
 
 		return (
 			<Address
-				alignment="center"
 				walletName={alias}
-				truncateOnTable
-				maxNameChars={20}
 				walletNameClass={cn("text-sm leading-[17px] sm:text-base sm:leading-5", {
 					"text-theme-primary-600 dark:text-theme-dark-navy-400 dim:text-theme-dim-navy-600":
 						availableWallets > 1,
@@ -45,7 +42,7 @@ export const ViewingAddressInfo = ({
 	}
 
 	return (
-		<div className="text-theme-primary-600 dark:text-theme-dark-navy-400 dim:text-theme-dim-navy-600 text-sm leading-[17px] font-semibold sm:text-base sm:leading-5">
+		<div className="text-sm font-semibold leading-[17px] text-theme-primary-600 dim:text-theme-dim-navy-600 dark:text-theme-dark-navy-400 sm:text-base sm:leading-5">
 			{t("COMMON.MULTIPLE_ADDRESSES", {
 				count: wallets.length,
 			})}

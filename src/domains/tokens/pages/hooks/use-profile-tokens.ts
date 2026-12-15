@@ -157,11 +157,29 @@ export const useProfileTokens = ({ profile, wallets, limit = 30 }: ProfileTokens
 
 	const hasEmptyResults = useMemo(() => tokens.length === 0 && !isLoadingTokens, [isLoadingTokens, tokens.length]);
 
-	const reload = useCallback(async () => {
-		setIsReloading(true);
-		await profile.tokens().sync();
-		setIsReloading(false);
-	}, [profile]);
+	const reload = useCallback(
+		async (address?: string) => {
+			setIsReloading(true);
+
+			if (address) {
+				const refreshedToken = await profile.tokens().syncOne(address);
+				if (refreshedToken) {
+					setState((state) => ({
+						...state,
+						tokens: state.tokens.map((existingToken) =>
+							existingToken.token().address() === address ? refreshedToken : existingToken,
+						),
+					}));
+				}
+				setIsReloading(false);
+				return refreshedToken;
+			}
+
+			await profile.tokens().sync();
+			setIsReloading(false);
+		},
+		[profile],
+	);
 
 	return {
 		fetchMore,

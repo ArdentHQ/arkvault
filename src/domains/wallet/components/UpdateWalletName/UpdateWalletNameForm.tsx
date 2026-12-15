@@ -12,8 +12,8 @@ import { WalletSetting } from "@/app/lib/profiles/wallet.enum";
 import { twMerge } from "tailwind-merge";
 
 export interface UpdateWalletNameProperties {
-	onAfterSave: () => void;
-	onCancel: () => void;
+	onAfterSave?: () => void;
+	onCancel?: () => void;
 	profile: Contracts.IProfile;
 	wallet: Contracts.IReadWriteWallet;
 	children?: ReactElement;
@@ -55,7 +55,7 @@ export const UpdateWalletNameForm = ({
 		wallet.mutator().alias(name);
 		await persist();
 
-		onAfterSave();
+		onAfterSave?.();
 	};
 
 	return (
@@ -66,15 +66,15 @@ export const UpdateWalletNameForm = ({
 					<Input
 						autoFocus
 						errorMessage={errors.name?.message}
-						isInvalid={!isValid}
+						isInvalid={!!errors.name}
 						data-testid="UpdateWalletName__input"
-						ref={register(aliasValidation)}
+						{...register("name", aliasValidation)}
 					/>
 				</div>
 			</FormField>
 
 			{children || (
-				<div className="border-theme-secondary-300 dark:border-theme-dark-700 dim:border-theme-dim-700 modal-footer -mx-6 px-6 sm:border-t">
+				<div className="modal-footer">
 					<FormButtons>
 						<Button data-testid="UpdateWalletName__cancel" variant="secondary" onClick={onCancel}>
 							{t("COMMON.CANCEL")}

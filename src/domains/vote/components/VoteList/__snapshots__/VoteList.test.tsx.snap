@@ -6,68 +6,92 @@ exports[`VoteList > should render in lg 1`] = `
     class="-my-2 flex-1"
   >
     <div
-      class="border-theme-secondary-300 dark:border-theme-secondary-800 flex items-center border-b border-dashed py-4 last:border-b-0"
+      class="flex items-center border-b border-dashed border-theme-secondary-300 py-4 last:border-b-0 dark:border-theme-secondary-800"
     >
       <div
         class="w-28 flex-1"
       >
         <div
-          class="flex overflow-hidden whitespace-nowrap items-center space-x-2 w-full"
+          class="flex w-full min-w-0 items-center overflow-hidden whitespace-nowrap"
         >
-          <span>
-            <span>
-              <span
-                class="no-ligatures min-w-0 overflow-hidden text-theme-text font-semibold text-base"
-                data-testid="Address__address"
-              >
-                0xB8Be76b31E402a2D89294Aa107056484Bef94362
+          <div
+            class="min-w-0 shrink-0 grow basis-0"
+          >
+            <span
+              class="block w-full"
+            >
+              <span>
+                <span>
+                  <span
+                    class="no-ligatures block w-full overflow-hidden text-ellipsis whitespace-nowrap font-semibold text-base text-theme-text"
+                    data-testid="Address__address"
+                  >
+                    0xB8Be76b31E402a2D89294Aa107056484Bef94362
+                  </span>
+                </span>
               </span>
             </span>
-          </span>
+          </div>
         </div>
       </div>
     </div>
     <div
-      class="border-theme-secondary-300 dark:border-theme-secondary-800 flex items-center border-b border-dashed py-4 last:border-b-0"
+      class="flex items-center border-b border-dashed border-theme-secondary-300 py-4 last:border-b-0 dark:border-theme-secondary-800"
     >
       <div
         class="w-28 flex-1"
       >
         <div
-          class="flex overflow-hidden whitespace-nowrap items-center space-x-2 w-full"
+          class="flex w-full min-w-0 items-center overflow-hidden whitespace-nowrap"
         >
-          <span>
-            <span>
-              <span
-                class="no-ligatures min-w-0 overflow-hidden text-theme-text font-semibold text-base"
-                data-testid="Address__address"
-              >
-                0x03BC306C369A55c0336EB003bB07F29E5c150F36
+          <div
+            class="min-w-0 shrink-0 grow basis-0"
+          >
+            <span
+              class="block w-full"
+            >
+              <span>
+                <span>
+                  <span
+                    class="no-ligatures block w-full overflow-hidden text-ellipsis whitespace-nowrap font-semibold text-base text-theme-text"
+                    data-testid="Address__address"
+                  >
+                    0x03BC306C369A55c0336EB003bB07F29E5c150F36
+                  </span>
+                </span>
               </span>
             </span>
-          </span>
+          </div>
         </div>
       </div>
     </div>
     <div
-      class="border-theme-secondary-300 dark:border-theme-secondary-800 flex items-center border-b border-dashed py-4 last:border-b-0"
+      class="flex items-center border-b border-dashed border-theme-secondary-300 py-4 last:border-b-0 dark:border-theme-secondary-800"
     >
       <div
         class="w-28 flex-1"
       >
         <div
-          class="flex overflow-hidden whitespace-nowrap items-center space-x-2 w-full"
+          class="flex w-full min-w-0 items-center overflow-hidden whitespace-nowrap"
         >
-          <span>
-            <span>
-              <span
-                class="no-ligatures min-w-0 overflow-hidden text-theme-text font-semibold text-base"
-                data-testid="Address__address"
-              >
-                0x56F925416Ef2725646442D5E0150088bd7202aCd
+          <div
+            class="min-w-0 shrink-0 grow basis-0"
+          >
+            <span
+              class="block w-full"
+            >
+              <span>
+                <span>
+                  <span
+                    class="no-ligatures block w-full overflow-hidden text-ellipsis whitespace-nowrap font-semibold text-base text-theme-text"
+                    data-testid="Address__address"
+                  >
+                    0x56F925416Ef2725646442D5E0150088bd7202aCd
+                  </span>
+                </span>
               </span>
             </span>
-          </span>
+          </div>
         </div>
       </div>
     </div>
@@ -81,68 +105,92 @@ exports[`VoteList > should render in md 1`] = `
     class="-my-2 flex-1"
   >
     <div
-      class="border-theme-secondary-300 dark:border-theme-secondary-800 flex items-center border-b border-dashed py-4 last:border-b-0"
+      class="flex items-center border-b border-dashed border-theme-secondary-300 py-4 last:border-b-0 dark:border-theme-secondary-800"
     >
       <div
         class="w-28 flex-1"
       >
         <div
-          class="flex overflow-hidden whitespace-nowrap items-center space-x-2 w-full"
+          class="flex w-full min-w-0 items-center overflow-hidden whitespace-nowrap"
         >
-          <span>
-            <span>
-              <span
-                class="no-ligatures min-w-0 overflow-hidden text-theme-text font-semibold text-base"
-                data-testid="Address__address"
-              >
-                0xB8Be76b31E402a2D89294Aa107056484Bef94362
+          <div
+            class="min-w-0 shrink-0 grow basis-0"
+          >
+            <span
+              class="block w-full"
+            >
+              <span>
+                <span>
+                  <span
+                    class="no-ligatures block w-full overflow-hidden text-ellipsis whitespace-nowrap font-semibold text-base text-theme-text"
+                    data-testid="Address__address"
+                  >
+                    0xB8Be76b31E402a2D89294Aa107056484Bef94362
+                  </span>
+                </span>
               </span>
             </span>
-          </span>
+          </div>
         </div>
       </div>
     </div>
     <div
-      class="border-theme-secondary-300 dark:border-theme-secondary-800 flex items-center border-b border-dashed py-4 last:border-b-0"
+      class="flex items-center border-b border-dashed border-theme-secondary-300 py-4 last:border-b-0 dark:border-theme-secondary-800"
     >
       <div
         class="w-28 flex-1"
       >
         <div
-          class="flex overflow-hidden whitespace-nowrap items-center space-x-2 w-full"
+          class="flex w-full min-w-0 items-center overflow-hidden whitespace-nowrap"
         >
-          <span>
-            <span>
-              <span
-                class="no-ligatures min-w-0 overflow-hidden text-theme-text font-semibold text-base"
-                data-testid="Address__address"
-              >
-                0x03BC306C369A55c0336EB003bB07F29E5c150F36
+          <div
+            class="min-w-0 shrink-0 grow basis-0"
+          >
+            <span
+              class="block w-full"
+            >
+              <span>
+                <span>
+                  <span
+                    class="no-ligatures block w-full overflow-hidden text-ellipsis whitespace-nowrap font-semibold text-base text-theme-text"
+                    data-testid="Address__address"
+                  >
+                    0x03BC306C369A55c0336EB003bB07F29E5c150F36
+                  </span>
+                </span>
               </span>
             </span>
-          </span>
+          </div>
         </div>
       </div>
     </div>
     <div
-      class="border-theme-secondary-300 dark:border-theme-secondary-800 flex items-center border-b border-dashed py-4 last:border-b-0"
+      class="flex items-center border-b border-dashed border-theme-secondary-300 py-4 last:border-b-0 dark:border-theme-secondary-800"
     >
       <div
         class="w-28 flex-1"
       >
         <div
-          class="flex overflow-hidden whitespace-nowrap items-center space-x-2 w-full"
+          class="flex w-full min-w-0 items-center overflow-hidden whitespace-nowrap"
         >
-          <span>
-            <span>
-              <span
-                class="no-ligatures min-w-0 overflow-hidden text-theme-text font-semibold text-base"
-                data-testid="Address__address"
-              >
-                0x56F925416Ef2725646442D5E0150088bd7202aCd
+          <div
+            class="min-w-0 shrink-0 grow basis-0"
+          >
+            <span
+              class="block w-full"
+            >
+              <span>
+                <span>
+                  <span
+                    class="no-ligatures block w-full overflow-hidden text-ellipsis whitespace-nowrap font-semibold text-base text-theme-text"
+                    data-testid="Address__address"
+                  >
+                    0x56F925416Ef2725646442D5E0150088bd7202aCd
+                  </span>
+                </span>
               </span>
             </span>
-          </span>
+          </div>
         </div>
       </div>
     </div>
@@ -156,68 +204,92 @@ exports[`VoteList > should render in sm 1`] = `
     class="-my-2 flex-1"
   >
     <div
-      class="border-theme-secondary-300 dark:border-theme-secondary-800 relative flex items-center justify-end space-x-4 border-b border-dashed py-4 pt-0 pb-0 last:border-b-0 md:pt-4 md:pb-4"
+      class="relative flex items-center justify-end space-x-4 border-b border-dashed border-theme-secondary-300 py-4 pb-0 pt-0 last:border-b-0 dark:border-theme-secondary-800 md:pb-4 md:pt-4"
     >
       <div
         class="w-0 flex-1 text-right md:text-left"
       >
         <div
-          class="flex overflow-hidden whitespace-nowrap items-center space-x-2 w-full justify-end"
+          class="flex w-full min-w-0 items-center overflow-hidden whitespace-nowrap justify-end text-right"
         >
-          <span>
-            <span>
-              <span
-                class="no-ligatures min-w-0 overflow-hidden text-theme-text font-semibold text-base"
-                data-testid="Address__address"
-              >
-                0xB8Be76b31E402a2D89294Aa107056484Bef94362
+          <div
+            class="min-w-0 shrink-0 grow basis-0"
+          >
+            <span
+              class="block w-full"
+            >
+              <span>
+                <span>
+                  <span
+                    class="no-ligatures block w-full overflow-hidden text-ellipsis whitespace-nowrap font-semibold text-base text-theme-text"
+                    data-testid="Address__address"
+                  >
+                    0xB8Be76b31E402a2D89294Aa107056484Bef94362
+                  </span>
+                </span>
               </span>
             </span>
-          </span>
+          </div>
         </div>
       </div>
     </div>
     <div
-      class="border-theme-secondary-300 dark:border-theme-secondary-800 relative flex items-center justify-end space-x-4 border-b border-dashed py-4 pt-0 pb-0 last:border-b-0 md:pt-4 md:pb-4"
+      class="relative flex items-center justify-end space-x-4 border-b border-dashed border-theme-secondary-300 py-4 pb-0 pt-0 last:border-b-0 dark:border-theme-secondary-800 md:pb-4 md:pt-4"
     >
       <div
         class="w-0 flex-1 text-right md:text-left"
       >
         <div
-          class="flex overflow-hidden whitespace-nowrap items-center space-x-2 w-full justify-end"
+          class="flex w-full min-w-0 items-center overflow-hidden whitespace-nowrap justify-end text-right"
         >
-          <span>
-            <span>
-              <span
-                class="no-ligatures min-w-0 overflow-hidden text-theme-text font-semibold text-base"
-                data-testid="Address__address"
-              >
-                0x03BC306C369A55c0336EB003bB07F29E5c150F36
+          <div
+            class="min-w-0 shrink-0 grow basis-0"
+          >
+            <span
+              class="block w-full"
+            >
+              <span>
+                <span>
+                  <span
+                    class="no-ligatures block w-full overflow-hidden text-ellipsis whitespace-nowrap font-semibold text-base text-theme-text"
+                    data-testid="Address__address"
+                  >
+                    0x03BC306C369A55c0336EB003bB07F29E5c150F36
+                  </span>
+                </span>
               </span>
             </span>
-          </span>
+          </div>
         </div>
       </div>
     </div>
     <div
-      class="border-theme-secondary-300 dark:border-theme-secondary-800 relative flex items-center justify-end space-x-4 border-b border-dashed py-4 pt-0 pb-0 last:border-b-0 md:pt-4 md:pb-4"
+      class="relative flex items-center justify-end space-x-4 border-b border-dashed border-theme-secondary-300 py-4 pb-0 pt-0 last:border-b-0 dark:border-theme-secondary-800 md:pb-4 md:pt-4"
     >
       <div
         class="w-0 flex-1 text-right md:text-left"
       >
         <div
-          class="flex overflow-hidden whitespace-nowrap items-center space-x-2 w-full justify-end"
+          class="flex w-full min-w-0 items-center overflow-hidden whitespace-nowrap justify-end text-right"
         >
-          <span>
-            <span>
-              <span
-                class="no-ligatures min-w-0 overflow-hidden text-theme-text font-semibold text-base"
-                data-testid="Address__address"
-              >
-                0x56F925416Ef2725646442D5E0150088bd7202aCd
+          <div
+            class="min-w-0 shrink-0 grow basis-0"
+          >
+            <span
+              class="block w-full"
+            >
+              <span>
+                <span>
+                  <span
+                    class="no-ligatures block w-full overflow-hidden text-ellipsis whitespace-nowrap font-semibold text-base text-theme-text"
+                    data-testid="Address__address"
+                  >
+                    0x56F925416Ef2725646442D5E0150088bd7202aCd
+                  </span>
+                </span>
               </span>
             </span>
-          </span>
+          </div>
         </div>
       </div>
     </div>
@@ -231,68 +303,92 @@ exports[`VoteList > should render in xl 1`] = `
     class="-my-2 flex-1"
   >
     <div
-      class="border-theme-secondary-300 dark:border-theme-secondary-800 flex items-center border-b border-dashed py-4 last:border-b-0"
+      class="flex items-center border-b border-dashed border-theme-secondary-300 py-4 last:border-b-0 dark:border-theme-secondary-800"
     >
       <div
         class="w-28 flex-1"
       >
         <div
-          class="flex overflow-hidden whitespace-nowrap items-center space-x-2 w-full"
+          class="flex w-full min-w-0 items-center overflow-hidden whitespace-nowrap"
         >
-          <span>
-            <span>
-              <span
-                class="no-ligatures min-w-0 overflow-hidden text-theme-text font-semibold text-base"
-                data-testid="Address__address"
-              >
-                0xB8Be76b31E402a2D89294Aa107056484Bef94362
+          <div
+            class="min-w-0 shrink-0 grow basis-0"
+          >
+            <span
+              class="block w-full"
+            >
+              <span>
+                <span>
+                  <span
+                    class="no-ligatures block w-full overflow-hidden text-ellipsis whitespace-nowrap font-semibold text-base text-theme-text"
+                    data-testid="Address__address"
+                  >
+                    0xB8Be76b31E402a2D89294Aa107056484Bef94362
+                  </span>
+                </span>
               </span>
             </span>
-          </span>
+          </div>
         </div>
       </div>
     </div>
     <div
-      class="border-theme-secondary-300 dark:border-theme-secondary-800 flex items-center border-b border-dashed py-4 last:border-b-0"
+      class="flex items-center border-b border-dashed border-theme-secondary-300 py-4 last:border-b-0 dark:border-theme-secondary-800"
     >
       <div
         class="w-28 flex-1"
       >
         <div
-          class="flex overflow-hidden whitespace-nowrap items-center space-x-2 w-full"
+          class="flex w-full min-w-0 items-center overflow-hidden whitespace-nowrap"
         >
-          <span>
-            <span>
-              <span
-                class="no-ligatures min-w-0 overflow-hidden text-theme-text font-semibold text-base"
-                data-testid="Address__address"
-              >
-                0x03BC306C369A55c0336EB003bB07F29E5c150F36
+          <div
+            class="min-w-0 shrink-0 grow basis-0"
+          >
+            <span
+              class="block w-full"
+            >
+              <span>
+                <span>
+                  <span
+                    class="no-ligatures block w-full overflow-hidden text-ellipsis whitespace-nowrap font-semibold text-base text-theme-text"
+                    data-testid="Address__address"
+                  >
+                    0x03BC306C369A55c0336EB003bB07F29E5c150F36
+                  </span>
+                </span>
               </span>
             </span>
-          </span>
+          </div>
         </div>
       </div>
     </div>
     <div
-      class="border-theme-secondary-300 dark:border-theme-secondary-800 flex items-center border-b border-dashed py-4 last:border-b-0"
+      class="flex items-center border-b border-dashed border-theme-secondary-300 py-4 last:border-b-0 dark:border-theme-secondary-800"
     >
       <div
         class="w-28 flex-1"
       >
         <div
-          class="flex overflow-hidden whitespace-nowrap items-center space-x-2 w-full"
+          class="flex w-full min-w-0 items-center overflow-hidden whitespace-nowrap"
         >
-          <span>
-            <span>
-              <span
-                class="no-ligatures min-w-0 overflow-hidden text-theme-text font-semibold text-base"
-                data-testid="Address__address"
-              >
-                0x56F925416Ef2725646442D5E0150088bd7202aCd
+          <div
+            class="min-w-0 shrink-0 grow basis-0"
+          >
+            <span
+              class="block w-full"
+            >
+              <span>
+                <span>
+                  <span
+                    class="no-ligatures block w-full overflow-hidden text-ellipsis whitespace-nowrap font-semibold text-base text-theme-text"
+                    data-testid="Address__address"
+                  >
+                    0x56F925416Ef2725646442D5E0150088bd7202aCd
+                  </span>
+                </span>
               </span>
             </span>
-          </span>
+          </div>
         </div>
       </div>
     </div>
@@ -306,68 +402,92 @@ exports[`VoteList > should render in xs 1`] = `
     class="-my-2 flex-1"
   >
     <div
-      class="border-theme-secondary-300 dark:border-theme-secondary-800 relative flex items-center justify-end space-x-4 border-b border-dashed py-4 pt-0 pb-0 last:border-b-0 md:pt-4 md:pb-4"
+      class="relative flex items-center justify-end space-x-4 border-b border-dashed border-theme-secondary-300 py-4 pb-0 pt-0 last:border-b-0 dark:border-theme-secondary-800 md:pb-4 md:pt-4"
     >
       <div
         class="w-0 flex-1 text-right md:text-left"
       >
         <div
-          class="flex overflow-hidden whitespace-nowrap items-center space-x-2 w-full justify-end"
+          class="flex w-full min-w-0 items-center overflow-hidden whitespace-nowrap justify-end text-right"
         >
-          <span>
-            <span>
-              <span
-                class="no-ligatures min-w-0 overflow-hidden text-theme-text font-semibold text-base"
-                data-testid="Address__address"
-              >
-                0xB8Be76b31E402a2D89294Aa107056484Bef94362
+          <div
+            class="min-w-0 shrink-0 grow basis-0"
+          >
+            <span
+              class="block w-full"
+            >
+              <span>
+                <span>
+                  <span
+                    class="no-ligatures block w-full overflow-hidden text-ellipsis whitespace-nowrap font-semibold text-base text-theme-text"
+                    data-testid="Address__address"
+                  >
+                    0xB8Be76b31E402a2D89294Aa107056484Bef94362
+                  </span>
+                </span>
               </span>
             </span>
-          </span>
+          </div>
         </div>
       </div>
     </div>
     <div
-      class="border-theme-secondary-300 dark:border-theme-secondary-800 relative flex items-center justify-end space-x-4 border-b border-dashed py-4 pt-0 pb-0 last:border-b-0 md:pt-4 md:pb-4"
+      class="relative flex items-center justify-end space-x-4 border-b border-dashed border-theme-secondary-300 py-4 pb-0 pt-0 last:border-b-0 dark:border-theme-secondary-800 md:pb-4 md:pt-4"
     >
       <div
         class="w-0 flex-1 text-right md:text-left"
       >
         <div
-          class="flex overflow-hidden whitespace-nowrap items-center space-x-2 w-full justify-end"
+          class="flex w-full min-w-0 items-center overflow-hidden whitespace-nowrap justify-end text-right"
         >
-          <span>
-            <span>
-              <span
-                class="no-ligatures min-w-0 overflow-hidden text-theme-text font-semibold text-base"
-                data-testid="Address__address"
-              >
-                0x03BC306C369A55c0336EB003bB07F29E5c150F36
+          <div
+            class="min-w-0 shrink-0 grow basis-0"
+          >
+            <span
+              class="block w-full"
+            >
+              <span>
+                <span>
+                  <span
+                    class="no-ligatures block w-full overflow-hidden text-ellipsis whitespace-nowrap font-semibold text-base text-theme-text"
+                    data-testid="Address__address"
+                  >
+                    0x03BC306C369A55c0336EB003bB07F29E5c150F36
+                  </span>
+                </span>
               </span>
             </span>
-          </span>
+          </div>
         </div>
       </div>
     </div>
     <div
-      class="border-theme-secondary-300 dark:border-theme-secondary-800 relative flex items-center justify-end space-x-4 border-b border-dashed py-4 pt-0 pb-0 last:border-b-0 md:pt-4 md:pb-4"
+      class="relative flex items-center justify-end space-x-4 border-b border-dashed border-theme-secondary-300 py-4 pb-0 pt-0 last:border-b-0 dark:border-theme-secondary-800 md:pb-4 md:pt-4"
     >
       <div
         class="w-0 flex-1 text-right md:text-left"
       >
         <div
-          class="flex overflow-hidden whitespace-nowrap items-center space-x-2 w-full justify-end"
+          class="flex w-full min-w-0 items-center overflow-hidden whitespace-nowrap justify-end text-right"
         >
-          <span>
-            <span>
-              <span
-                class="no-ligatures min-w-0 overflow-hidden text-theme-text font-semibold text-base"
-                data-testid="Address__address"
-              >
-                0x56F925416Ef2725646442D5E0150088bd7202aCd
+          <div
+            class="min-w-0 shrink-0 grow basis-0"
+          >
+            <span
+              class="block w-full"
+            >
+              <span>
+                <span>
+                  <span
+                    class="no-ligatures block w-full overflow-hidden text-ellipsis whitespace-nowrap font-semibold text-base text-theme-text"
+                    data-testid="Address__address"
+                  >
+                    0x56F925416Ef2725646442D5E0150088bd7202aCd
+                  </span>
+                </span>
               </span>
             </span>
-          </span>
+          </div>
         </div>
       </div>
     </div>
@@ -381,24 +501,32 @@ exports[`VoteList > should render with amount in lg 1`] = `
     class="-my-2 flex-1"
   >
     <div
-      class="border-theme-secondary-300 dark:border-theme-secondary-800 flex items-center border-b border-dashed py-4 last:border-b-0"
+      class="flex items-center border-b border-dashed border-theme-secondary-300 py-4 last:border-b-0 dark:border-theme-secondary-800"
     >
       <div
         class="w-28 flex-1"
       >
         <div
-          class="flex overflow-hidden whitespace-nowrap items-center space-x-2 w-full"
+          class="flex w-full min-w-0 items-center overflow-hidden whitespace-nowrap"
         >
-          <span>
-            <span>
-              <span
-                class="no-ligatures min-w-0 overflow-hidden text-theme-text font-semibold text-base"
-                data-testid="Address__address"
-              >
-                0xB8Be76b31E402a2D89294Aa107056484Bef94362
+          <div
+            class="min-w-0 shrink-0 grow basis-0"
+          >
+            <span
+              class="block w-full"
+            >
+              <span>
+                <span>
+                  <span
+                    class="no-ligatures block w-full overflow-hidden text-ellipsis whitespace-nowrap font-semibold text-base text-theme-text"
+                    data-testid="Address__address"
+                  >
+                    0xB8Be76b31E402a2D89294Aa107056484Bef94362
+                  </span>
+                </span>
               </span>
             </span>
-          </span>
+          </div>
         </div>
       </div>
       <div
@@ -413,24 +541,32 @@ exports[`VoteList > should render with amount in lg 1`] = `
       </div>
     </div>
     <div
-      class="border-theme-secondary-300 dark:border-theme-secondary-800 flex items-center border-b border-dashed py-4 last:border-b-0"
+      class="flex items-center border-b border-dashed border-theme-secondary-300 py-4 last:border-b-0 dark:border-theme-secondary-800"
     >
       <div
         class="w-28 flex-1"
       >
         <div
-          class="flex overflow-hidden whitespace-nowrap items-center space-x-2 w-full"
+          class="flex w-full min-w-0 items-center overflow-hidden whitespace-nowrap"
         >
-          <span>
-            <span>
-              <span
-                class="no-ligatures min-w-0 overflow-hidden text-theme-text font-semibold text-base"
-                data-testid="Address__address"
-              >
-                0x03BC306C369A55c0336EB003bB07F29E5c150F36
+          <div
+            class="min-w-0 shrink-0 grow basis-0"
+          >
+            <span
+              class="block w-full"
+            >
+              <span>
+                <span>
+                  <span
+                    class="no-ligatures block w-full overflow-hidden text-ellipsis whitespace-nowrap font-semibold text-base text-theme-text"
+                    data-testid="Address__address"
+                  >
+                    0x03BC306C369A55c0336EB003bB07F29E5c150F36
+                  </span>
+                </span>
               </span>
             </span>
-          </span>
+          </div>
         </div>
       </div>
       <div
@@ -445,24 +581,32 @@ exports[`VoteList > should render with amount in lg 1`] = `
       </div>
     </div>
     <div
-      class="border-theme-secondary-300 dark:border-theme-secondary-800 flex items-center border-b border-dashed py-4 last:border-b-0"
+      class="flex items-center border-b border-dashed border-theme-secondary-300 py-4 last:border-b-0 dark:border-theme-secondary-800"
     >
       <div
         class="w-28 flex-1"
       >
         <div
-          class="flex overflow-hidden whitespace-nowrap items-center space-x-2 w-full"
+          class="flex w-full min-w-0 items-center overflow-hidden whitespace-nowrap"
         >
-          <span>
-            <span>
-              <span
-                class="no-ligatures min-w-0 overflow-hidden text-theme-text font-semibold text-base"
-                data-testid="Address__address"
-              >
-                0x56F925416Ef2725646442D5E0150088bd7202aCd
+          <div
+            class="min-w-0 shrink-0 grow basis-0"
+          >
+            <span
+              class="block w-full"
+            >
+              <span>
+                <span>
+                  <span
+                    class="no-ligatures block w-full overflow-hidden text-ellipsis whitespace-nowrap font-semibold text-base text-theme-text"
+                    data-testid="Address__address"
+                  >
+                    0x56F925416Ef2725646442D5E0150088bd7202aCd
+                  </span>
+                </span>
               </span>
             </span>
-          </span>
+          </div>
         </div>
       </div>
       <div
@@ -486,24 +630,32 @@ exports[`VoteList > should render with amount in md 1`] = `
     class="-my-2 flex-1"
   >
     <div
-      class="border-theme-secondary-300 dark:border-theme-secondary-800 flex items-center border-b border-dashed py-4 last:border-b-0"
+      class="flex items-center border-b border-dashed border-theme-secondary-300 py-4 last:border-b-0 dark:border-theme-secondary-800"
     >
       <div
         class="w-28 flex-1"
       >
         <div
-          class="flex overflow-hidden whitespace-nowrap items-center space-x-2 w-full"
+          class="flex w-full min-w-0 items-center overflow-hidden whitespace-nowrap"
         >
-          <span>
-            <span>
-              <span
-                class="no-ligatures min-w-0 overflow-hidden text-theme-text font-semibold text-base"
-                data-testid="Address__address"
-              >
-                0xB8Be76b31E402a2D89294Aa107056484Bef94362
+          <div
+            class="min-w-0 shrink-0 grow basis-0"
+          >
+            <span
+              class="block w-full"
+            >
+              <span>
+                <span>
+                  <span
+                    class="no-ligatures block w-full overflow-hidden text-ellipsis whitespace-nowrap font-semibold text-base text-theme-text"
+                    data-testid="Address__address"
+                  >
+                    0xB8Be76b31E402a2D89294Aa107056484Bef94362
+                  </span>
+                </span>
               </span>
             </span>
-          </span>
+          </div>
         </div>
       </div>
       <div
@@ -518,24 +670,32 @@ exports[`VoteList > should render with amount in md 1`] = `
       </div>
     </div>
     <div
-      class="border-theme-secondary-300 dark:border-theme-secondary-800 flex items-center border-b border-dashed py-4 last:border-b-0"
+      class="flex items-center border-b border-dashed border-theme-secondary-300 py-4 last:border-b-0 dark:border-theme-secondary-800"
     >
       <div
         class="w-28 flex-1"
       >
         <div
-          class="flex overflow-hidden whitespace-nowrap items-center space-x-2 w-full"
+          class="flex w-full min-w-0 items-center overflow-hidden whitespace-nowrap"
         >
-          <span>
-            <span>
-              <span
-                class="no-ligatures min-w-0 overflow-hidden text-theme-text font-semibold text-base"
-                data-testid="Address__address"
-              >
-                0x03BC306C369A55c0336EB003bB07F29E5c150F36
+          <div
+            class="min-w-0 shrink-0 grow basis-0"
+          >
+            <span
+              class="block w-full"
+            >
+              <span>
+                <span>
+                  <span
+                    class="no-ligatures block w-full overflow-hidden text-ellipsis whitespace-nowrap font-semibold text-base text-theme-text"
+                    data-testid="Address__address"
+                  >
+                    0x03BC306C369A55c0336EB003bB07F29E5c150F36
+                  </span>
+                </span>
               </span>
             </span>
-          </span>
+          </div>
         </div>
       </div>
       <div
@@ -550,24 +710,32 @@ exports[`VoteList > should render with amount in md 1`] = `
       </div>
     </div>
     <div
-      class="border-theme-secondary-300 dark:border-theme-secondary-800 flex items-center border-b border-dashed py-4 last:border-b-0"
+      class="flex items-center border-b border-dashed border-theme-secondary-300 py-4 last:border-b-0 dark:border-theme-secondary-800"
     >
       <div
         class="w-28 flex-1"
       >
         <div
-          class="flex overflow-hidden whitespace-nowrap items-center space-x-2 w-full"
+          class="flex w-full min-w-0 items-center overflow-hidden whitespace-nowrap"
         >
-          <span>
-            <span>
-              <span
-                class="no-ligatures min-w-0 overflow-hidden text-theme-text font-semibold text-base"
-                data-testid="Address__address"
-              >
-                0x56F925416Ef2725646442D5E0150088bd7202aCd
+          <div
+            class="min-w-0 shrink-0 grow basis-0"
+          >
+            <span
+              class="block w-full"
+            >
+              <span>
+                <span>
+                  <span
+                    class="no-ligatures block w-full overflow-hidden text-ellipsis whitespace-nowrap font-semibold text-base text-theme-text"
+                    data-testid="Address__address"
+                  >
+                    0x56F925416Ef2725646442D5E0150088bd7202aCd
+                  </span>
+                </span>
               </span>
             </span>
-          </span>
+          </div>
         </div>
       </div>
       <div
@@ -591,10 +759,10 @@ exports[`VoteList > should render with amount in sm 1`] = `
     class="-my-2 flex-1"
   >
     <div
-      class="border-theme-secondary-300 dark:border-theme-secondary-800 relative flex items-center justify-end space-x-4 border-b border-dashed py-4 pt-0 pb-0 last:border-b-0 md:pt-4 md:pb-4"
+      class="relative flex items-center justify-end space-x-4 border-b border-dashed border-theme-secondary-300 py-4 pb-0 pt-0 last:border-b-0 dark:border-theme-secondary-800 md:pb-4 md:pt-4"
     >
       <div
-        class="w-0 flex-1 pr-4 pl-3 text-right sm:px-0"
+        class="w-0 flex-1 pl-3 pr-4 text-right sm:px-0"
       >
         <span
           class="whitespace-nowrap"
@@ -607,26 +775,34 @@ exports[`VoteList > should render with amount in sm 1`] = `
         class="w-0 flex-1 text-right md:text-left"
       >
         <div
-          class="flex overflow-hidden whitespace-nowrap items-center space-x-2 w-full justify-end"
+          class="flex w-full min-w-0 items-center overflow-hidden whitespace-nowrap justify-end text-right"
         >
-          <span>
-            <span>
-              <span
-                class="no-ligatures min-w-0 overflow-hidden text-theme-text font-semibold text-base"
-                data-testid="Address__address"
-              >
-                0xB8Be76b31E402a2D89294Aa107056484Bef94362
+          <div
+            class="min-w-0 shrink-0 grow basis-0"
+          >
+            <span
+              class="block w-full"
+            >
+              <span>
+                <span>
+                  <span
+                    class="no-ligatures block w-full overflow-hidden text-ellipsis whitespace-nowrap font-semibold text-base text-theme-text"
+                    data-testid="Address__address"
+                  >
+                    0xB8Be76b31E402a2D89294Aa107056484Bef94362
+                  </span>
+                </span>
               </span>
             </span>
-          </span>
+          </div>
         </div>
       </div>
     </div>
     <div
-      class="border-theme-secondary-300 dark:border-theme-secondary-800 relative flex items-center justify-end space-x-4 border-b border-dashed py-4 pt-0 pb-0 last:border-b-0 md:pt-4 md:pb-4"
+      class="relative flex items-center justify-end space-x-4 border-b border-dashed border-theme-secondary-300 py-4 pb-0 pt-0 last:border-b-0 dark:border-theme-secondary-800 md:pb-4 md:pt-4"
     >
       <div
-        class="w-0 flex-1 pr-4 pl-3 text-right sm:px-0"
+        class="w-0 flex-1 pl-3 pr-4 text-right sm:px-0"
       >
         <span
           class="whitespace-nowrap"
@@ -639,26 +815,34 @@ exports[`VoteList > should render with amount in sm 1`] = `
         class="w-0 flex-1 text-right md:text-left"
       >
         <div
-          class="flex overflow-hidden whitespace-nowrap items-center space-x-2 w-full justify-end"
+          class="flex w-full min-w-0 items-center overflow-hidden whitespace-nowrap justify-end text-right"
         >
-          <span>
-            <span>
-              <span
-                class="no-ligatures min-w-0 overflow-hidden text-theme-text font-semibold text-base"
-                data-testid="Address__address"
-              >
-                0x03BC306C369A55c0336EB003bB07F29E5c150F36
+          <div
+            class="min-w-0 shrink-0 grow basis-0"
+          >
+            <span
+              class="block w-full"
+            >
+              <span>
+                <span>
+                  <span
+                    class="no-ligatures block w-full overflow-hidden text-ellipsis whitespace-nowrap font-semibold text-base text-theme-text"
+                    data-testid="Address__address"
+                  >
+                    0x03BC306C369A55c0336EB003bB07F29E5c150F36
+                  </span>
+                </span>
               </span>
             </span>
-          </span>
+          </div>
         </div>
       </div>
     </div>
     <div
-      class="border-theme-secondary-300 dark:border-theme-secondary-800 relative flex items-center justify-end space-x-4 border-b border-dashed py-4 pt-0 pb-0 last:border-b-0 md:pt-4 md:pb-4"
+      class="relative flex items-center justify-end space-x-4 border-b border-dashed border-theme-secondary-300 py-4 pb-0 pt-0 last:border-b-0 dark:border-theme-secondary-800 md:pb-4 md:pt-4"
     >
       <div
-        class="w-0 flex-1 pr-4 pl-3 text-right sm:px-0"
+        class="w-0 flex-1 pl-3 pr-4 text-right sm:px-0"
       >
         <span
           class="whitespace-nowrap"
@@ -671,18 +855,26 @@ exports[`VoteList > should render with amount in sm 1`] = `
         class="w-0 flex-1 text-right md:text-left"
       >
         <div
-          class="flex overflow-hidden whitespace-nowrap items-center space-x-2 w-full justify-end"
+          class="flex w-full min-w-0 items-center overflow-hidden whitespace-nowrap justify-end text-right"
         >
-          <span>
-            <span>
-              <span
-                class="no-ligatures min-w-0 overflow-hidden text-theme-text font-semibold text-base"
-                data-testid="Address__address"
-              >
-                0x56F925416Ef2725646442D5E0150088bd7202aCd
+          <div
+            class="min-w-0 shrink-0 grow basis-0"
+          >
+            <span
+              class="block w-full"
+            >
+              <span>
+                <span>
+                  <span
+                    class="no-ligatures block w-full overflow-hidden text-ellipsis whitespace-nowrap font-semibold text-base text-theme-text"
+                    data-testid="Address__address"
+                  >
+                    0x56F925416Ef2725646442D5E0150088bd7202aCd
+                  </span>
+                </span>
               </span>
             </span>
-          </span>
+          </div>
         </div>
       </div>
     </div>
@@ -696,24 +888,32 @@ exports[`VoteList > should render with amount in xl 1`] = `
     class="-my-2 flex-1"
   >
     <div
-      class="border-theme-secondary-300 dark:border-theme-secondary-800 flex items-center border-b border-dashed py-4 last:border-b-0"
+      class="flex items-center border-b border-dashed border-theme-secondary-300 py-4 last:border-b-0 dark:border-theme-secondary-800"
     >
       <div
         class="w-28 flex-1"
       >
         <div
-          class="flex overflow-hidden whitespace-nowrap items-center space-x-2 w-full"
+          class="flex w-full min-w-0 items-center overflow-hidden whitespace-nowrap"
         >
-          <span>
-            <span>
-              <span
-                class="no-ligatures min-w-0 overflow-hidden text-theme-text font-semibold text-base"
-                data-testid="Address__address"
-              >
-                0xB8Be76b31E402a2D89294Aa107056484Bef94362
+          <div
+            class="min-w-0 shrink-0 grow basis-0"
+          >
+            <span
+              class="block w-full"
+            >
+              <span>
+                <span>
+                  <span
+                    class="no-ligatures block w-full overflow-hidden text-ellipsis whitespace-nowrap font-semibold text-base text-theme-text"
+                    data-testid="Address__address"
+                  >
+                    0xB8Be76b31E402a2D89294Aa107056484Bef94362
+                  </span>
+                </span>
               </span>
             </span>
-          </span>
+          </div>
         </div>
       </div>
       <div
@@ -728,24 +928,32 @@ exports[`VoteList > should render with amount in xl 1`] = `
       </div>
     </div>
     <div
-      class="border-theme-secondary-300 dark:border-theme-secondary-800 flex items-center border-b border-dashed py-4 last:border-b-0"
+      class="flex items-center border-b border-dashed border-theme-secondary-300 py-4 last:border-b-0 dark:border-theme-secondary-800"
     >
       <div
         class="w-28 flex-1"
       >
         <div
-          class="flex overflow-hidden whitespace-nowrap items-center space-x-2 w-full"
+          class="flex w-full min-w-0 items-center overflow-hidden whitespace-nowrap"
         >
-          <span>
-            <span>
-              <span
-                class="no-ligatures min-w-0 overflow-hidden text-theme-text font-semibold text-base"
-                data-testid="Address__address"
-              >
-                0x03BC306C369A55c0336EB003bB07F29E5c150F36
+          <div
+            class="min-w-0 shrink-0 grow basis-0"
+          >
+            <span
+              class="block w-full"
+            >
+              <span>
+                <span>
+                  <span
+                    class="no-ligatures block w-full overflow-hidden text-ellipsis whitespace-nowrap font-semibold text-base text-theme-text"
+                    data-testid="Address__address"
+                  >
+                    0x03BC306C369A55c0336EB003bB07F29E5c150F36
+                  </span>
+                </span>
               </span>
             </span>
-          </span>
+          </div>
         </div>
       </div>
       <div
@@ -760,24 +968,32 @@ exports[`VoteList > should render with amount in xl 1`] = `
       </div>
     </div>
     <div
-      class="border-theme-secondary-300 dark:border-theme-secondary-800 flex items-center border-b border-dashed py-4 last:border-b-0"
+      class="flex items-center border-b border-dashed border-theme-secondary-300 py-4 last:border-b-0 dark:border-theme-secondary-800"
     >
       <div
         class="w-28 flex-1"
       >
         <div
-          class="flex overflow-hidden whitespace-nowrap items-center space-x-2 w-full"
+          class="flex w-full min-w-0 items-center overflow-hidden whitespace-nowrap"
         >
-          <span>
-            <span>
-              <span
-                class="no-ligatures min-w-0 overflow-hidden text-theme-text font-semibold text-base"
-                data-testid="Address__address"
-              >
-                0x56F925416Ef2725646442D5E0150088bd7202aCd
+          <div
+            class="min-w-0 shrink-0 grow basis-0"
+          >
+            <span
+              class="block w-full"
+            >
+              <span>
+                <span>
+                  <span
+                    class="no-ligatures block w-full overflow-hidden text-ellipsis whitespace-nowrap font-semibold text-base text-theme-text"
+                    data-testid="Address__address"
+                  >
+                    0x56F925416Ef2725646442D5E0150088bd7202aCd
+                  </span>
+                </span>
               </span>
             </span>
-          </span>
+          </div>
         </div>
       </div>
       <div
@@ -801,10 +1017,10 @@ exports[`VoteList > should render with amount in xs 1`] = `
     class="-my-2 flex-1"
   >
     <div
-      class="border-theme-secondary-300 dark:border-theme-secondary-800 relative flex items-center justify-end space-x-4 border-b border-dashed py-4 pt-0 pb-0 last:border-b-0 md:pt-4 md:pb-4"
+      class="relative flex items-center justify-end space-x-4 border-b border-dashed border-theme-secondary-300 py-4 pb-0 pt-0 last:border-b-0 dark:border-theme-secondary-800 md:pb-4 md:pt-4"
     >
       <div
-        class="w-0 flex-1 pr-4 pl-3 text-right sm:px-0"
+        class="w-0 flex-1 pl-3 pr-4 text-right sm:px-0"
       >
         <span
           class="whitespace-nowrap"
@@ -817,26 +1033,34 @@ exports[`VoteList > should render with amount in xs 1`] = `
         class="w-0 flex-1 text-right md:text-left"
       >
         <div
-          class="flex overflow-hidden whitespace-nowrap items-center space-x-2 w-full justify-end"
+          class="flex w-full min-w-0 items-center overflow-hidden whitespace-nowrap justify-end text-right"
         >
-          <span>
-            <span>
-              <span
-                class="no-ligatures min-w-0 overflow-hidden text-theme-text font-semibold text-base"
-                data-testid="Address__address"
-              >
-                0xB8Be76b31E402a2D89294Aa107056484Bef94362
+          <div
+            class="min-w-0 shrink-0 grow basis-0"
+          >
+            <span
+              class="block w-full"
+            >
+              <span>
+                <span>
+                  <span
+                    class="no-ligatures block w-full overflow-hidden text-ellipsis whitespace-nowrap font-semibold text-base text-theme-text"
+                    data-testid="Address__address"
+                  >
+                    0xB8Be76b31E402a2D89294Aa107056484Bef94362
+                  </span>
+                </span>
               </span>
             </span>
-          </span>
+          </div>
         </div>
       </div>
     </div>
     <div
-      class="border-theme-secondary-300 dark:border-theme-secondary-800 relative flex items-center justify-end space-x-4 border-b border-dashed py-4 pt-0 pb-0 last:border-b-0 md:pt-4 md:pb-4"
+      class="relative flex items-center justify-end space-x-4 border-b border-dashed border-theme-secondary-300 py-4 pb-0 pt-0 last:border-b-0 dark:border-theme-secondary-800 md:pb-4 md:pt-4"
     >
       <div
-        class="w-0 flex-1 pr-4 pl-3 text-right sm:px-0"
+        class="w-0 flex-1 pl-3 pr-4 text-right sm:px-0"
       >
         <span
           class="whitespace-nowrap"
@@ -849,26 +1073,34 @@ exports[`VoteList > should render with amount in xs 1`] = `
         class="w-0 flex-1 text-right md:text-left"
       >
         <div
-          class="flex overflow-hidden whitespace-nowrap items-center space-x-2 w-full justify-end"
+          class="flex w-full min-w-0 items-center overflow-hidden whitespace-nowrap justify-end text-right"
         >
-          <span>
-            <span>
-              <span
-                class="no-ligatures min-w-0 overflow-hidden text-theme-text font-semibold text-base"
-                data-testid="Address__address"
-              >
-                0x03BC306C369A55c0336EB003bB07F29E5c150F36
+          <div
+            class="min-w-0 shrink-0 grow basis-0"
+          >
+            <span
+              class="block w-full"
+            >
+              <span>
+                <span>
+                  <span
+                    class="no-ligatures block w-full overflow-hidden text-ellipsis whitespace-nowrap font-semibold text-base text-theme-text"
+                    data-testid="Address__address"
+                  >
+                    0x03BC306C369A55c0336EB003bB07F29E5c150F36
+                  </span>
+                </span>
               </span>
             </span>
-          </span>
+          </div>
         </div>
       </div>
     </div>
     <div
-      class="border-theme-secondary-300 dark:border-theme-secondary-800 relative flex items-center justify-end space-x-4 border-b border-dashed py-4 pt-0 pb-0 last:border-b-0 md:pt-4 md:pb-4"
+      class="relative flex items-center justify-end space-x-4 border-b border-dashed border-theme-secondary-300 py-4 pb-0 pt-0 last:border-b-0 dark:border-theme-secondary-800 md:pb-4 md:pt-4"
     >
       <div
-        class="w-0 flex-1 pr-4 pl-3 text-right sm:px-0"
+        class="w-0 flex-1 pl-3 pr-4 text-right sm:px-0"
       >
         <span
           class="whitespace-nowrap"
@@ -881,18 +1113,26 @@ exports[`VoteList > should render with amount in xs 1`] = `
         class="w-0 flex-1 text-right md:text-left"
       >
         <div
-          class="flex overflow-hidden whitespace-nowrap items-center space-x-2 w-full justify-end"
+          class="flex w-full min-w-0 items-center overflow-hidden whitespace-nowrap justify-end text-right"
         >
-          <span>
-            <span>
-              <span
-                class="no-ligatures min-w-0 overflow-hidden text-theme-text font-semibold text-base"
-                data-testid="Address__address"
-              >
-                0x56F925416Ef2725646442D5E0150088bd7202aCd
+          <div
+            class="min-w-0 shrink-0 grow basis-0"
+          >
+            <span
+              class="block w-full"
+            >
+              <span>
+                <span>
+                  <span
+                    class="no-ligatures block w-full overflow-hidden text-ellipsis whitespace-nowrap font-semibold text-base text-theme-text"
+                    data-testid="Address__address"
+                  >
+                    0x56F925416Ef2725646442D5E0150088bd7202aCd
+                  </span>
+                </span>
               </span>
             </span>
-          </span>
+          </div>
         </div>
       </div>
     </div>

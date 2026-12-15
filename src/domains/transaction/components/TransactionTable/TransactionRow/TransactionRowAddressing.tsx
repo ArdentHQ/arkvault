@@ -55,23 +55,29 @@ export const TransactionRowLabel = ({ direction, style }: { direction: Direction
 	);
 };
 
-const FormattedAddress = ({ alias, address }: { alias?: string; address: string }): JSX.Element => {
+const FormattedAddress = ({
+	alias,
+	address,
+	hideAddressWhenAliased = false,
+}: {
+	alias?: string;
+	address: string;
+	hideAddressWhenAliased?: boolean;
+}): JSX.Element => {
 	const { t } = useTranslation();
 
 	return (
-		<div className="flex grow items-center justify-between space-x-4 lg:px-0 xl:min-w-36">
+		<div className="xl:min-w-26 flex grow items-center justify-between space-x-1 lg:px-0">
 			<Tooltip content={address} wrapperClass="grow">
 				<div className="grow" data-testid="TransactionRowAddressing__address-container">
 					<Address
 						showTooltip={false}
 						walletName={alias}
-						address={alias ? "" : address}
-						truncateOnTable
+						address={hideAddressWhenAliased && alias ? "" : address}
 						addressClass={cn({
 							"text-theme-secondary-700 dark:text-theme-secondary-500": alias,
 							"text-theme-text": !alias,
 						})}
-						size="sm"
 					/>
 				</div>
 			</Tooltip>
@@ -79,7 +85,7 @@ const FormattedAddress = ({ alias, address }: { alias?: string; address: string 
 			<Clipboard variant="icon" data={address} tooltip={t("COMMON.COPY_ADDRESS")}>
 				<Icon
 					name="Copy"
-					className="text-theme-secondary-700 dark:text-theme-secondary-600 hover:text-theme-primary-700 dim:text-theme-dim-200 dim-hover:text-white dark:hover:text-white"
+					className="text-theme-secondary-700 hover:text-theme-primary-700 dim:text-theme-dim-200 dim-hover:text-white dark:text-theme-secondary-600 dark:hover:text-white"
 				/>
 			</Clipboard>
 		</div>
@@ -109,7 +115,7 @@ const ContractAddressing = ({
 					to={transaction.wallet().link().wallet(address)}
 					isExternal
 					showExternalIcon={false}
-					className="text-sm font-semibold whitespace-nowrap"
+					className="whitespace-nowrap text-sm font-semibold"
 				>
 					{t("COMMON.CONTRACT")}
 				</Link>
@@ -117,7 +123,7 @@ const ContractAddressing = ({
 				<Clipboard variant="icon" data={address} tooltip={t("COMMON.COPY_ADDRESS")}>
 					<Icon
 						name="Copy"
-						className="text-theme-secondary-700 dark:text-theme-secondary-600 hover:text-theme-primary-700 dark:hover:text-white"
+						className="text-theme-secondary-700 hover:text-theme-primary-700 dark:text-theme-secondary-600 dark:hover:text-white"
 					/>
 				</Clipboard>
 			</div>
@@ -141,21 +147,23 @@ const MultiPaymentAddressing = ({
 	const { t } = useTranslation();
 
 	return (
-		<div className="flex flex-row gap-2" data-testid="TransactionRowAddressing__multipayment">
+		<div className="flex w-full flex-row gap-2" data-testid="TransactionRowAddressing__multipayment">
 			<TransactionRowLabel
 				direction={direction}
 				style={isAdvanced && variant === "recipient" ? "return" : direction}
 			/>
-			<span className="text-theme-secondary-900 dark:text-theme-secondary-200 dim:text-theme-dim-50 flex flex-1 gap-2 text-sm font-semibold">
+			<span className="flex flex-1 gap-2 text-sm font-semibold text-theme-secondary-900 dim:text-theme-dim-50 dark:text-theme-secondary-200">
 				{(direction === "return" || direction === "sent") && (
 					<>
 						{t("COMMON.MULTIPLE")}{" "}
-						<span className="text-theme-secondary-700 dark:text-theme-secondary-500 dim:text-theme-dim-200">
+						<span className="text-theme-secondary-700 dim:text-theme-dim-200 dark:text-theme-secondary-500">
 							({transaction.recipients().length})
 						</span>
 					</>
 				)}
-				{direction === "received" && <FormattedAddress address={transaction.from()} alias={alias} />}
+				{direction === "received" && (
+					<FormattedAddress address={transaction.from()} alias={alias} hideAddressWhenAliased={isAdvanced} />
+				)}
 			</span>
 		</div>
 	);
@@ -223,7 +231,7 @@ export const TransactionRowAddressing = ({
 			>
 				<TransactionRowLabel direction="received" style="return" />
 
-				<FormattedAddress address={senderAddress} alias={senderAlias} />
+				<FormattedAddress address={senderAddress} alias={senderAlias} hideAddressWhenAliased={isAdvanced} />
 			</div>
 		);
 	}
@@ -243,7 +251,7 @@ export const TransactionRowAddressing = ({
 							to={transaction.wallet().link().wallet(recipientAddress)}
 							isExternal
 							showExternalIcon={false}
-							className="text-sm font-semibold whitespace-nowrap"
+							className="whitespace-nowrap text-sm font-semibold"
 						>
 							{t("COMMON.CONTRACT")}
 						</Link>
@@ -251,7 +259,7 @@ export const TransactionRowAddressing = ({
 						<Clipboard variant="icon" data={recipientAddress} tooltip={t("COMMON.COPY_ADDRESS")}>
 							<Icon
 								name="Copy"
-								className="text-theme-secondary-700 dark:text-theme-secondary-600 hover:text-theme-secondary-700 dim:text-theme-dim-200 dim-hover:text-white dark:hover:text-white"
+								className="text-theme-secondary-700 hover:text-theme-secondary-700 dim:text-theme-dim-200 dim-hover:text-white dark:text-theme-secondary-600 dark:hover:text-white"
 							/>
 						</Clipboard>
 					</div>
@@ -265,7 +273,11 @@ export const TransactionRowAddressing = ({
 				data-testid="TransactionRowAddressing__container_advanced_recipient"
 			>
 				<TransactionRowLabel direction="sent" style="return" />
-				<FormattedAddress address={recipientAddress} alias={recipientAlias} />
+				<FormattedAddress
+					address={recipientAddress}
+					alias={recipientAlias}
+					hideAddressWhenAliased={isAdvanced}
+				/>
 			</div>
 		);
 	}

@@ -8,11 +8,13 @@ export interface TransactionService {
 	transfer(input: TransferInput): Promise<SignedTransactionData>;
 	secondSignature(input: SecondSignatureInput): Promise<SignedTransactionData>;
 	validatorRegistration(input: ValidatorRegistrationInput): Promise<SignedTransactionData>;
+	batchTransfer(input: BatchTransferInput): Promise<SignedTransactionData>;
 	usernameRegistration(input: UsernameRegistrationInput): Promise<SignedTransactionData>;
 	usernameResignation(input: UsernameResignationInput): Promise<SignedTransactionData>;
 	vote(input: VoteInput): Promise<SignedTransactionData>;
 	multiPayment(input: MultiPaymentInput): Promise<SignedTransactionData>;
 	validatorResignation(input: ValidatorResignationInput): Promise<SignedTransactionData>;
+	approveContract(input: ApproveContractInput): Promise<SignedTransactionData>;
 
 	// Estimations
 	estimateExpiration(value?: string): Promise<string | undefined>;
@@ -52,10 +54,10 @@ export interface UsernameRegistrationInput extends TransactionInput {
 export declare type UsernameResignationInput = TransactionInput;
 
 export interface ValidatorRegistrationInput extends TransactionInput {
-	data: { validatorPublicKey: string; value: number };
+	data: { validatorPassphrase: string; value: number };
 }
 export interface UpdateValidatorInput extends TransactionInput {
-	data: { validatorPublicKey: string };
+	data: { validatorPassphrase: string };
 }
 
 export interface VoteInput extends TransactionInput {
@@ -70,10 +72,26 @@ export interface MultiPaymentInput extends TransactionInput {
 		memo?: string;
 		payments: { to: string; amount: number }[];
 	};
+	token?: WalletToken;
+}
+
+export interface BatchTransferInput extends TransactionInput {
+	data: {
+		payments: { to: string; amount: number }[];
+	};
+	token: WalletToken;
 }
 
 export interface ContractDeploymentInput extends TransactionInput {
 	data: { bytecode: string };
+}
+
+export interface ApproveContractInput extends TransactionInput {
+	data: {
+		spender: string;
+		amount: BigNumber;
+	};
+	token: WalletToken;
 }
 
 export type ValidatorResignationInput = TransactionInput;

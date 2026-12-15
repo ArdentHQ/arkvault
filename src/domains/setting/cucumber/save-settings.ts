@@ -1,9 +1,9 @@
 import { Selector } from "testcafe";
 
 import { buildTranslations } from "../../../app/i18n/helpers";
-import { cucumber, mockRequest, visitWelcomeScreen } from "../../../utils/e2e-utils";
+import { cucumber, MNEMONICS, mockRequest, visitWelcomeScreen } from "../../../utils/e2e-utils";
 import { goToProfile } from "../../profile/e2e/common";
-import { importWalletByAddress } from "../../portfolio/e2e/common";
+import { importWallet } from "../../portfolio/e2e/common";
 import { goToSettings, saveSettings } from "../e2e/common";
 
 const translations = buildTranslations();
@@ -80,19 +80,19 @@ cucumber(
 		"Given Alice signs into a profile with a wallet": async (t: TestController) => {
 			await visitWelcomeScreen(t);
 			await goToProfile(t);
-			await importWalletByAddress(t, "0x659A76be283644AEc2003aa8ba26485047fd1BFB", undefined, true);
+			await importWallet(t, MNEMONICS[0]);
 		},
 		"And she is on the settings page": async (t: TestController) => {
 			await t.click(Selector('[data-testid="UserMenu"]'));
 			await t
-				.expect(Selector('[data-testid="dropdown__options"] li').withText(translations.COMMON.SETTINGS).exists)
+				.expect(Selector('[data-testid="dropdown__content"] li').withText(translations.COMMON.SETTINGS).exists)
 				.ok();
-			await t.click(Selector('[data-testid="dropdown__options"] li').withText(translations.COMMON.SETTINGS));
+			await t.click(Selector('[data-testid="dropdown__content"] li').withText(translations.COMMON.SETTINGS));
 			await t.expect(Selector("h1").withText(translations.SETTINGS.GENERAL.TITLE).exists).ok();
 		},
 		"When she saves a new currency setting": async (t: TestController) => {
-			await t.click(Selector("[aria-owns=select-currency-menu] [data-testid=SelectDropdown__caret]"));
-			await t.click(Selector("#select-currency-menu .select-list-option").withText("ETH (Ξ)"));
+			await t.click(Selector("[id=select-currency-toggle-button]"));
+			await t.click(Selector(".select-list-option").withText("ETH (Ξ)"));
 			await saveSettings(t);
 		},
 		"Then the balance in the navbar is updated": async (t: TestController) => {

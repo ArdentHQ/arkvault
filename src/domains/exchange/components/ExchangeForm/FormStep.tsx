@@ -35,7 +35,15 @@ export const FormStep = ({ profile }: FormStepProperties) => {
 	const [isLoadingPayoutAmount, setIsLoadingPayoutAmount] = useState(false);
 	const [showRefundInput, setShowRefundInput] = useState(false);
 
-	const { clearErrors, errors, getValues, setError, setValue, trigger, watch } = useFormContext();
+	const {
+		clearErrors,
+		formState: { errors },
+		getValues,
+		setError,
+		setValue,
+		trigger,
+		watch,
+	} = useFormContext();
 	const { currencies, exchangeRate, fromCurrency, toCurrency, payinAmount, payoutAmount } = watch();
 
 	const { isXs } = useBreakpoint();
@@ -290,7 +298,7 @@ export const FormStep = ({ profile }: FormStepProperties) => {
 				>
 					{currency?.coin?.toUpperCase()}
 				</span>
-				<span className="text-theme-secondary-500 dark:theme-text-secondary-700 text-sm">{currency.name}</span>
+				<span className="dark:theme-text-secondary-700 text-sm text-theme-secondary-500">{currency.name}</span>
 			</div>
 		);
 	};
@@ -301,7 +309,7 @@ export const FormStep = ({ profile }: FormStepProperties) => {
 				<button
 					data-testid="ExchangeForm__remove-refund-address"
 					type="button"
-					className="link text-theme-navy-600! dim:text-theme-dim-navy-600 dim-hover:text-theme-dim-navy-500 text-sm font-semibold"
+					className="link text-theme-navy-600! text-sm font-semibold dim:text-theme-dim-navy-600 dim-hover:text-theme-dim-navy-500"
 					onClick={() => setShowRefundInput(false)}
 				>
 					{t("EXCHANGE.REFUND_ADDRESS.REMOVE")}
@@ -313,7 +321,7 @@ export const FormStep = ({ profile }: FormStepProperties) => {
 			<button
 				data-testid="ExchangeForm__add-refund-address"
 				type="button"
-				className="link text-theme-navy-600! dim:text-theme-dim-navy-600 dim-hover:text-theme-dim-navy-500 text-sm font-semibold"
+				className="link text-theme-navy-600! text-sm font-semibold dim:text-theme-dim-navy-600 dim-hover:text-theme-dim-navy-500"
 				onClick={() => setShowRefundInput(true)}
 			>
 				+{t("EXCHANGE.REFUND_ADDRESS.ADD")}
@@ -331,7 +339,7 @@ export const FormStep = ({ profile }: FormStepProperties) => {
 		<div data-testid="ExchangeForm__form-step" className="flex flex-col space-y-6">
 			<div className="flex">
 				<div className="flex flex-1 flex-col">
-					<div className="relative z-1 flex">
+					<div className="z-1 relative flex">
 						<div className="max-w-[120px] sm:max-w-[160px]">
 							<FormField name="fromCurrency">
 								<FormLabel label={t("COMMON.CRYPTOASSET")} />
@@ -398,7 +406,7 @@ export const FormStep = ({ profile }: FormStepProperties) => {
 					/>
 
 					<div className="relative mb-4 flex items-center space-x-3 sm:hidden">
-						<span className="border-theme-secondary-300 dark:border-theme-dark-700 dim:border-theme-dim-700 block flex-1 border-t-2" />
+						<span className="block flex-1 border-t-2 border-theme-secondary-300 dim:border-theme-dim-700 dark:border-theme-dark-700" />
 						<Button
 							data-testid="ExchangeForm__swap-button-mobile"
 							className="ml-auto h-11 w-11 shrink-0"
@@ -409,7 +417,7 @@ export const FormStep = ({ profile }: FormStepProperties) => {
 							disabled={!fromCurrency && !toCurrency}
 							onClick={onSwapCurrencies}
 						/>
-						<span className="border-theme-secondary-300 dark:border-theme-dark-700 dim:border-theme-dim-700 block flex-1 border-t-2" />
+						<span className="block flex-1 border-t-2 border-theme-secondary-300 dim:border-theme-dim-700 dark:border-theme-dark-700" />
 					</div>
 
 					<div className="space-y-6">
@@ -474,8 +482,8 @@ export const FormStep = ({ profile }: FormStepProperties) => {
 						</div>
 					</div>
 				</div>
-				<div className="relative mt-[47px] ml-1.5 hidden h-[142px] flex-col space-y-[7px] sm:flex">
-					<span className="border-theme-secondary-300 dark:border-theme-dark-700 dim:border-theme-dim-700 block h-[53px] w-[26px] rounded-tr-xl border-t-2 border-r-2" />
+				<div className="relative ml-1.5 mt-[47px] hidden h-[142px] flex-col space-y-[7px] sm:flex">
+					<span className="block h-[53px] w-[26px] rounded-tr-xl border-r-2 border-t-2 border-theme-secondary-300 dim:border-theme-dim-700 dark:border-theme-dark-700" />
 					<Button
 						data-testid="ExchangeForm__swap-button"
 						className="ml-auto h-11 w-11 shrink-0"
@@ -486,7 +494,7 @@ export const FormStep = ({ profile }: FormStepProperties) => {
 						disabled={!fromCurrency && !toCurrency}
 						onClick={onSwapCurrencies}
 					/>
-					<span className="border-theme-secondary-300 dark:border-theme-dark-700 dim:border-theme-dim-700 block h-[53px] w-[26px] rounded-br-xl border-r-2 border-b-2" />
+					<span className="block h-[53px] w-[26px] rounded-br-xl border-b-2 border-r-2 border-theme-secondary-300 dim:border-theme-dim-700 dark:border-theme-dark-700" />
 				</div>
 			</div>
 

@@ -105,6 +105,11 @@ export class TransactionService implements ITransactionService {
 		return this.#signTransaction("multiPayment", input);
 	}
 
+	/** {@inheritDoc ITransactionService.signBatchTransfer} */
+	public async signBatchTransfer(input: Services.BatchTransferInput): Promise<string> {
+		return this.#signTransaction("batchTransfer", input);
+	}
+
 	/** {@inheritDoc ITransactionService.signDelegateResignation} */
 	public async signDelegateResignation(input: Services.ValidatorResignationInput): Promise<string> {
 		return this.#signTransaction("delegateResignation", input);
@@ -118,6 +123,11 @@ export class TransactionService implements ITransactionService {
 	/** {@inheritDoc ITransactionService.signValidatorResignation} */
 	public async signContractDeployment(input: Services.ContractDeploymentInput): Promise<string> {
 		return this.#signTransaction("contractDeployment", input);
+	}
+
+	/** {@inheritDoc ITransactionService.signApproveContract} */
+	public async signApproveContract(input: Services.ApproveContractInput): Promise<string> {
+		return this.#signTransaction("approveContract", input);
 	}
 
 	/** {@inheritDoc ITransactionService.signUpdateValidator} */

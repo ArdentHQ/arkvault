@@ -7,6 +7,7 @@ import { TokenDTO } from "@/app/lib/profiles/token.dto";
 import { WalletToken } from "@/app/lib/profiles/wallet-token";
 import Fixtures from "@/tests/fixtures/coins/mainsail/devnet/tokens.json";
 import { ContractAddresses } from "@arkecosystem/typescript-crypto";
+import { MNEMONICS } from "@/utils/testing-library";
 
 let profile: Contracts.IProfile;
 
@@ -14,8 +15,7 @@ describe("TransactionEncoder", () => {
 	let walletTokenDTO: WalletTokenDTO;
 	let tokenDTO: TokenDTO;
 	let walletToken: WalletToken;
-	const validatorPublicKey =
-		"a08058db53e2665c84a40f5152e76dd2b652125a6079130d4c315e728bcf4dd1dfb44ac26e82302331d61977d3141118";
+	const validatorPassphrase = MNEMONICS[2];
 
 	beforeAll(async () => {
 		const fixtureData = Fixtures.ByContractAddress.data;
@@ -86,7 +86,7 @@ describe("TransactionEncoder", () => {
 
 	it("should encode updateValidator", async () => {
 		const encoder = new TransactionEncoder(profile, profile.activeNetwork());
-		const result = encoder.updateValidator(validatorPublicKey);
+		const result = encoder.updateValidator(validatorPassphrase, profile.wallets().first().address());
 
 		expect(result.to).toBe(ContractAddresses.CONSENSUS);
 		expect(result.data).toBeDefined();
@@ -113,7 +113,7 @@ describe("TransactionEncoder", () => {
 
 	it("should encode validatorRegistration", async () => {
 		const encoder = new TransactionEncoder(profile, profile.activeNetwork());
-		const result = encoder.validatorRegistration(validatorPublicKey);
+		const result = encoder.validatorRegistration(validatorPassphrase, profile.wallets().first().address());
 
 		expect(result.to).toBe(ContractAddresses.CONSENSUS);
 		expect(result.data).toBeDefined();
@@ -226,7 +226,7 @@ describe("TransactionEncoder", () => {
 
 		const result = encoder.byType(
 			{
-				senderAddress: "0x1234",
+				senderAddress: profile.wallets().first().address(),
 				voteAddresses: [voteAddress],
 			},
 			"vote",
@@ -241,8 +241,8 @@ describe("TransactionEncoder", () => {
 
 		const result = encoder.byType(
 			{
-				senderAddress: "0x1234",
-				validatorPublicKey: validatorPublicKey,
+				senderAddress: profile.wallets().first().address(),
+				validatorPassphrase,
 			},
 			"validatorRegistration",
 		);
@@ -316,8 +316,8 @@ describe("TransactionEncoder", () => {
 
 		const result = encoder.byType(
 			{
-				senderAddress: "0x1234",
-				validatorPublicKey,
+				senderAddress: profile.wallets().first().address(),
+				validatorPassphrase,
 			},
 			"updateValidator",
 		);
@@ -357,5 +357,65 @@ describe("TransactionEncoder", () => {
 				"unknown" as any,
 			),
 		).toThrow();
+	});
+
+	it("should encode approveContract", () => {
+		const encoder = new TransactionEncoder(profile, profile.activeNetwork());
+		const recipients = [{ address: tokenDTO.address(), amount: 100 }];
+
+		const result = encoder.approveContract(tokenDTO, recipients);
+
+		expect(result.to).toBe(tokenDTO.address());
+		expect(result.data).toBeDefined();
+	});
+
+	it("should encode approveContract via byType", () => {
+		const encoder = new TransactionEncoder(profile, profile.activeNetwork());
+		const recipients = [{ address: tokenDTO.address(), amount: 100 }];
+
+		const result = encoder.byType(
+			{
+				recipients,
+				senderAddress: "0x1234",
+				token: tokenDTO,
+			},
+			"approve",
+		);
+
+		expect(result.to).toBe(tokenDTO.address());
+		expect(result.data).toBeDefined();
+	});
+
+	it("should encode batchTransfer", () => {
+		const encoder = new TransactionEncoder(profile, profile.activeNetwork());
+		const recipients = [
+			{ address: `0x${"1".repeat(40)}`, amount: 1 },
+			{ address: `0x${"2".repeat(40)}`, amount: 2 },
+		];
+
+		const result = encoder.batchTransfer(tokenDTO, recipients);
+
+		expect(result.to).toBe(ContractAddresses.BATCH_TRANSFER);
+		expect(result.data).toBeDefined();
+	});
+
+	it("should encode batchTransfer via byType", () => {
+		const encoder = new TransactionEncoder(profile, profile.activeNetwork());
+		const recipients = [
+			{ address: `0x${"1".repeat(40)}`, amount: 1 },
+			{ address: `0x${"2".repeat(40)}`, amount: 2 },
+		];
+
+		const result = encoder.byType(
+			{
+				recipients,
+				senderAddress: "0x1234",
+				token: tokenDTO,
+			},
+			"batchTransfer",
+		);
+
+		expect(result.to).toBe(ContractAddresses.BATCH_TRANSFER);
+		expect(result.data).toBeDefined();
 	});
 });

@@ -36,14 +36,18 @@ export const DeleteTokenConfirmationModal = ({ walletToken, onClose, onDelete }:
 
 							<div className="flex items-center space-x-2">
 								<TokenNameInitials tokenName={walletToken.token().name()} />
-								<div className="font-semibold">{walletToken.token().name()}</div>
+								<div className="text-sm font-semibold leading-[17px] sm:text-base sm:leading-5">
+									{walletToken.token().name()}
+								</div>
 							</div>
 						</div>
 
 						<div className="flex items-center justify-between space-x-2 sm:justify-start sm:space-x-0">
 							<DetailTitle className="w-auto sm:min-w-24 sm:pr-6">{t("COMMON.SYMBOL")}</DetailTitle>
 
-							<div className="font-semibold">{walletToken.token().symbol()}</div>
+							<div className="text-sm font-semibold leading-[17px] sm:text-base sm:leading-5">
+								{walletToken.token().symbol()}
+							</div>
 						</div>
 
 						<div className="flex justify-between space-x-2 sm:justify-start sm:space-x-0 md:items-center">
@@ -53,7 +57,6 @@ export const DeleteTokenConfirmationModal = ({ walletToken, onClose, onDelete }:
 
 							<div className="flex flex-1 flex-col justify-end gap-2 sm:w-full sm:justify-start md:flex-row md:items-center">
 								<Address
-									truncateOnTable
 									address={walletToken.token().address()}
 									showCopyButton
 									walletNameClass="text-theme-text text-sm leading-[17px] sm:leading-5 sm:text-base"
@@ -82,7 +85,7 @@ export const DeleteTokenConfirmationModal = ({ walletToken, onClose, onDelete }:
 								decimals={walletToken.token().decimals()}
 								ticker={walletToken.token().displaySymbol()}
 								value={walletToken.balance()}
-								className="font-semibold"
+								className="whitespace-normal break-all text-sm font-semibold leading-[17px] sm:text-base sm:leading-5"
 							/>
 						</div>
 					</div>

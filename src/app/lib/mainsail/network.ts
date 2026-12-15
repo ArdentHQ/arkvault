@@ -4,12 +4,13 @@ import {
 	CoinManifest,
 	ExpirationType,
 	NetworkManifest,
+	NetworkManifestConstants,
 	NetworkManifestImportMethods,
 	NetworkManifestToken,
 	VotingMethod,
 } from "./network.models";
 import { ConfigKey, ConfigRepository } from ".";
-import { ArkClient } from "@arkecosystem/typescript-client";
+import { Client } from "@arkecosystem/typescript-client";
 import { FeeService } from "./fee.service";
 import { Contracts } from "@/app/lib/profiles";
 
@@ -336,6 +337,16 @@ export class Network {
 	}
 
 	/**
+	 * Returns the network constants.
+	 *
+	 * @return {NetworkManifestConstants}
+	 * @memberof Network
+	 */
+	public constants(): NetworkManifestConstants {
+		return get(this.#network, "constants", {}) as NetworkManifestConstants;
+	}
+
+	/**
 	 * Return the object representation of the network.
 	 *
 	 * @memberof Network
@@ -388,7 +399,7 @@ export class Network {
 			throw new Error(`Expected network host to be a url but received ${typeof host}`);
 		}
 
-		const client = new ArkClient(host.host);
+		const client = new Client(host.host);
 		const [crypto, status] = await Promise.all([client.node().crypto(), client.node().syncing()]);
 
 		const dataCrypto = crypto.data;
@@ -415,7 +426,7 @@ export class Network {
 	 * @memberof Network
 	 */
 	public async evaluateUrl(host: string): Promise<boolean> {
-		const client = new ArkClient(host);
+		const client = new Client(host);
 		const { data } = await client.node().crypto();
 		return data.network.client.token === this.config().get(ConfigKey.CurrencyTicker);
 	}

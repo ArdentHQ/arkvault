@@ -1,7 +1,7 @@
 import { Contracts } from "@/app/lib/profiles";
 import React, { useCallback, useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { DropdownOption } from "@/app/components/Dropdown";
+import { useNavigate } from "react-router";
+import { DropdownOption } from "@/app/components/SimpleDropdown";
 import { useEnvironmentContext } from "@/app/contexts";
 import { useActiveProfile } from "@/app/hooks";
 import { WalletActionsModalType } from "@/domains/wallet/components/WalletActionsModals/WalletActionsModals.contracts";
@@ -132,10 +132,15 @@ export const useWalletActions = ({
 				openPanel(Panel.LedgerMigration);
 			}
 
+			if (option.value === "transaction-history") {
+				openPanel(Panel.TransactionExport, { wallets });
+			}
+
 			setActiveModal(option.value.toString() as WalletActionsModalType);
 		},
 		[
 			wallet,
+			wallets,
 			navigate,
 			profile,
 			hasMultipleWallets,

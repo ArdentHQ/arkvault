@@ -1,0 +1,4 @@
+allowBuilds:
+    '@ardenthq/arkvault-url': false
+    keccak: true
+    secp256k1: true

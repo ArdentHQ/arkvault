@@ -1,13 +1,12 @@
 /* eslint-disable sonarjs/cognitive-complexity */
 
 import { Collections, Contracts, DTO, Services } from "@/app/lib/mainsail";
-import { ConfigKey, ConfigRepository } from "@/app/lib/mainsail";
-import { decodeFunctionResult, encodeFunctionData } from "viem";
+import { ConfigRepository } from "@/app/lib/mainsail";
+import { decodeFunctionResult, encodeFunctionData, hexToBigInt } from "viem";
 
-import { ArkClient } from "@arkecosystem/typescript-client";
+import { Client } from "@arkecosystem/typescript-client";
 import { ConfirmedTransactionData } from "./confirmed-transaction.dto";
 import { ConfirmedTransactionDataCollection } from "@/app/lib/mainsail/transactions.collection";
-import { DateTime } from "@/app/lib/intl";
 import { IProfile } from "@/app/lib/profiles/profile.contract";
 import { SignedTransactionData } from "./signed-transaction.dto";
 import { WalletData } from "./wallet.dto";
@@ -26,7 +25,11 @@ import {
 	TransactionFunctionSigs,
 	TransactionTypeIdentifier,
 	UsernamesContract,
+	TokenContract,
+	ContractAddresses,
 } from "@arkecosystem/typescript-crypto";
+import { Cache } from "@/app/lib/mainsail/cache";
+import { BigNumber } from "@/app/lib/helpers";
 
 type searchParams<T extends Record<string, any> = {}> = T & { page: number; limit?: number };
 
@@ -36,8 +39,10 @@ const wellKnownContracts = {
 	username: "0x2c1DE3b4Dbb4aDebEbB5dcECAe825bE2a9fc6eb6",
 };
 
+const cache = new Cache(86_400); // 24hr TTL in seconds
+
 export class ClientService {
-	readonly #client!: ArkClient;
+	readonly #client!: Client;
 	#config: ConfigRepository;
 	#profile: IProfile;
 
@@ -49,7 +54,7 @@ export class ClientService {
 		const evm = config.host("evm", profile);
 		const transactions = config.host("tx", profile);
 
-		this.#client = new ArkClient({
+		this.#client = new Client({
 			api,
 			evm,
 			transactions,
@@ -202,6 +207,15 @@ export class ClientService {
 	public async wallet(id: Services.WalletIdentifier): Promise<Contracts.WalletData> {
 		const body = await this.#client.wallets().get(id.value);
 		return new WalletData({ config: this.#config }).fill(body.data);
+	}
+
+	public async legacyColdWallet(
+		address: string,
+	): Promise<{ address: string; balance: string; attributes: Record<string, string> }> {
+		return cache.remember(`legacy-cold-wallet-${address}`, async () => {
+			const body = await this.#client.legacy().coldWallet(address);
+			return body.data;
+		});
 	}
 
 	public async wallets(query: Services.ClientWalletsInput): Promise<Collections.WalletDataCollection> {
@@ -371,6 +385,28 @@ export class ClientService {
 		}
 	}
 
+	public async allowance(walletAddress: string, tokenAddress: string): Promise<BigNumber> {
+		try {
+			const data = encodeFunctionData({
+				abi: TokenContract.abi,
+				args: [walletAddress, ContractAddresses.BATCH_TRANSFER],
+				functionName: "allowance",
+			});
+
+			const response = await this.evmCall({
+				data,
+				to: tokenAddress,
+			});
+
+			return BigNumber.make(hexToBigInt(response.result));
+		} catch (error) {
+			if (error instanceof Error) {
+				throw error;
+			}
+			throw new TypeError("Failed to fetch allowance: Unknown error occurred");
+		}
+	}
+
 	#createMetaPagination(body): Services.MetaPagination {
 		const getPage = (url: string): string | undefined => {
 			const match: RegExpExecArray | null = new RegExp(/page=(\d+)/).exec(url);
@@ -391,7 +427,7 @@ export class ClientService {
 		body: object | null;
 		searchParams: searchParams;
 	} {
-		if (Object.keys(body).length <= 0) {
+		if (Object.keys(body).length === 0) {
 			return { body: null, searchParams: { limit: 10, page: 1 } };
 		}
 
@@ -478,23 +514,8 @@ export class ClientService {
 		}
 
 		if (body.timestamp) {
-			const normalizeTimestamps = (timestamp: Services.RangeCriteria) => {
-				const epoch: string = this.#config.get<string>(ConfigKey.Epoch);
-
-				const normalized = { ...timestamp };
-
-				if (epoch) {
-					for (const [key, value] of Object.entries(normalized)) {
-						normalized[key] = Math.max(value - DateTime.make(epoch).toUNIX(), 0);
-					}
-				}
-
-				return normalized;
-			};
-
-			const normalized = normalizeTimestamps(body.timestamp);
-
-			result.searchParams.timestamp = normalized;
+			// The API filters on miliseconds
+			result.searchParams.timestamp = body.timestamp;
 			delete body.timestamp;
 		}
 

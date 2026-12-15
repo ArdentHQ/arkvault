@@ -1,10 +1,10 @@
 import { Contracts } from "@/app/lib/profiles";
-import React, { memo, useCallback, useEffect, useMemo, useState } from "react";
+import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Tab, TabList, Tabs } from "@/app/components/Tabs";
 import { Trans, useTranslation } from "react-i18next";
 
 import { Button } from "@/app/components/Button";
-import { Dropdown } from "@/app/components/Dropdown";
+import { DropdownRoot, DropdownToggle, DropdownContent, DropdownListItem } from "@/app/components/SimpleDropdown";
 import { FilterTransactions } from "@/domains/transaction/components/FilterTransactions";
 import { Icon } from "@/app/components/Icon";
 import { TabId } from "@/app/components/Tabs/useTab";
@@ -140,6 +140,26 @@ export const Transactions = memo(function Transactions({
 		[activeMode],
 	);
 
+	// The panels context hands out freshly created functions on every render, so
+	// keep the latest handler in a ref and expose a permanently stable wrapper.
+	// Without this, React.memo(TransactionRow) can never bail out and every poll
+	// or "load more" re-renders the whole list.
+	const rowClickRef = useRef<(transaction: ExtendedTransactionDTO) => void | undefined>(undefined);
+
+	useEffect(() => {
+		rowClickRef.current = (transaction: ExtendedTransactionDTO) => {
+			if (currentOpenedPanel?.name === Panel.TransactionDetails) {
+				setIsMinimized(false);
+			} else {
+				openPanel(Panel.TransactionDetails);
+			}
+
+			setTransactionModalItem(transaction);
+		};
+	});
+
+	const handleRowClick = useCallback((transaction: ExtendedTransactionDTO) => rowClickRef.current?.(transaction), []);
+
 	const showTransactionTabs = useMemo(() => {
 		// Explicitly disabled by props
 		if (showTabs === false) {
@@ -196,26 +216,41 @@ export const Transactions = memo(function Transactions({
 						</TabList>
 					</Tabs>
 
-					<div className="my-3 flex flex-col sm:flex-row sm:space-x-3 md:hidden">
+					<div
+						data-testid="Transactions--mobile-filter"
+						className="my-3 flex flex-col sm:flex-row sm:space-x-3 md:hidden"
+					>
 						<div className="flex-1">
-							<Dropdown
-								data-testid="Transactions--filter-dropdown"
-								disableToggle={wallets.length === 0 || isLoadingTransactions}
-								options={filterOptions}
-								onSelect={({ value }) => activeModeChangeHandler(value)}
-								toggleContent={(isOpen) => (
-									<div className="border-theme-secondary-300 text-theme-secondary-900 dark:border-theme-dark-700 dark:text-theme-dark-50 dim:border-theme-dim-500 flex h-11 w-full cursor-pointer items-center justify-between space-x-4 overflow-hidden rounded border p-3 sm:px-4 sm:py-3">
-										<span className="text-base leading-tight font-semibold">
-											{selectedFilterLabel}
-										</span>
-										<Icon
-											size="xs"
-											name={isOpen ? "ChevronUpSmall" : "ChevronDownSmall"}
-											className="text-theme-secondary-700 dark:text-theme-dark-200"
-										/>
-									</div>
-								)}
-							/>
+							<DropdownRoot>
+								<DropdownToggle>
+									{(isOpen) => (
+										<div className="flex h-11 w-full cursor-pointer items-center justify-between space-x-4 overflow-hidden rounded border border-theme-secondary-300 p-3 text-theme-secondary-900 dim:border-theme-dim-500 dark:border-theme-dark-700 dark:text-theme-dark-50 sm:px-4 sm:py-3">
+											<span className="text-base font-semibold leading-tight">
+												{selectedFilterLabel}
+											</span>
+											<Icon
+												size="xs"
+												data-testid="mobile-filter__chevron-icon"
+												name={isOpen ? "ChevronUpSmall" : "ChevronDownSmall"}
+												className="text-theme-secondary-700 dark:text-theme-dark-200"
+											/>
+										</div>
+									)}
+								</DropdownToggle>
+								<DropdownContent>
+									<ul>
+										{filterOptions.map((option, index) => (
+											<DropdownListItem
+												key={option.value}
+												data-testid={`dropdown__option--${index}`}
+												onClick={() => activeModeChangeHandler(option.value)}
+											>
+												{option.label}
+											</DropdownListItem>
+										))}
+									</ul>
+								</DropdownContent>
+							</DropdownRoot>
 						</div>
 
 						<div className="hidden flex-1">
@@ -231,9 +266,9 @@ export const Transactions = memo(function Transactions({
 			)}
 
 			<TableWrapper className={cn({ "rounded-b-none! border-none": showMore })}>
-				<div className="border-b-theme-secondary-300 dark:border-b-theme-secondary-800 dim:border-b-theme-dim-700 flex w-full flex-col items-start justify-between gap-3 border-b-0 pt-3 pb-4 sm:flex-row md:items-center md:border-b md:px-6 md:py-4">
+				<div className="flex w-full flex-col items-start justify-between gap-3 border-b-0 border-b-theme-secondary-300 pb-4 pt-3 dim:border-b-theme-dim-700 dark:border-b-theme-secondary-800 sm:flex-row md:items-center md:border-b md:px-6 md:py-4">
 					{!isLoadingTransactions && (
-						<span className="text-theme-secondary-700 dark:text-theme-secondary-500 dim:text-theme-dim-200 text-base leading-5 font-semibold">
+						<span className="text-base font-semibold leading-5 text-theme-secondary-700 dim:text-theme-dim-200 dark:text-theme-secondary-500">
 							{t("COMMON.SHOWING_RESULTS", {
 								count: selectedTransactionTypes?.length ? transactions.length : 0,
 							})}
@@ -242,11 +277,11 @@ export const Transactions = memo(function Transactions({
 
 					{isLoadingTransactions && (
 						<div className="flex items-center space-x-1.5">
-							<span className="text-theme-secondary-700 dark:text-theme-secondary-500 dim:text-theme-dim-200 text-base leading-5 font-semibold">
+							<span className="text-base font-semibold leading-5 text-theme-secondary-700 dim:text-theme-dim-200 dark:text-theme-secondary-500">
 								{t("COMMON.SHOWING")}
 							</span>
 							<Skeleton width={40} height={20} />
-							<span className="text-theme-secondary-700 dark:text-theme-secondary-500 dim:text-theme-dim-200 text-base leading-5 font-semibold">
+							<span className="text-base font-semibold leading-5 text-theme-secondary-700 dim:text-theme-dim-200 dark:text-theme-secondary-500">
 								{t("COMMON.RESULTS").toLowerCase()}
 							</span>
 						</div>
@@ -266,15 +301,7 @@ export const Transactions = memo(function Transactions({
 					exchangeCurrency={profile.settings().get<string>(Contracts.ProfileSetting.ExchangeCurrency)}
 					isLoading={isLoadingTransactions}
 					skeletonRowsLimit={8}
-					onRowClick={(transaction) => {
-						if (currentOpenedPanel?.name === Panel.TransactionDetails) {
-							setIsMinimized(false);
-						} else {
-							openPanel(Panel.TransactionDetails);
-						}
-
-						setTransactionModalItem(transaction);
-					}}
+					onRowClick={handleRowClick}
 					profile={profile}
 					hideSender={selectedWallets === 1}
 					sortBy={sortBy}
@@ -286,7 +313,7 @@ export const Transactions = memo(function Transactions({
 						{selectedTransactionTypes?.length ? (
 							<div
 								data-testid="Transactions__no-results"
-								className="text-theme-secondary-text dark:border-theme-secondary-800 dim:text-theme-dim-200 mt-3 mb-1 px-6 text-center leading-5 md:px-6"
+								className="mb-1 mt-3 px-6 text-center leading-5 text-theme-secondary-text dim:text-theme-dim-200 dark:border-theme-secondary-800 md:px-6"
 							>
 								<Trans
 									i18nKey="DASHBOARD.LATEST_TRANSACTIONS.NO_RESULTS"
@@ -299,7 +326,7 @@ export const Transactions = memo(function Transactions({
 						) : (
 							<div
 								data-testid="Transactions__no-filters-selected"
-								className="text-theme-secondary-text dark:border-theme-secondary-800 dim:text-theme-dim-200 mt-3 mb-1 px-6 text-center leading-5 md:px-6"
+								className="mb-1 mt-3 px-6 text-center leading-5 text-theme-secondary-text dim:text-theme-dim-200 dark:border-theme-secondary-800 md:px-6"
 							>
 								{emptyText || t("TRANSACTION.NO_FILTERS_SELECTED")}
 							</div>
@@ -316,12 +343,13 @@ export const Transactions = memo(function Transactions({
 							/* istanbul ignore next -- @preserve */
 							closePanel().then(() => setTransactionModalItem(undefined));
 						}}
+						wallets={profile.wallets().values()}
 					/>
 				)}
 			</TableWrapper>
 
 			{showMore && (
-				<div className="border-theme-secondary-300 dark:border-theme-secondary-800 -mx-6 -mt-1 rounded-b-xl border-t px-6 py-4 md:-mx-px md:mt-0 md:border md:border-t-0">
+				<div className="-mx-6 -mt-1 rounded-b-xl border-t border-theme-secondary-300 px-6 py-4 dark:border-theme-secondary-800 md:-mx-px md:mt-0 md:border md:border-t-0">
 					<Button
 						data-testid="transactions__fetch-more-button"
 						variant="secondary"
