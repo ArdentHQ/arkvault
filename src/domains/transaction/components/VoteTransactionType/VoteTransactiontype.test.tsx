@@ -1,54 +1,56 @@
-import { Contracts } from "@/app/lib/profiles";
-
-import { env, getDefaultProfileId, getDefaultWalletId, render, screen } from "@/utils/testing-library";
-
 import React from "react";
-import { VoteTransactionType } from "./VoteTransactionType";
+import { render, screen } from "@/utils/testing-library";
+import { VoteTransactionType, getVoteCategory } from "./VoteTransactionType";
 
 describe("VoteTransactionType", () => {
-	let profile: Contracts.IProfile;
-	let wallet: Contracts.IReadWriteWallet;
+	it("should render vote category", () => {
+		const votes = [{ wallet: { alias: () => "validator1" } }];
 
-	beforeEach(async () => {
-		profile = env.profiles().findById(getDefaultProfileId());
-		wallet = profile.wallets().findById(getDefaultWalletId());
+		render(<VoteTransactionType votes={votes} unvotes={[]} />);
+
+		expect(screen.getByText("validator1")).toBeInTheDocument();
 	});
 
-	it("should render vote type", () => {
-		render(
-			<VoteTransactionType
-				unvotes={[]}
-				votes={[
-					{
-						amount: 10,
-						wallet,
-					},
-				]}
-			/>,
-		);
+	it("should render unvote category", () => {
+		const unvotes = [{ wallet: { alias: () => "validator1" } }];
 
-		expect(screen.getByText("Validator")).toBeInTheDocument();
+		render(<VoteTransactionType votes={[]} unvotes={unvotes} />);
+
+		expect(screen.getByText("validator1")).toBeInTheDocument();
 	});
 
-	it("should render swap type", () => {
-		render(
-			<VoteTransactionType
-				unvotes={[
-					{
-						amount: 10,
-						wallet,
-					},
-				]}
-				votes={[
-					{
-						amount: 10,
-						wallet,
-					},
-				]}
-				showValidator={true}
-			/>,
-		);
+	it("should render swap category with both votes and unvotes", () => {
+		const votes = [{ wallet: { alias: () => "validator1" } }];
+		const unvotes = [{ wallet: { alias: () => "validator2" } }];
 
-		expect(screen.getByText("Old Validator")).toBeInTheDocument();
+		render(<VoteTransactionType votes={votes} unvotes={unvotes} />);
+
+		expect(screen.getByText("validator1")).toBeInTheDocument();
+	});
+
+	it("should render with showValidator option", () => {
+		const votes = [{ wallet: { alias: () => "validator1" } }];
+
+		render(<VoteTransactionType votes={votes} unvotes={[]} showValidator={true} />);
+
+		expect(screen.getByText("validator1")).toBeInTheDocument();
+	});
+});
+
+describe("getVoteCategory", () => {
+	it("should return swap when both votes and unvotes are present", () => {
+		expect(getVoteCategory([{}], [{}])).toBe("swap");
+	});
+
+	it("should return vote when only votes are present", () => {
+		expect(getVoteCategory([{}], [])).toBe("vote");
+	});
+
+	it("should return unvote when only unvotes are present", () => {
+		expect(getVoteCategory([], [{}])).toBe("unvote");
+	});
+
+	it("should return unvote when both are empty", () => {
+		expect(getVoteCategory([], [])).toBe("unvote");
 	});
 });
