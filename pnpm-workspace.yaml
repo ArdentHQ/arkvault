@@ -2,6 +2,3 @@ allowBuilds:
     '@ardenthq/arkvault-url': false
     keccak: true
     secp256k1: true
-minimumReleaseAgeExclude:
-  - ox@0.16.7
-  - viem@2.58.14
